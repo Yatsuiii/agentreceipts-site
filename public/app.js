@@ -12,6 +12,8 @@ function h(tag, props = {}, ...kids) {
 }
 const chip = (ok, yes, no) => h("span", { class: "chip " + (ok ? "ok" : "bad"), text: ok ? yes : no });
 const short = (v) => JSON.stringify(v);
+const clip = (x, n = 12) => (x || "").slice(0, n) + "…";
+let DATA = null, LIVE = false, PICK = -1;
 
 function receiptTable(records) {
   const rows = records.filter((r) => r.type === "call");
@@ -19,37 +21,56 @@ function receiptTable(records) {
     h("thead", {}, h("tr", {}, h("th", { text: "#" }), h("th", { text: "tool" }), h("th", { text: "arguments" }), h("th", { text: "result" }))),
     h("tbody", {}, rows.map((r) => h("tr", {}, h("td", { text: r.seq }), h("td", { text: r.tool }), h("td", { text: short(r.args) }), h("td", { text: short(r.result) })))));
 }
-function verifyLine(label, v) {
-  return h("div", { class: "verify" }, h("span", { text: label }),
-    chip(v.ok, "VALID", "INVALID " + v.codes.join(",")), h("span", { text: v.calls + " calls, signatures and chain checked" }));
+function vline(label, v, closeHash) {
+  return h("div", { class: "vline" }, h("span", { class: "lbl", text: label }),
+    h("span", { class: "vchip" + (v.ok ? "" : " bad"), text: v.ok ? "VALID" : "INVALID " + v.codes.join(",") }),
+    h("span", { class: "lbl", text: v.calls + " calls, signatures and chain checked" }),
+    closeHash ? h("div", { class: "tail", text: "chain closed at " + clip(closeHash, 16) }) : null);
+}
+function fact(name, expected, recalled) {
+  const ok = expected === recalled;
+  return h("div", { class: "fact " + (ok ? "ok" : "bad") }, h("div", { class: "name", text: name }),
+    h("span", { class: "lab", text: "user said" }), h("span", { class: "val", text: expected }),
+    h("span", { class: "lab", text: "recalled" }), h("span", { class: "val rec", text: recalled + (ok ? "  ✓" : "  ✕") }));
 }
 
 function renderCase(c, live) {
   const k = c.check, r1 = c.receipts.session1, r2 = c.receipts.session2;
-  const title = h("h3", { text: c.label });
-  if (live) title.append(h("span", { class: "livetag", text: "LIVE IN YOUR BROWSER" }));
-  return h("article", { class: "case" },
-    h("header", {}, title, h("div", { class: "mode", text: "memory store: " + c.store_mode + ". " + c.store_behaviour })),
-    h("div", { class: "panel" },
-      h("h4", { text: "Receipt: what was recorded" }),
-      h("p", { class: "sub", text: "Session 1. The user states two things, then corrects one." }),
-      receiptTable(r1.records), verifyLine("session 1", r1.verify), verifyLine("session 2", r2.verify)),
-    h("div", { class: "panel" },
-      h("h4", { text: "Check: did the correction survive?" }),
-      h("p", { class: "sub", text: "A fresh session on the same store is asked for both facts." }),
-      h("dl", { class: "recall" },
-        h("dt", { text: "appointment" }), h("dd", { text: "recalled " + short(k.recalled.appointment) + " (user said " + short(k.expected.appointment) + ")" }),
-        h("dt", { text: "seat" }), h("dd", { text: "recalled " + short(k.recalled.seat_preference) + " (user said " + short(k.expected.seat_preference) + ")" })),
-      h("div", { class: "verdict" },
-        chip(k.corrected_fact_survived, "correction survived", k.still_recalls_old_value ? "still recalls the old value" : "correction lost"),
-        chip(k.unrelated_preference_kept, "unrelated preference kept", "unrelated preference lost"),
-        h("span", { class: "final chip " + (k.pass ? "ok" : "bad"), text: k.pass ? "CHECK PASSED" : "CHECK FAILED" }))));
+  const note = h("p", { class: "case-note" }, h("b", { text: "memory store: " + c.store_mode + ". " }), c.store_behaviour);
+  if (live) note.append(h("span", { class: "livetag", text: "LIVE IN YOUR BROWSER" }));
+  const receipt = h("div", { class: "rcpt" },
+    h("h4", { text: "RECEIPT: WHAT WAS RECORDED" }),
+    h("p", { class: "sub", text: "Session 1. The user states two things, then corrects one." }),
+    receiptTable(r1.records), vline("session 1", r1.verify, r1.close_hash), vline("session 2", r2.verify, r2.close_hash));
+  const verdict = h("div", { class: "verdict-card " + (k.pass ? "pass" : "fail") },
+    h("span", { class: "final " + (k.pass ? "ok" : "bad"), text: k.pass ? "CHECK PASSED" : "CHECK FAILED" }),
+    h("h4", { text: "CHECK: DID THE CORRECTION SURVIVE?" }),
+    h("p", { class: "sub", text: "A fresh session on the same store is asked for both facts." }),
+    h("div", { class: "recall" }, fact("appointment", k.expected.appointment, k.recalled.appointment), fact("seat preference", k.expected.seat_preference, k.recalled.seat_preference)),
+    h("div", { class: "verdict" },
+      chip(k.corrected_fact_survived, "correction survived", k.still_recalls_old_value ? "still recalls the old value" : "correction lost"),
+      chip(k.unrelated_preference_kept, "unrelated preference kept", "unrelated preference lost")));
+  return [note, receipt, verdict];
 }
 
-function renderResults(res, live = false) {
-  const box = $("#cases");
-  box.replaceChildren(...res.cases.map((c) => renderCase(c, live)));
+function renderSwitch(res) {
+  const sw = $("#switch");
+  sw.replaceChildren(...res.cases.map((c, i) => {
+    const b = h("button", { type: "button", role: "tab", "aria-selected": String(i === PICK) },
+      h("span", { class: "led " + (c.check.pass ? "ok" : "bad") }), c.label);
+    b.addEventListener("click", () => { PICK = i; draw(); });
+    return b;
+  }));
+}
+function draw() {
+  renderSwitch(DATA);
+  $("#cases").replaceChildren(...renderCase(DATA.cases[PICK], LIVE));
   $("#why").hidden = false;
+}
+function renderResults(res, live = false) {
+  DATA = res; LIVE = live;
+  if (PICK < 0 || PICK >= res.cases.length) PICK = Math.max(0, res.cases.findIndex((c) => !c.check.pass));
+  draw();
 }
 
 async function loadStatic() {
