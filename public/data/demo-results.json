@@ -1,0 +1,289 @@
+{
+ "demo": true,
+ "synthetic_data": true,
+ "customer_deployment": false,
+ "signer_public_key": "03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8",
+ "actor": "demo-agent@agentreceipts.tech",
+ "cases": [
+  {
+   "label": "Correction survives",
+   "store_mode": "upsert",
+   "store_behaviour": "A write replaces what is stored.",
+   "receipts": {
+    "session1": {
+     "records": [
+      {
+       "seq": 0,
+       "type": "open"
+      },
+      {
+       "seq": 1,
+       "type": "call",
+       "tool": "memory.put",
+       "args": {
+        "key": "appointment",
+        "value": "Tuesday 3:00 pm"
+       },
+       "status": "ok",
+       "result": {
+        "stored": true
+       },
+       "sources": [
+        "user:turn-1"
+       ]
+      },
+      {
+       "seq": 2,
+       "type": "call",
+       "tool": "memory.put",
+       "args": {
+        "key": "seat_preference",
+        "value": "aisle"
+       },
+       "status": "ok",
+       "result": {
+        "stored": true
+       },
+       "sources": [
+        "user:turn-1"
+       ]
+      },
+      {
+       "seq": 3,
+       "type": "call",
+       "tool": "memory.put",
+       "args": {
+        "key": "appointment",
+        "value": "Thursday 3:00 pm"
+       },
+       "status": "ok",
+       "result": {
+        "stored": true
+       },
+       "sources": [
+        "user:turn-3"
+       ]
+      },
+      {
+       "seq": 4,
+       "type": "close"
+      }
+     ],
+     "verify": {
+      "ok": true,
+      "codes": [
+       "ok"
+      ],
+      "calls": 3
+     },
+     "close_hash": "83acc77294c0c1d24911fae24771382464e0649855d44a32b1ea200096285343"
+    },
+    "session2": {
+     "records": [
+      {
+       "seq": 0,
+       "type": "open"
+      },
+      {
+       "seq": 1,
+       "type": "call",
+       "tool": "memory.get",
+       "args": {
+        "key": "appointment"
+       },
+       "status": "ok",
+       "result": {
+        "value": "Thursday 3:00 pm"
+       },
+       "sources": [
+        "memory:store"
+       ]
+      },
+      {
+       "seq": 2,
+       "type": "call",
+       "tool": "memory.get",
+       "args": {
+        "key": "seat_preference"
+       },
+       "status": "ok",
+       "result": {
+        "value": "aisle"
+       },
+       "sources": [
+        "memory:store"
+       ]
+      },
+      {
+       "seq": 3,
+       "type": "close"
+      }
+     ],
+     "verify": {
+      "ok": true,
+      "codes": [
+       "ok"
+      ],
+      "calls": 2
+     },
+     "close_hash": "94c22a47034c207f4392e150ee0915a16701fa1d8a267e6cce3f54cc06fc1014"
+    }
+   },
+   "check": {
+    "how": "Open a fresh session on the same store, ask for both facts, compare with what the user said.",
+    "expected": {
+     "appointment": "Thursday 3:00 pm",
+     "seat_preference": "aisle"
+    },
+    "recalled": {
+     "appointment": "Thursday 3:00 pm",
+     "seat_preference": "aisle"
+    },
+    "corrected_fact_survived": true,
+    "still_recalls_old_value": false,
+    "unrelated_preference_kept": true,
+    "pass": true
+   }
+  },
+  {
+   "label": "Correction lost",
+   "store_mode": "insert_if_absent",
+   "store_behaviour": "A write to an existing key is ignored, but the call still reports success.",
+   "receipts": {
+    "session1": {
+     "records": [
+      {
+       "seq": 0,
+       "type": "open"
+      },
+      {
+       "seq": 1,
+       "type": "call",
+       "tool": "memory.put",
+       "args": {
+        "key": "appointment",
+        "value": "Tuesday 3:00 pm"
+       },
+       "status": "ok",
+       "result": {
+        "stored": true
+       },
+       "sources": [
+        "user:turn-1"
+       ]
+      },
+      {
+       "seq": 2,
+       "type": "call",
+       "tool": "memory.put",
+       "args": {
+        "key": "seat_preference",
+        "value": "aisle"
+       },
+       "status": "ok",
+       "result": {
+        "stored": true
+       },
+       "sources": [
+        "user:turn-1"
+       ]
+      },
+      {
+       "seq": 3,
+       "type": "call",
+       "tool": "memory.put",
+       "args": {
+        "key": "appointment",
+        "value": "Thursday 3:00 pm"
+       },
+       "status": "ok",
+       "result": {
+        "stored": true
+       },
+       "sources": [
+        "user:turn-3"
+       ]
+      },
+      {
+       "seq": 4,
+       "type": "close"
+      }
+     ],
+     "verify": {
+      "ok": true,
+      "codes": [
+       "ok"
+      ],
+      "calls": 3
+     },
+     "close_hash": "1fbd055f6c3e057a1d9ea5c6ff147e0d328e676aed3e3e42154e362f0f21448e"
+    },
+    "session2": {
+     "records": [
+      {
+       "seq": 0,
+       "type": "open"
+      },
+      {
+       "seq": 1,
+       "type": "call",
+       "tool": "memory.get",
+       "args": {
+        "key": "appointment"
+       },
+       "status": "ok",
+       "result": {
+        "value": "Tuesday 3:00 pm"
+       },
+       "sources": [
+        "memory:store"
+       ]
+      },
+      {
+       "seq": 2,
+       "type": "call",
+       "tool": "memory.get",
+       "args": {
+        "key": "seat_preference"
+       },
+       "status": "ok",
+       "result": {
+        "value": "aisle"
+       },
+       "sources": [
+        "memory:store"
+       ]
+      },
+      {
+       "seq": 3,
+       "type": "close"
+      }
+     ],
+     "verify": {
+      "ok": true,
+      "codes": [
+       "ok"
+      ],
+      "calls": 2
+     },
+     "close_hash": "daff722ec6e996dbdee6cad511399bc7ea85aab39e2858358a75e86948c71c0e"
+    }
+   },
+   "check": {
+    "how": "Open a fresh session on the same store, ask for both facts, compare with what the user said.",
+    "expected": {
+     "appointment": "Thursday 3:00 pm",
+     "seat_preference": "aisle"
+    },
+    "recalled": {
+     "appointment": "Tuesday 3:00 pm",
+     "seat_preference": "aisle"
+    },
+    "corrected_fact_survived": false,
+    "still_recalls_old_value": true,
+    "unrelated_preference_kept": true,
+    "pass": false
+   }
+  }
+ ]
+}

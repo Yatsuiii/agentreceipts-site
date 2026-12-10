@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Agent Receipts: did your agent's correction actually stick?</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Signed, chained records of what an AI agent's tool calls did, checkable offline. A runnable demo shows a receipt and a separate memory check side by side. Open source, MIT.">
+<link rel="canonical" href="https://agentreceipts.tech/">
+<meta property="og:title" content="Agent Receipts: did your agent's correction actually stick?">
+<meta property="og:description" content="A signed receipt shows what an agent recorded. A separate check shows whether a correction survived in memory. Runnable demo, synthetic data.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://agentreceipts.tech/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b1b1a'/%3E%3Cpath d='M9 8h14v16l-3.5-2.5L16 24l-3.5-2.5L9 24z' fill='none' stroke='%23f6f3ec' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M12.5 13h7M12.5 17h4' stroke='%23f6f3ec' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#demo">Skip to the demo</a>
+<header class="top">
+  <a class="brand" href="/">Agent Receipts</a>
+  <nav aria-label="Sections"><a href="#demo">Demo</a><a href="#limits">What it proves</a><a href="#pilot">Paid pilot</a><a href="https://github.com/Yatsuiii/reproduction-receipts/tree/main/agent-receipts">GitHub</a></nav>
+</header>
+
+<main>
+<section class="hero">
+  <p class="tag">For teams shipping agents with persistent memory</p>
+  <h1>Did your agent's correction actually stick?</h1>
+  <p class="lede">Agent Receipts writes a signed, chained record of every tool call an agent makes, so someone who wasn't there can check what it did, offline. A receipt shows what was recorded. It does not show that a correction survived in memory. The demo below runs both checks and keeps them apart.</p>
+  <p class="cta"><a class="btn" href="#demo">See the demo</a> <a class="btn ghost" href="#pilot">Ask about a paid pilot</a></p>
+</section>
+
+<section id="demo" aria-labelledby="demo-h">
+  <div class="banner" role="note"><b>Demo.</b> Synthetic data. Real SDK code. Not a customer deployment.</div>
+  <h2 id="demo-h">A correction, a fresh session, two checks</h2>
+  <p class="story">A user tells an agent their dentist appointment is <b>Tuesday 3:00 pm</b> and that they prefer <b>aisle</b> seats. Two turns later: "Actually, Thursday." Then a fresh session opens on the same memory store and is asked what it remembers. Both runs below use the same agent and the same script. They differ in one thing: how the memory store handles a write to a key that already exists.</p>
+
+  <noscript><p class="note">Turn on JavaScript to see the recorded results. In short: with a store that replaces on write, the fresh session recalls Thursday and keeps the seat preference (check passes). With a store that silently ignores writes to existing keys, it recalls Tuesday (check fails). In both runs the receipts verify as valid.</p></noscript>
+
+  <div id="cases" class="cases" aria-live="polite"><p class="note">Loading recorded results…</p></div>
+
+  <div class="callout" id="why" hidden>
+    <b>Why this matters.</b> In the run on the right the receipt is still <b>valid</b>. It faithfully records that the agent asked the store to keep Thursday and that the store answered <code>{"stored": true}</code>. Whether Thursday is still there is a different question, and only the fresh-session check answers it.
+  </div>
+
+  <div class="live">
+    <h3>Run it yourself</h3>
+    <p>Same Python code, executed in your browser by <a href="https://pyodide.org">Pyodide</a>. It downloads a Python runtime (about 10 MB) the first time. Nothing is sent anywhere.</p>
+    <p><button id="runlive" class="btn" type="button">Run it live in my browser</button> <span id="livestatus" class="status" role="status"></span></p>
+    <p>Or on your machine:</p>
+<pre><code>git clone https://github.com/Yatsuiii/agentreceipts-site
+cd agentreceipts-site/public/py
+python3 memory_demo.py            # prints both runs
+python3 memory_demo.py --json     # full receipts and check results</code></pre>
+    <p class="small">Python 3.10+, standard library only. The demo uses the <a href="https://github.com/Yatsuiii/reproduction-receipts/tree/main/agent-receipts">agent-receipts</a> SDK, vendored here at a pinned commit.</p>
+  </div>
+</section>
+
+<section id="limits" aria-labelledby="limits-h">
+  <h2 id="limits-h">What a receipt proves, and what it doesn't</h2>
+  <div class="two">
+    <div>
+      <h3>It proves</h3>
+      <ul>
+        <li>Each tool call was recorded with its exact arguments, result or error, and time.</li>
+        <li>Nothing was edited, removed, reordered or added since signing, and the receipt wasn't cut short.</li>
+        <li>It was signed by the key the deployer vouched for. A third party needs only the file and the public key.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>It does not prove</h3>
+      <ul>
+        <li>That a tool did what it claimed. The store above said <code>stored: true</code> and the receipt says so too.</li>
+        <li>That a correction is still in memory later. That takes a separate check like the one in the demo.</li>
+        <li>Protection from whoever holds the signing key rewriting the whole file. Anchoring in a public log narrows that; see the README for what it still misses.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="small">In the SDK's frozen tampering tests, agent-receipts caught 13 of 14 attacks, an unsigned hash chain 5 (4 once a flaw in my simulated attacker is removed), and a plain log 1. The cases, the misses and how to re-run them are in the <a href="https://github.com/Yatsuiii/reproduction-receipts/blob/main/agent-receipts/README.md">README</a>. There is one live Rekor anchor so far, from a demo with a throwaway key.</p>
+</section>
+
+<section id="pilot" aria-labelledby="pilot-h">
+  <h2 id="pilot-h">Paid pilot, in writing</h2>
+  <p>If your team ships agents with persistent memory and wants this check running against your real store, write to me. No call needed. Tell me which memory backend you use, how corrections reach it, and what a wrong recall costs you. I reply in writing with scope, timeline and price.</p>
+  <p class="cta"><a class="btn" id="mailto" href="mailto:battyrises@gmail.com?subject=Agent%20Receipts%20pilot&amp;body=Memory%20backend%3A%0AHow%20corrections%20reach%20it%3A%0AWhat%20a%20wrong%20recall%20costs%3A%0A">Email battyrises@gmail.com</a></p>
+  <p class="small">I have no customers for this yet. A pilot would be the first, so you'd be shaping what gets built.</p>
+</section>
+
+<section class="about" aria-labelledby="about-h">
+  <h2 id="about-h">Who's behind it</h2>
+  <p>Built by <b>Yatsu</b> (Raghav Sharma), a Python engineer in Bengaluru working on agent infrastructure. Fixes merged in Google's Agent Development Kit, the A2A Python SDK and agentrust's cMCP. <a href="https://yatsu.work">yatsu.work</a> · <a href="https://github.com/Yatsuiii">GitHub</a></p>
+</section>
+</main>
+
+<footer>
+  <p>agent-receipts SDK vendored from <a href="https://github.com/Yatsuiii/reproduction-receipts/tree/c182166adf16605f971bcc7c6a9def17eaee74f1/agent-receipts">commit c182166</a>, MIT licence. Site source: <a href="https://github.com/Yatsuiii/agentreceipts-site">Yatsuiii/agentreceipts-site</a>. No cookies, no analytics.</p>
+</footer>
+
+<script>window.PYODIDE_SRI="sha384-i3R37b3tF+HWudsUf1VSEOY2YxwSNMqY8DQa9Z0O3xh+NkJ9o+yjcGyIi5huj+nB";</script>
+<script src="app.js" defer></script>
+</body>
+</html>

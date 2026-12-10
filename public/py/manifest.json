@@ -1,0 +1,15 @@
+{
+ "files": [
+  "agent_receipts/__init__.py",
+  "agent_receipts/__main__.py",
+  "agent_receipts/canon.py",
+  "agent_receipts/ed25519.py",
+  "agent_receipts/mcp.py",
+  "agent_receipts/p256.py",
+  "agent_receipts/recorder.py",
+  "agent_receipts/rekor.py",
+  "agent_receipts/tools.py",
+  "agent_receipts/verify.py",
+  "memory_demo.py"
+ ]
+}
