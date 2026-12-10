@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Agent Receipts: did your agent's correction actually stick?</title>
+<title>Agent Receipts: a signed record of what your agent did, checkable offline</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0a0c0f">
 <meta name="description" content="Signed, chained records of what an AI agent's tool calls did, checkable offline. A runnable demo shows a receipt and a separate memory check side by side. Open source, MIT.">
 <link rel="canonical" href="https://agentreceipts.tech/">
-<meta property="og:title" content="Agent Receipts: did your agent's correction actually stick?">
+<meta property="og:title" content="Agent Receipts: a signed record of what your agent did, checkable offline">
 <meta property="og:description" content="A signed receipt shows what an agent recorded. A separate check shows whether a correction survived in memory. Runnable demo, synthetic data.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://agentreceipts.tech/">
@@ -25,6 +25,7 @@
     <span>Agent Receipts</span>
   </a>
   <nav aria-label="Sections">
+    <a href="#evidence">Merged work</a>
     <a href="#demo">Demo</a>
     <a href="#limits">What it proves</a>
     <a href="#pilot">Paid pilot</a>
@@ -36,14 +37,10 @@
 <section class="hero">
   <div class="hero-copy">
     <p class="eyebrow"><span class="dot"></span>For teams shipping agents with persistent memory</p>
-    <h1>The receipt says <em class="g">valid</em>.<br>The memory says <em class="r">Tuesday</em>.</h1>
-    <p class="lede">Agent Receipts writes a signed, chained record of every tool call an agent makes, so someone who wasn't there can check what it did, offline. A receipt shows what was recorded. It does not show that a correction survived in memory. The demo runs both checks and keeps them apart.</p>
+    <h1>A signed record of what your agent did, checkable offline by someone who wasn't there.</h1>
+    <p class="lede">Agent Receipts is an open-source Python SDK. It writes a signed, chained record of every tool call an agent makes. A receipt shows what was recorded. It does not show that a correction survived in memory, and the demo below runs both checks and keeps them apart.</p>
     <p class="cta"><a class="btn primary" href="#demo">See the demo</a><a class="btn" href="#pilot">Ask about a paid pilot</a></p>
-    <ul class="facts" aria-label="Key facts">
-      <li><b>Open source</b><span>MIT, pure Python, no dependencies</span></li>
-      <li><b>Offline</b><span>Verify with the file and a public key</span></li>
-      <li><b>Real code</b><span>The demo runs the SDK itself</span></li>
-    </ul>
+    <p class="verline">agent-receipts v0.0.1 · pre-release · MIT · page last updated 10 Dec 2026</p>
   </div>
 
   <div class="hero-visual" aria-label="A valid receipt next to a failed memory check">
@@ -71,6 +68,21 @@
     </div>
     <p class="caption">Synthetic demo. The store reported <code>stored: true</code> on every write.</p>
   </div>
+</section>
+
+<section id="evidence" class="block" aria-labelledby="ev-h">
+  <h2 id="ev-h">Merged work behind this</h2>
+  <p class="story">A record is only as trustworthy as the code that handles it. These are fixes I wrote that other projects merged. Dates are GitHub merge dates, except the two Google ADK entries, which are commit dates.</p>
+  <ul class="ev">
+    <li><time datetime="2026-10-29">29 Oct 2026</time><a href="https://github.com/agentrust-io/cmcp/pull/779">agentrust-io/cmcp #779</a><span>Opt-in sealed signing key on the TPM tier.</span></li>
+    <li><time datetime="2026-10-23">23 Oct 2026</time><a href="https://github.com/a2aproject/a2a-python/pull/1366">a2aproject/a2a-python #1366</a><span>When an agent's executor crashed, the client was still told the task was submitted. A failed task now shows as failed.</span></li>
+    <li><time datetime="2026-10-08">8 Oct 2026</time><a href="https://github.com/google/adk-python/commit/7099ce45">google/adk-python 7099ce45</a><span>The A2A converters dropped long-running tool ids, so a call waiting on human input looked finished.</span></li>
+    <li><time datetime="2026-09-01">1 Sep 2026</time><a href="https://github.com/google/adk-python/commit/3a37d7ac">google/adk-python 3a37d7ac</a><span>Vertex memory search dropped custom_metadata on every read.</span></li>
+    <li><time datetime="2026-08-21">21 Aug 2026</time><a href="https://github.com/agentrust-io/cmcp/pull/544">agentrust-io/cmcp #544</a><span>Hardened the JSON-RPC gate on the mock MCP upstream.</span></li>
+    <li><time datetime="2026-08-17">17 Aug 2026</time><a href="https://github.com/datahub-project/datahub/pull/18900">datahub-project/datahub #18900</a><span>raiseIncident can take a caller-provided id, so retries are safe.</span></li>
+    <li><time datetime="2026-08-10">10 Aug 2026</time><a href="https://github.com/datahub-project/datahub/pull/18826">datahub-project/datahub #18826</a><span>Incident updates no longer wipe fields the caller didn't send.</span></li>
+  </ul>
+  <p class="small">17 merged PRs in total, plus two fixes that landed in Google ADK. <a href="https://github.com/search?q=author%3AYatsuiii+is%3Apr+is%3Amerged&amp;type=pullrequests">All of them on GitHub</a>.</p>
 </section>
 
 <section id="demo" class="block" aria-labelledby="demo-h">
@@ -130,7 +142,7 @@ python3 memory_demo.py --json     # full receipts and check results</code></pre>
       </ul>
     </div>
   </div>
-  <p class="small">In the SDK's frozen tampering tests, agent-receipts caught 13 of 14 attacks, an unsigned hash chain 5 (4 once a flaw in my simulated attacker is removed), and a plain log 1. The cases, the misses and how to re-run them are in the <a href="https://github.com/Yatsuiii/reproduction-receipts/blob/main/agent-receipts/README.md">README</a>. There is one live Rekor anchor so far, from a demo with a throwaway key.</p>
+  <p class="small">In the SDK's frozen tampering tests, agent-receipts caught 13 of 14 attacks, an unsigned hash chain 5 (4 once a flaw in my simulated attacker is removed), and a plain log 1. The cases, the misses and how to re-run them are in the <a href="https://github.com/Yatsuiii/reproduction-receipts/blob/main/agent-receipts/README.md">README</a>. There is one live Rekor anchor so far, from a demo with a throwaway key: <a href="https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4033359777">log index 4033359777</a>, recorded 21 Nov 2026.</p>
 </section>
 
 <section id="pilot" class="block" aria-labelledby="pilot-h">
@@ -154,7 +166,7 @@ python3 memory_demo.py --json     # full receipts and check results</code></pre>
 </main>
 
 <footer>
-  <p>agent-receipts SDK vendored from <a href="https://github.com/Yatsuiii/reproduction-receipts/tree/c182166adf16605f971bcc7c6a9def17eaee74f1/agent-receipts">commit c182166</a>, MIT licence. Site source: <a href="https://github.com/Yatsuiii/agentreceipts-site">Yatsuiii/agentreceipts-site</a>. No cookies, no analytics.</p>
+  <p>agent-receipts SDK vendored from <a href="https://github.com/Yatsuiii/reproduction-receipts/tree/c182166adf16605f971bcc7c6a9def17eaee74f1/agent-receipts">commit c182166</a>, MIT licence. Site source: <a href="https://github.com/Yatsuiii/agentreceipts-site">Yatsuiii/agentreceipts-site</a>. No cookies, no analytics. Page last updated 10 Dec 2026.</p>
 </footer>
 
 <script>window.PYODIDE_SRI="sha384-i3R37b3tF+HWudsUf1VSEOY2YxwSNMqY8DQa9Z0O3xh+NkJ9o+yjcGyIi5huj+nB";</script>
