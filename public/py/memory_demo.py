@@ -129,20 +129,49 @@ def run_all() -> dict:
         }
 
 
-def _print(res: dict) -> None:
-    print("DEMO with synthetic data. Not a customer deployment.\n")
+def tamper_demo() -> dict:
+    """Edit one line of the failing run's session-1 receipt, then verify it again. The chain must reject the edit."""
+    with tempfile.TemporaryDirectory() as d:
+        work = Path(d)
+        run_case("Correction lost", "insert_if_absent", work)
+        receipt = work / "insert_if_absent.session1.jsonl"
+        signer = Signer.from_seed(DEMO_SEED)
+        before = _verified(receipt, signer)
+        lines = receipt.read_text().splitlines()
+        i = next(n for n, line in enumerate(lines) if json.loads(line).get("seq") == 3)
+        rec = json.loads(lines[i])
+        rec["args"]["value"] = OLD                  # rewrite history: the user never said Thursday
+        lines[i] = json.dumps(rec, sort_keys=True, separators=(",", ":"))
+        receipt.write_text("\n".join(lines) + "\n")
+        return {"edited_seq": 3, "edit": f"{NEW!r} -> {OLD!r}", "before": before, "after": _verified(receipt, signer)}
+
+
+def text_tamper(t: dict) -> str:
+    a = t["after"]
+    return "\n".join([
+        f"receipt as written      : {'VALID' if t['before']['ok'] else 'INVALID'}  ({t['before']['calls']} calls)",
+        f"edit line {t['edited_seq']} value        : {t['edit']}",
+        f"receipt after the edit  : {'VALID' if a['ok'] else 'INVALID ' + ','.join(a['codes'])}  ({a['calls']} calls)"])
+
+
+def text_all(res: dict) -> str:
+    out = ["DEMO with synthetic data. Not a customer deployment.", ""]
     for c in res["cases"]:
-        print(f"== {c['label']}   (store: {c['store_mode']}: {c['store_behaviour']})")
+        out.append(f"== {c['label']}   (store: {c['store_mode']}: {c['store_behaviour']})")
         for s in ("session1", "session2"):
             v = c["receipts"][s]["verify"]
-            print(f"   receipt {s}: {'VALID' if v['ok'] else 'INVALID ' + ','.join(v['codes'])}  ({v['calls']} calls)")
+            out.append(f"   receipt {s}: {'VALID' if v['ok'] else 'INVALID ' + ','.join(v['codes'])}  ({v['calls']} calls)")
         k = c["check"]
-        print(f"   check, fresh session: appointment = {k['recalled']['appointment']!r}   seat = {k['recalled']['seat_preference']!r}")
-        print(f"   corrected fact survived: {k['corrected_fact_survived']}   unrelated preference kept: {k['unrelated_preference_kept']}"
-              f"   -> {'PASS' if k['pass'] else 'FAIL'}\n")
-    print("A valid receipt shows what was recorded. Only the check shows whether the correction survived.")
+        out.append(f"   check, fresh session: appointment = {k['recalled']['appointment']!r}   seat = {k['recalled']['seat_preference']!r}")
+        out.append(f"   corrected fact survived: {k['corrected_fact_survived']}   unrelated preference kept: {k['unrelated_preference_kept']}"
+                   f"   -> {'PASS' if k['pass'] else 'FAIL'}")
+        out.append("")
+    out.append("A valid receipt shows what was recorded. Only the check shows whether the correction survived.")
+    return "\n".join(out)
 
 
 if __name__ == "__main__":
+    if "--tamper" in sys.argv:
+        print(text_tamper(tamper_demo())); sys.exit(0)
     out = run_all()
-    print(json.dumps(out, indent=1)) if "--json" in sys.argv else _print(out)
+    print(json.dumps(out, indent=1)) if "--json" in sys.argv else print(text_all(out))

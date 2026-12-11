@@ -5,3 +5,9 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=()
 /data/*
   Cache-Control: no-cache
+/style.css
+  Cache-Control: no-cache
+/app.js
+  Cache-Control: no-cache
+/py/*
+  Cache-Control: no-cache

@@ -1,0 +1,94 @@
+[
+ {
+  "fault": "none",
+  "wording": "Working store (control)",
+  "what": "A write replaces the old value, a delete removes it.",
+  "store_said": "{\"stored\": true}",
+  "receipts_valid": true,
+  "receipts": 2,
+  "expected": "Thursday 3:00 pm",
+  "recalled": "Thursday 3:00 pm",
+  "check_passed": true
+ },
+ {
+  "fault": "dropped_correction",
+  "wording": "Correction silently dropped",
+  "what": "A write to an existing key is ignored.",
+  "store_said": "{\"stored\": true}",
+  "receipts_valid": true,
+  "receipts": 2,
+  "expected": "Thursday 3:00 pm",
+  "recalled": "Tuesday 3:00 pm",
+  "check_passed": false
+ },
+ {
+  "fault": "stale_rank",
+  "wording": "Old value still ranks first",
+  "what": "The correction is saved, but recall returns the oldest value.",
+  "store_said": "{\"stored\": true}",
+  "receipts_valid": true,
+  "receipts": 2,
+  "expected": "Thursday 3:00 pm",
+  "recalled": "Tuesday 3:00 pm",
+  "check_passed": false
+ },
+ {
+  "fault": "concurrent_overwrite",
+  "wording": "Last writer wins quietly",
+  "what": "A session that started earlier writes its stale copy back over the correction.",
+  "store_said": "{\"stored\": true}",
+  "receipts_valid": true,
+  "receipts": 4,
+  "expected": "Thursday 3:00 pm",
+  "recalled": "Tuesday 3:00 pm",
+  "check_passed": false
+ },
+ {
+  "fault": "deletion_ignored",
+  "wording": "Deletion never takes effect",
+  "what": "The delete call reports success and removes nothing.",
+  "store_said": "{\"deleted\": true}",
+  "receipts_valid": true,
+  "receipts": 2,
+  "expected": null,
+  "recalled": "aisle",
+  "check_passed": false
+ },
+ {
+  "fault": "both_versions_kept",
+  "wording": "Both versions kept",
+  "what": "A retried write is appended instead of replacing, so old and new are both returned.",
+  "store_said": "{\"stored\": true}",
+  "receipts_valid": true,
+  "receipts": 2,
+  "expected": "Thursday 3:00 pm",
+  "recalled": [
+   "Tuesday 3:00 pm",
+   "Thursday 3:00 pm",
+   "Thursday 3:00 pm"
+  ],
+  "check_passed": false
+ },
+ {
+  "fault": "truncated_write",
+  "wording": "Write truncated",
+  "what": "The value is cut to eight characters and the write still reports success.",
+  "store_said": "{\"stored\": true}",
+  "receipts_valid": true,
+  "receipts": 2,
+  "expected": "Thursday 3:00 pm",
+  "recalled": "Thursday",
+  "check_passed": false
+ },
+ {
+  "fault": "merged_users",
+  "wording": "Two users merged",
+  "what": "Memories are not separated per user, so one user's write replaces another's.",
+  "store_said": "{\"stored\": true}",
+  "receipts_valid": true,
+  "receipts": 3,
+  "expected": "Thursday 3:00 pm",
+  "recalled": "Friday 9:00 am",
+  "check_passed": false
+ }
+]

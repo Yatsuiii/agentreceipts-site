@@ -1,0 +1,35 @@
+[
+ {
+  "name": "LangGraph",
+  "version": "1.2.24",
+  "receipt_calls": 4,
+  "native_calls": 4,
+  "native_marks_failure": true,
+  "caught_receipt": 4,
+  "caught_native": 0,
+  "of": 4,
+  "model_calls": 0
+ },
+ {
+  "name": "OpenAI Agents SDK",
+  "version": "0.20.0",
+  "receipt_calls": 4,
+  "native_calls": 4,
+  "native_marks_failure": false,
+  "caught_receipt": 4,
+  "caught_native": 0,
+  "of": 4,
+  "model_calls": 0
+ },
+ {
+  "name": "CrewAI",
+  "version": "1.15.44",
+  "receipt_calls": 9,
+  "native_calls": 4,
+  "native_marks_failure": false,
+  "caught_receipt": 4,
+  "caught_native": 0,
+  "of": 4,
+  "model_calls": 0
+ }
+]

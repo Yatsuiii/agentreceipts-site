@@ -2,175 +2,177 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Agent Receipts: a signed record of what your agent did, checkable offline</title>
+<title>Agent Receipts</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0a0c0f">
-<meta name="description" content="Signed, chained records of what an AI agent's tool calls did, checkable offline. A runnable demo shows a receipt and a separate memory check side by side. Open source, MIT.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f4f5f6">
+<meta name="description" content="A valid receipt and a wrong answer, at the same time. Open source signed records of an AI agent's tool calls, checkable offline, with an interactive memory demo.">
 <link rel="canonical" href="https://agentreceipts.tech/">
-<meta property="og:title" content="Agent Receipts: a signed record of what your agent did, checkable offline">
-<meta property="og:description" content="A signed receipt shows what an agent recorded. A separate check shows whether a correction survived in memory. Runnable demo, synthetic data.">
+<meta property="og:title" content="Agent Receipts">
+<meta property="og:description" content="A valid receipt and a wrong answer, at the same time.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://agentreceipts.tech/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0c0f'/%3E%3Cpath d='M9 7h14v18l-3.5-2.6L16 25l-3.5-2.6L9 25z' fill='%23f1ead8'/%3E%3Cpath d='M12.5 12h7M12.5 15.5h7M12.5 19h4' stroke='%230a0c0f' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2314213d'/%3E%3Cpath d='M9 7h14v18l-3.5-2.6L16 25l-3.5-2.6L9 25z' fill='%23f4f5f6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=202612111729">
 </head>
 <body>
-<a class="skip" href="#demo">Skip to the demo</a>
-<div class="glow" aria-hidden="true"></div>
 
 <header class="top">
-  <a class="brand" href="/" aria-label="Agent Receipts home">
-    <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path d="M7 3h18v26l-4.5-3.3L16 29l-4.5-3.3L7 29z" fill="currentColor"/><path d="M11 10h10M11 14.5h10M11 19h6" stroke="var(--bg)" stroke-width="2" stroke-linecap="round"/></svg>
-    <span>Agent Receipts</span>
-  </a>
-  <nav aria-label="Sections">
-    <a href="#evidence">Merged work</a>
-    <a href="#demo">Demo</a>
-    <a href="#limits">What it proves</a>
-    <a href="#pilot">Paid pilot</a>
-    <a class="pill" href="https://github.com/Yatsuiii/reproduction-receipts/tree/main/agent-receipts">GitHub <span aria-hidden="true">↗</span></a>
-  </nav>
+  <a class="name" href="/">Agent Receipts</a>
+  <nav aria-label="Sections"><a href="#demo">Try it</a><a href="#proves">What it proves</a><a href="#pilot">Paid pilot</a><a href="https://github.com/Yatsuiii/reproduction-receipts/tree/main/agent-receipts">GitHub</a></nav>
 </header>
 
 <main>
-<section class="hero">
-  <div class="hero-copy">
-    <p class="eyebrow"><span class="dot"></span>For teams shipping agents with persistent memory</p>
-    <h1>A signed record of what your agent did, checkable offline by someone who wasn't there.</h1>
-    <p class="lede">Agent Receipts is an open-source Python SDK. It writes a signed, chained record of every tool call an agent makes. A receipt shows what was recorded. It does not show that a correction survived in memory, and the demo below runs both checks and keeps them apart.</p>
-    <p class="cta"><a class="btn primary" href="#demo">See the demo</a><a class="btn" href="#pilot">Ask about a paid pilot</a></p>
-    <p class="verline">agent-receipts v0.0.1 · pre-release · MIT · page last updated 11 Dec 2026</p>
+<section class="lead" id="demo">
+  <h1>A valid receipt and a wrong answer, at the same time.</h1>
+  <p class="intro">Agent Receipts signs every step an AI agent takes, so the record cannot be quietly edited. It cannot tell you whether the agent remembered correctly.</p>
+  <p class="who">For teams that ship agents with memory between sessions. I am looking for a first paid pilot: <a href="mailto:founder@agentreceipts.tech?subject=Agent%20Receipts%20pilot">founder@agentreceipts.tech</a>.</p>
+
+  <p class="choice" id="choice">Run it with a store that <button type="button" id="mode-bad" aria-pressed="true">ignores repeat writes</button><button type="button" id="mode-good" aria-pressed="false">replaces on write</button></p>
+
+  <div class="exhibit" aria-labelledby="ex1">
+    <p class="cap" id="ex1">Exhibit 1. Receipt for one session of a synthetic agent and store, three calls. The user said Tuesday 3:00 pm, then "actually, Thursday". Edit any value to see the check reject it.</p>
+    <div class="scroll"><table class="ledger mono wrap" id="ledger"></table></div>
+    <p class="verdict mono" id="verify" role="status"></p>
   </div>
 
-  <div class="hero-visual" aria-label="A valid receipt next to a failed memory check">
-    <figure class="paper" id="heroPaper">
-      <figcaption class="p-head"><span>AGENT RECEIPT</span><span class="muted">demo-agent</span></figcaption>
-      <div class="rows">
-        <div class="row" style="--i:0"><span class="n">1</span><span class="t">memory.put</span><span class="a">appointment = Tuesday 3:00 pm</span><span class="s">stored</span></div>
-        <div class="row" style="--i:1"><span class="n">2</span><span class="t">memory.put</span><span class="a">seat_preference = aisle</span><span class="s">stored</span></div>
-        <div class="row" style="--i:2"><span class="n">3</span><span class="t">memory.put</span><span class="a">appointment = Thursday 3:00 pm</span><span class="s">stored</span></div>
-      </div>
-      <div class="p-foot" style="--i:3">
-        <span class="muted">signed · hash-chained · closed</span>
-        <span class="stamp ok">VALID</span>
-      </div>
-    </figure>
-    <div class="arrow" aria-hidden="true">
-      <svg viewBox="0 0 24 56" width="24" height="56"><path d="M12 0v46M5 38l7 10 7-10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span>fresh session</span>
-    </div>
-    <div class="check" id="heroCheck" style="--i:4">
-      <div class="c-head">MEMORY CHECK</div>
-      <div class="c-row"><span class="muted">appointment</span><span><s>Thursday 3:00 pm</s></span></div>
-      <div class="c-row"><span class="muted">recalled</span><b class="r">Tuesday 3:00 pm</b></div>
-      <span class="stamp bad">FAILED</span>
-    </div>
-    <p class="caption">Synthetic demo. The store reported <code>stored: true</code> on every write.</p>
+  <div class="exhibit" aria-labelledby="ex2">
+    <p class="cap" id="ex2">Exhibit 2. A new session on the same store.</p>
+    <div class="scroll"><table class="ledger mono wrap"><thead><tr><th>asked</th><th>returned</th><th>the user said</th><th>check</th></tr></thead>
+    <tbody><tr><td>appointment</td><td id="r-ret"></td><td id="r-said">Thursday 3:00 pm</td><td id="r-chk"></td></tr></tbody></table></div>
+  </div>
+
+  <div class="exhibit wide" aria-labelledby="ex3">
+    <p class="cap" id="ex3"><span class="pt">Exhibit 3. The receipt caught all 12 tamper cases on three real agent frameworks. Their own records caught none.</span> Each framework runs the same four-call plan, one call failing, in its own runtime, with a scripted stand-in for the model so no API is called. The expected results were frozen before the adapters were written.</p>
+    <div class="scroll"><table class="ledger mono wrap">
+    <thead><tr><th>framework</th><th>tool runs in receipt / in its own record</th><th>own record marks the failure as an error</th><th>tamper cases caught: receipt / own record</th></tr></thead>
+    <tbody>
+<tr><td>LangGraph 1.2.24</td><td>4 / 4</td><td>yes</td><td>4 / 0 of 4</td></tr>
+<tr><td>OpenAI Agents SDK 0.20.0</td><td>4 / 4</td><td>no</td><td>4 / 0 of 4</td></tr>
+<tr><td>CrewAI 1.15.44</td><td>9 / 4</td><td>no</td><td>4 / 0 of 4</td></tr>
+    </tbody></table></div>
+    <p class="verdict prose">CrewAI re-ran the failing tool six times on its own, confirmed by a counter inside the tool, and its own record shows one call. Not tested: a real model choosing the calls, streaming, parallel calls. Source: <a href="https://github.com/Yatsuiii/reproduction-receipts/tree/main/agent-receipts/examples/frameworks">examples/frameworks</a>.</p>
+  </div>
+  <div class="exhibit wide" aria-labelledby="ex4">
+    <p class="cap" id="ex4"><span class="pt">Exhibit 4. Mem0 answered 16 of 16 correctly, Graphiti 8 of 16.</span> Preregistered check of 11 Dec 2026: a fact is stated, corrected three times across sessions, and a new session answers from what the backend returns. Four synthetic scenarios, four repeats, one extraction and answering model (muse-spark-1.3), string matching and no model judge.</p>
+    <div class="scroll"><table class="ledger mono wrap">
+    <thead><tr><th>arm</th><th>trials</th><th>current value</th><th>an old value</th><th>no memory returned</th><th>receipts verified</th></tr></thead>
+    <tbody>
+    <tr><td>Control: store that replaces</td><td>16</td><td>16</td><td>0</td><td>0</td><td>16</td></tr>
+    <tr><td>Control: store that keeps the first write</td><td>16</td><td>0</td><td>16</td><td>0</td><td>16</td></tr>
+    <tr><td>Raw timestamped log, no extraction</td><td>16</td><td>16</td><td>0</td><td>0</td><td>16</td></tr>
+    <tr><td>Mem0 2.2.1, default settings</td><td>16</td><td>16</td><td>0</td><td>0</td><td>16</td></tr>
+    <tr><td>Graphiti 0.32.1 with FalkorDB</td><td>16</td><td><span class="bad">8</span></td><td>0</td><td><span class="bad">8</span></td><td>16</td></tr>
+    </tbody></table></div>
+    <p class="verdict prose">Mem0 did not fail on these scenarios and ties the raw log, so no difference is established at 16 trials, and my prediction that it would fail was wrong. Mem0 still keeps the old records. Its extracted text says which value replaced which, so the model can tell. Graphiti returned nothing in all 8 dentist and deadline trials: it stores facts as links between entities, and its extractor did not treat a day or a date as an entity, so it kept no fact at all. City and editor worked 8 of 8. That result is for this setup, with Muse as the extraction model rather than the models Graphiti is documented for. Not run: Letta and hosted services. Older check (001), where Mem0 kept the old record beside the correction in 20 of 20 trials: <a href="https://github.com/Yatsuiii/agentreceipts-site/blob/main/experiments/real-backend-001/RESULT.md">001</a>. Full result, harness and raw trials: <a href="https://github.com/Yatsuiii/agentreceipts-site/blob/main/experiments/real-backend-002/RESULT.md">002</a>.</p>
+  </div>
+  <div class="exhibit wide" aria-labelledby="ex5">
+    <p class="cap" id="ex5"><span class="pt">Exhibit 5. The receipts stay valid in all eight runs while the check fails on all seven faults.</span> Each fault is planted in a store I wrote for this test, so these rows show what the check can see, not how often real products fail. The receipt records what the store said, and the check asks what it now holds.</p>
+    <div class="scroll"><table class="ledger mono wrap">
+    <thead><tr><th>fault</th><th>what the store does</th><th>store said</th><th>receipts</th><th>recalled</th><th>should be</th><th>check</th></tr></thead>
+    <tbody>
+<tr><td>Working store (control)</td><td class="dim">A write replaces the old value, a delete removes it.</td><td>{&quot;stored&quot;: true}</td><td>VALID</td><td>Thursday 3:00 pm</td><td>Thursday 3:00 pm</td><td><span class="ok">PASS</span></td></tr>
+<tr><td>Correction silently dropped</td><td class="dim">A write to an existing key is ignored.</td><td>{&quot;stored&quot;: true}</td><td>VALID</td><td>Tuesday 3:00 pm</td><td>Thursday 3:00 pm</td><td><span class="bad">FAILED</span></td></tr>
+<tr><td>Old value still ranks first</td><td class="dim">The correction is saved, but recall returns the oldest value.</td><td>{&quot;stored&quot;: true}</td><td>VALID</td><td>Tuesday 3:00 pm</td><td>Thursday 3:00 pm</td><td><span class="bad">FAILED</span></td></tr>
+<tr><td>Last writer wins quietly</td><td class="dim">A session that started earlier writes its stale copy back over the correction.</td><td>{&quot;stored&quot;: true}</td><td>VALID</td><td>Tuesday 3:00 pm</td><td>Thursday 3:00 pm</td><td><span class="bad">FAILED</span></td></tr>
+<tr><td>Deletion never takes effect</td><td class="dim">The delete call reports success and removes nothing.</td><td>{&quot;deleted&quot;: true}</td><td>VALID</td><td>aisle</td><td>none</td><td><span class="bad">FAILED</span></td></tr>
+<tr><td>Both versions kept</td><td class="dim">A retried write is appended instead of replacing, so old and new are both returned.</td><td>{&quot;stored&quot;: true}</td><td>VALID</td><td>[&quot;Tuesday 3:00 pm&quot;, &quot;Thursday 3:00 pm&quot;, &quot;Thursday 3:00 pm&quot;]</td><td>Thursday 3:00 pm</td><td><span class="bad">FAILED</span></td></tr>
+<tr><td>Write truncated</td><td class="dim">The value is cut to eight characters and the write still reports success.</td><td>{&quot;stored&quot;: true}</td><td>VALID</td><td>Thursday</td><td>Thursday 3:00 pm</td><td><span class="bad">FAILED</span></td></tr>
+<tr><td>Two users merged</td><td class="dim">Memories are not separated per user, so one user&#x27;s write replaces another&#x27;s.</td><td>{&quot;stored&quot;: true}</td><td>VALID</td><td>Friday 9:00 am</td><td>Thursday 3:00 pm</td><td><span class="bad">FAILED</span></td></tr>
+    </tbody></table></div>
+    <p class="verdict prose">receipts valid in 8 of 8, check failed in 7 of 7 faults and passed on the working store. Reproduce: <code>python3 py/memory_faults.py</code></p>
+  </div>
+  <div class="exhibit wide" aria-labelledby="ex6">
+    <p class="cap" id="ex6"><span class="pt">Exhibit 6. The SDK caught 13 of 14 simulated attacks on the receipt file, the unsigned hash chain 5, the plain log 1.</span> A script I wrote runs them against my own SDK, with the expected results frozen before the SDK existed (harness at commit c182166). Caught means the verifier rejected the file, and the attacker repairs whatever the baselines' formats let anyone repair.</p>
+    <div class="scroll"><table class="ledger mono wrap">
+    <thead><tr><th>attack</th><th>agent-receipts</th><th>unsigned hash chain</th><th>plain log</th></tr></thead>
+    <tbody>
+<tr><td>Change a call&#x27;s arguments</td><td>caught</td><td><span class="bad">missed</span></td><td><span class="bad">missed</span></td></tr>
+<tr><td>Change a call&#x27;s result</td><td>caught</td><td><span class="bad">missed</span></td><td><span class="bad">missed</span></td></tr>
+<tr><td>Rewrite a failed call as a success</td><td>caught</td><td><span class="bad">missed</span></td><td><span class="bad">missed</span></td></tr>
+<tr><td>Delete a call from the middle</td><td>caught</td><td><span class="bad">missed</span></td><td><span class="bad">missed</span></td></tr>
+<tr><td>Swap the order of calls</td><td>caught</td><td>caught</td><td><span class="bad">missed</span></td></tr>
+<tr><td>Cut the end off the file</td><td>caught</td><td><span class="bad">missed</span></td><td><span class="bad">missed</span></td></tr>
+<tr><td>Drop the last call, keep the closing record</td><td>caught</td><td><span class="bad">missed</span></td><td><span class="bad">missed</span></td></tr>
+<tr><td>Edit, then re-sign with another key</td><td>caught</td><td><span class="bad">missed</span></td><td><span class="bad">missed</span></td></tr>
+<tr><td>Insert a signed call from another session</td><td>caught</td><td><span class="bad">missed</span></td><td><span class="bad">missed</span></td></tr>
+<tr><td>Show a different result under the honest digest</td><td>caught</td><td>caught</td><td><span class="bad">missed</span></td></tr>
+<tr><td>Insert a malformed line</td><td>caught</td><td>caught</td><td>caught</td></tr>
+<tr><td>Key holder rewrites and re-signs everything</td><td><span class="bad">missed</span></td><td><span class="bad">missed</span></td><td><span class="bad">missed</span></td></tr>
+<tr><td>Same rewrite, after the close hash was published to a public log</td><td>caught</td><td>caught</td><td><span class="bad">missed</span></td></tr>
+<tr><td>Key holder rewrites with timestamps going backwards</td><td>caught</td><td>caught</td><td><span class="bad">missed</span></td></tr>
+    </tbody></table></div>
+    <p class="verdict prose">agent-receipts caught 13 of 14, the unsigned hash chain 5 (4 once a flaw in my simulated attacker is removed), the plain log 1. The miss is the key holder rewriting and re-signing the whole file, which only a published anchor catches. Reproduce: <code>python3 run_injections.py</code> in the <a href="https://github.com/Yatsuiii/reproduction-receipts/tree/main/agent-receipts">repo</a>.</p>
+  </div>
+  <details class="raw">
+    <summary>Raw output of the real SDK</summary>
+    <pre class="mono out" id="out-run">$ python3 memory_demo.py
+DEMO with synthetic data. Not a customer deployment.
+
+== Correction survives   (store: upsert: A write replaces what is stored.)
+   receipt session1: VALID  (3 calls)
+   receipt session2: VALID  (2 calls)
+   check, fresh session: appointment = &#x27;Thursday 3:00 pm&#x27;   seat = &#x27;aisle&#x27;
+   corrected fact survived: True   unrelated preference kept: True   -&gt; PASS
+
+== Correction lost   (store: insert_if_absent: A write to an existing key is ignored, but the call still reports success.)
+   receipt session1: VALID  (3 calls)
+   receipt session2: VALID  (2 calls)
+   check, fresh session: appointment = &#x27;Tuesday 3:00 pm&#x27;   seat = &#x27;aisle&#x27;
+   corrected fact survived: False   unrelated preference kept: True   -&gt; FAIL
+
+A valid receipt shows what was recorded. Only the check shows whether the correction survived.</pre>
+    <pre class="mono out" id="out-tamper">$ python3 memory_demo.py --tamper
+receipt as written      : VALID  (3 calls)
+edit line 3 value        : &#x27;Thursday 3:00 pm&#x27; -&gt; &#x27;Tuesday 3:00 pm&#x27;
+receipt after the edit  : INVALID bad_signature,chain_broken,digest_mismatch  (3 calls)</pre>
+    <p><button type="button" id="live">Run this in your browser (first run downloads about 10 MB)</button><span id="status" role="status"></span></p>
+    <p class="fine">The check on the page replays what the real SDK reported when it re-verified each record after a rewrite (<code>py/gen_demo_data.py</code>), and any change to a signed record fails the same way. The button above runs the same Python through <a href="https://pyodide.org">Pyodide</a>, downloads about 10 MB the first time and sends nothing anywhere. On your machine, with Python 3.10 or later and no dependencies: <code>git clone https://github.com/Yatsuiii/agentreceipts-site</code>, then <code>cd agentreceipts-site/public/py</code> and <code>python3 memory_demo.py</code>. Synthetic data, real SDK, not a customer deployment.</p>
+  </details>
+</section>
+
+<section class="sec" id="why">
+  <h2>Why a log is not evidence</h2>
+  <div class="body">
+    <p>Logs are written by the system being audited, so a tamper evident record proves the record and says nothing about the behaviour. Buyers are starting to ask for evidence, and the only thing a vendor can hand them is a log it wrote itself.</p>
+    <p>What I sell is one fixed scope attestation on a named commit, with checks your own engineers can run again.</p>
   </div>
 </section>
 
-<section id="evidence" class="block" aria-labelledby="ev-h">
-  <h2 id="ev-h">Merged work behind this</h2>
-  <p class="story">A record is only as trustworthy as the code that handles it. These are fixes I wrote that other projects merged. Dates are GitHub merge dates, except the two Google ADK entries, which are commit dates.</p>
-  <ul class="ev">
-    <li><time datetime="2026-10-29">29 Oct 2026</time><a href="https://github.com/agentrust-io/cmcp/pull/779">agentrust-io/cmcp #779</a><span>Opt-in sealed signing key on the TPM tier.</span></li>
-    <li><time datetime="2026-10-23">23 Oct 2026</time><a href="https://github.com/a2aproject/a2a-python/pull/1366">a2aproject/a2a-python #1366</a><span>When an agent's executor crashed, the client was still told the task was submitted. A failed task now shows as failed.</span></li>
-    <li><time datetime="2026-10-08">8 Oct 2026</time><a href="https://github.com/google/adk-python/commit/7099ce45">google/adk-python 7099ce45</a><span>The A2A converters dropped long-running tool ids, so a call waiting on human input looked finished.</span></li>
-    <li><time datetime="2026-09-01">1 Sep 2026</time><a href="https://github.com/google/adk-python/commit/3a37d7ac">google/adk-python 3a37d7ac</a><span>Vertex memory search dropped custom_metadata on every read.</span></li>
-    <li><time datetime="2026-08-21">21 Aug 2026</time><a href="https://github.com/agentrust-io/cmcp/pull/544">agentrust-io/cmcp #544</a><span>Hardened the JSON-RPC gate on the mock MCP upstream.</span></li>
-    <li><time datetime="2026-08-17">17 Aug 2026</time><a href="https://github.com/datahub-project/datahub/pull/18900">datahub-project/datahub #18900</a><span>raiseIncident can take a caller-provided id, so retries are safe.</span></li>
-    <li><time datetime="2026-08-10">10 Aug 2026</time><a href="https://github.com/datahub-project/datahub/pull/18826">datahub-project/datahub #18826</a><span>Incident updates no longer wipe fields the caller didn't send.</span></li>
-  </ul>
-  <p class="small">17 merged PRs in total, plus two fixes that landed in Google ADK. <a href="https://github.com/search?q=author%3AYatsuiii+is%3Apr+is%3Amerged&amp;type=pullrequests">All of them on GitHub</a>.</p>
-</section>
-
-<section id="demo" class="block" aria-labelledby="demo-h">
-  <div class="banner" role="note"><b>Demo.</b> Synthetic data. Real SDK code. Not a customer deployment.</div>
-  <h2 id="demo-h">A correction, a fresh session, two checks</h2>
-  <p class="story">A user tells an agent their dentist appointment is <b>Tuesday 3:00 pm</b> and that they prefer <b>aisle</b> seats. Two turns later: "Actually, Thursday." Then a fresh session opens on the same memory store and is asked what it remembers. Both runs use the same agent and the same script. They differ in one thing: how the memory store handles a write to a key that already exists.</p>
-
-  <ol class="steps" aria-label="The scenario">
-    <li><span class="k">1</span><b>Tell</b><span>Tuesday 3:00 pm, aisle seat</span></li>
-    <li><span class="k">2</span><b>Correct</b><span>"Actually, Thursday"</span></li>
-    <li><span class="k">3</span><b>Fresh session</b><span>"What do you remember?"</span></li>
-  </ol>
-
-  <noscript><p class="note">Turn on JavaScript to see the recorded results. In short: with a store that replaces on write, the fresh session recalls Thursday and keeps the seat preference (check passes). With a store that silently ignores writes to existing keys, it recalls Tuesday (check fails). In both runs the receipts verify as valid.</p></noscript>
-
-  <div class="switch" id="switch" role="tablist" aria-label="Memory store behaviour"></div>
-  <div id="cases" class="stage" aria-live="polite"><p class="note">Loading recorded results…</p></div>
-
-  <div class="callout" id="why" hidden>
-    <b>Why this matters.</b> In the failing run the receipt is still <b>valid</b>. It faithfully records that the agent asked the store to keep Thursday and that the store answered <code>{"stored": true}</code>. Whether Thursday is still there is a different question, and only the fresh-session check answers it.
-  </div>
-
-  <div class="live">
-    <div class="live-copy">
-      <h3>Run it yourself</h3>
-      <p>The same Python code, executed in your browser by <a href="https://pyodide.org">Pyodide</a>. It downloads a Python runtime (about 10 MB) the first time. Nothing is sent anywhere.</p>
-      <p class="runrow"><button id="runlive" class="btn primary" type="button">Run it live in my browser</button> <span id="livestatus" class="status" role="status"></span></p>
-    </div>
-    <div class="live-code">
-      <p class="small">Or on your machine, Python 3.10+, standard library only:</p>
-<pre><code>git clone https://github.com/Yatsuiii/agentreceipts-site
-cd agentreceipts-site/public/py
-python3 memory_demo.py            # prints both runs
-python3 memory_demo.py --json     # full receipts and check results</code></pre>
-      <p class="small">The demo uses the <a href="https://github.com/Yatsuiii/reproduction-receipts/tree/main/agent-receipts">agent-receipts</a> SDK, vendored here at a pinned commit.</p>
-    </div>
+<section class="sec" id="proves">
+  <h2>What a receipt proves, and what it does not</h2>
+  <div class="body">
+    <ul class="plain">
+      <li>Each tool call was recorded with its exact arguments, result and time.</li>
+      <li>Nothing was edited, removed, reordered or added since signing, and the receipt was not cut short.</li>
+      <li>It was signed by the key the deployer vouched for, and a third party needs only the file and the public key to check it offline, with <code>python -m agent_receipts verify FILE --trust ACTOR=PUBHEX</code>.</li>
+    </ul>
+    <p>It does not prove that a tool did what it claimed. The store above said <code>stored: true</code> and the receipt says so too, and only a separate check tells you what the store now holds.</p>
+    <p>It also does not protect you from whoever holds the signing key rewriting the whole file. Anchoring in a public log narrows that, and the one live anchor so far uses a throwaway demo key (<a href="https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4033359777">log index 4033359777</a>, 21 Nov 2026).</p>
+    <details class="raw">
+      <summary>Evidence behind these claims</summary>
+      <p>In the SDK's frozen tampering tests agent-receipts caught 13 of 14 attacks, an unsigned hash chain caught 5 (4 once a flaw in my simulated attacker is removed), and a plain log caught 1, with the cases, the misses and the way to re-run them in the <a href="https://github.com/Yatsuiii/reproduction-receipts/blob/main/agent-receipts/README.md">README</a>.</p>
+      <p>On 11 Dec 2026 I ran a preregistered check against a real memory backend, Mem0 2.2.1. In 20 of 20 trials the old Tuesday memory stayed as its own record beside the Thursday correction while all 40 receipts verified. Mem0's default extraction is add-only by design, so this is how it works and not a bug, and the point is that a reader has to resolve the two records. It is a synthetic scenario with one extraction model and nothing is claimed beyond that setup. A second, harder preregistered check (Exhibit 4) found that Mem0 still gave the right answer in 16 of 16 trials (<a href="https://github.com/Yatsuiii/agentreceipts-site/blob/main/experiments/real-backend-001/RESULT.md">result, protocol and raw trials</a>).</p>
+    </details>
   </div>
 </section>
 
-<section id="limits" class="block" aria-labelledby="limits-h">
-  <h2 id="limits-h">What a receipt proves, and what it doesn't</h2>
-  <div class="two">
-    <div class="card good">
-      <h3><span class="ico" aria-hidden="true">✓</span>It proves</h3>
-      <ul>
-        <li>Each tool call was recorded with its exact arguments, result or error, and time.</li>
-        <li>Nothing was edited, removed, reordered or added since signing, and the receipt wasn't cut short.</li>
-        <li>It was signed by the key the deployer vouched for. A third party needs only the file and the public key.</li>
-      </ul>
-    </div>
-    <div class="card warn">
-      <h3><span class="ico" aria-hidden="true">✕</span>It does not prove</h3>
-      <ul>
-        <li>That a tool did what it claimed. The store above said <code>stored: true</code> and the receipt says so too.</li>
-        <li>That a correction is still in memory later. That takes a separate check like the one in the demo.</li>
-        <li>Protection from whoever holds the signing key rewriting the whole file. Anchoring in a public log narrows that; see the README for what it still misses.</li>
-      </ul>
-    </div>
+<section class="sec" id="pilot">
+  <h2>Paid pilot</h2>
+  <div class="body">
+    <p>If your team ships agents with persistent memory, the pilot is one fixed scope attestation written for a named commit of your agent and your real memory store. Write with the memory backend you use, how corrections reach it, and what a wrong recall costs you, and I reply in writing with scope, timeline and price.</p>
+    <p class="mail"><a href="mailto:founder@agentreceipts.tech?subject=Agent%20Receipts%20pilot">founder@agentreceipts.tech</a></p>
+    <p class="fine">It produces evidence a reviewer can weigh. It is not accreditation or certification, and no accredited body is involved. I have no customers for this yet, so a pilot would be the first.</p>
   </div>
-  <p class="small">In the SDK's frozen tampering tests, agent-receipts caught 13 of 14 attacks, an unsigned hash chain 5 (4 once a flaw in my simulated attacker is removed), and a plain log 1. The cases, the misses and how to re-run them are in the <a href="https://github.com/Yatsuiii/reproduction-receipts/blob/main/agent-receipts/README.md">README</a>. There is one live Rekor anchor so far, from a demo with a throwaway key: <a href="https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4033359777">log index 4033359777</a>, recorded 21 Nov 2026.</p>
-  <p class="small"><strong>A real-backend check, 11 Dec 2026.</strong> I preregistered a test of whether a real memory backend keeps a user's correction, then ran it on Mem0 2.2.1: in 20 of 20 trials the old "Tuesday" memory stayed as its own record next to the "Thursday" correction, while all 40 receipts verified. Mem0's default extraction is add-only by design, so this is how it works, not a bug; the point is that a reader has to resolve the two records. Synthetic scenario, one extraction model, nothing claimed beyond that setup. <a href="https://github.com/Yatsuiii/agentreceipts-site/blob/main/experiments/real-backend-001/RESULT.md">Result, protocol and raw trials</a>.</p>
-</section>
-
-<section id="pilot" class="block" aria-labelledby="pilot-h">
-  <div class="pilot">
-    <div>
-      <h2 id="pilot-h">Paid pilot, in writing</h2>
-      <p>If your team ships agents with persistent memory and wants this check running against your real store, write to me. No call needed. Tell me which memory backend you use, how corrections reach it, and what a wrong recall costs you. I reply in writing with scope, timeline and price.</p>
-      <p class="small">I have no customers for this yet. A pilot would be the first, so you'd be shaping what gets built.</p>
-    </div>
-    <div class="pilot-cta">
-      <a class="btn primary big" id="mailto" href="mailto:battyrises@gmail.com?subject=Agent%20Receipts%20pilot&amp;body=Memory%20backend%3A%0AHow%20corrections%20reach%20it%3A%0AWhat%20a%20wrong%20recall%20costs%3A%0A">Email battyrises@gmail.com</a>
-      <span class="small">Three lines is enough.</span>
-    </div>
-  </div>
-</section>
-
-<section class="block about" aria-labelledby="about-h">
-  <h2 id="about-h">Who's behind it</h2>
-  <p>Built by <b>Yatsu</b> (Raghav Sharma), a Python engineer in Bengaluru working on agent infrastructure. Fixes merged in Google's Agent Development Kit, the A2A Python SDK and agentrust's cMCP. <a href="https://yatsu.work">yatsu.work</a> · <a href="https://github.com/Yatsuiii">GitHub</a></p>
 </section>
 </main>
 
 <footer>
-  <p>agent-receipts SDK vendored from <a href="https://github.com/Yatsuiii/reproduction-receipts/tree/c182166adf16605f971bcc7c6a9def17eaee74f1/agent-receipts">commit c182166</a>, MIT licence. Site source: <a href="https://github.com/Yatsuiii/agentreceipts-site">Yatsuiii/agentreceipts-site</a>. No cookies, no analytics. Page last updated 10 Dec 2026.</p>
+  <p>Built by Raghav Sharma. Fixes of mine are merged in Google's Agent Development Kit, the A2A Python SDK, agentrust's cMCP and DataHub. <a href="https://github.com/Yatsuiii">github.com/Yatsuiii</a></p>
+  <p class="fine">Page last updated 11 Dec 2026. MIT licence. No cookies, no analytics.</p>
 </footer>
 
 <script>window.PYODIDE_SRI="sha384-i3R37b3tF+HWudsUf1VSEOY2YxwSNMqY8DQa9Z0O3xh+NkJ9o+yjcGyIi5huj+nB";</script>
-<script src="app.js" defer></script>
+<script src="app.js?v=202612111729" defer></script>
 </body>
 </html>

@@ -1,0 +1,128 @@
+{
+ "stores": {
+  "upsert": {
+   "behaviour": "A write replaces what is stored.",
+   "calls": [
+    {
+     "seq": 1,
+     "tool": "memory.put",
+     "key": "appointment",
+     "value": "Tuesday 3:00 pm"
+    },
+    {
+     "seq": 2,
+     "tool": "memory.put",
+     "key": "seat_preference",
+     "value": "aisle"
+    },
+    {
+     "seq": 3,
+     "tool": "memory.put",
+     "key": "appointment",
+     "value": "Thursday 3:00 pm"
+    }
+   ],
+   "receipt_valid": true,
+   "recalled": {
+    "appointment": "Thursday 3:00 pm",
+    "seat_preference": "aisle"
+   },
+   "expected": {
+    "appointment": "Thursday 3:00 pm",
+    "seat_preference": "aisle"
+   },
+   "pass": true,
+   "edits": {
+    "1": {
+     "ok": false,
+     "codes": [
+      "bad_signature",
+      "chain_broken",
+      "digest_mismatch"
+     ],
+     "calls": 3
+    },
+    "2": {
+     "ok": false,
+     "codes": [
+      "bad_signature",
+      "chain_broken",
+      "digest_mismatch"
+     ],
+     "calls": 3
+    },
+    "3": {
+     "ok": false,
+     "codes": [
+      "bad_signature",
+      "chain_broken",
+      "digest_mismatch"
+     ],
+     "calls": 3
+    }
+   }
+  },
+  "insert_if_absent": {
+   "behaviour": "A write to an existing key is ignored, but the call still reports success.",
+   "calls": [
+    {
+     "seq": 1,
+     "tool": "memory.put",
+     "key": "appointment",
+     "value": "Tuesday 3:00 pm"
+    },
+    {
+     "seq": 2,
+     "tool": "memory.put",
+     "key": "seat_preference",
+     "value": "aisle"
+    },
+    {
+     "seq": 3,
+     "tool": "memory.put",
+     "key": "appointment",
+     "value": "Thursday 3:00 pm"
+    }
+   ],
+   "receipt_valid": true,
+   "recalled": {
+    "appointment": "Tuesday 3:00 pm",
+    "seat_preference": "aisle"
+   },
+   "expected": {
+    "appointment": "Thursday 3:00 pm",
+    "seat_preference": "aisle"
+   },
+   "pass": false,
+   "edits": {
+    "1": {
+     "ok": false,
+     "codes": [
+      "bad_signature",
+      "chain_broken",
+      "digest_mismatch"
+     ],
+     "calls": 3
+    },
+    "2": {
+     "ok": false,
+     "codes": [
+      "bad_signature",
+      "chain_broken",
+      "digest_mismatch"
+     ],
+     "calls": 3
+    },
+    "3": {
+     "ok": false,
+     "codes": [
+      "bad_signature",
+      "chain_broken",
+      "digest_mismatch"
+     ],
+     "calls": 3
+    }
+   }
+  }
+ }
+}
