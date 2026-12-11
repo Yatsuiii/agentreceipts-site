@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://agentreceipts.tech/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2314213d'/%3E%3Cpath d='M9 7h14v18l-3.5-2.6L16 25l-3.5-2.6L9 25z' fill='%23f4f5f6'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=202612111859">
+<link rel="stylesheet" href="style.css?v=202612111932">
 </head>
 <body>
 
@@ -26,9 +26,9 @@
 <section class="lead" id="demo">
   <h1>A valid receipt and a wrong answer, at the same time.</h1>
   <p class="intro">Agent Receipts signs every step an AI agent takes, so the record cannot be quietly edited. It cannot tell you whether the agent remembered correctly.</p>
-  <p class="who">For teams that ship agents with memory between sessions. I am looking for a first paid pilot: <a href="mailto:founder@agentreceipts.tech?subject=Agent%20Receipts%20pilot">founder@agentreceipts.tech</a>.</p>
+  <p class="who">For teams that ship agents with memory between sessions. Paid pilots are described at the bottom.</p>
 
-  <p class="choice" id="choice">Run it with a store that <button type="button" id="mode-bad" aria-pressed="true">ignores repeat writes</button><button type="button" id="mode-good" aria-pressed="false">replaces on write</button></p>
+  <p class="choice" id="choice">The memory store <button type="button" id="mode-bad" aria-pressed="true">ignores repeat writes</button><button type="button" id="mode-good" aria-pressed="false">replaces on write</button></p>
 
   <div class="exhibit" aria-labelledby="ex1">
     <p class="cap" id="ex1">Exhibit 1. Receipt for one session of a synthetic agent and store, three calls. The user said Tuesday 3:00 pm, then "actually, Thursday". Edit any value to see the check reject it.</p>
@@ -42,6 +42,11 @@
     <tbody><tr><td>appointment</td><td id="r-ret"></td><td id="r-said">Thursday 3:00 pm</td><td id="r-chk"></td></tr></tbody></table></div>
   </div>
 
+  <div class="summary">
+    <h2 class="sum-h">What I tested, and what it means</h2>
+    <p>I tried the receipt against three real agent frameworks, then ran two real memory systems, Mem0 and Graphiti, on questions written by other people and on cases I wrote myself. The receipt caught every tamper case that the frameworks' own records missed. Both memory systems scored below simply putting the whole chat history in front of the model, clearly so for Graphiti and by a margin I cannot call at this sample size for Mem0.</p>
+    <p>What that means: a signed receipt proves the record is intact and says nothing about whether the agent's memory was right. These results do not tell you how your own memory store behaves, and the only way to find out is to run the check on it.</p>
+  </div>
   <div class="exhibit wide" aria-labelledby="ex3">
     <p class="cap" id="ex3"><span class="pt">Exhibit 3. The receipt caught all 12 tamper cases on three real agent frameworks. Their own records caught none.</span> Each framework runs the same four-call plan, one call failing, in its own runtime, with a scripted stand-in for the model so no API is called. The expected results were frozen before the adapters were written.</p>
     <div class="scroll"><table class="ledger mono wrap">
@@ -185,6 +190,6 @@ receipt after the edit  : INVALID bad_signature,chain_broken,digest_mismatch  (3
 </footer>
 
 <script>window.PYODIDE_SRI="sha384-i3R37b3tF+HWudsUf1VSEOY2YxwSNMqY8DQa9Z0O3xh+NkJ9o+yjcGyIi5huj+nB";</script>
-<script src="app.js?v=202612111859" defer></script>
+<script src="app.js?v=202612111932" defer></script>
 </body>
 </html>

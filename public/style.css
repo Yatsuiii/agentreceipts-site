@@ -62,3 +62,7 @@ footer{border-top:1px solid var(--rule);padding-top:32px;padding-bottom:56px;fon
 .verdict.prose{font:15.5px/1.6 var(--serif);color:var(--ink);max-width:78ch}
 .verdict.prose a{color:var(--ink)}
 @media (max-width:820px){.who{margin-top:-8px}.verdict.prose{font-size:16px}}
+
+.summary{max-width:70ch;margin:8px 0 44px;padding-top:28px;border-top:1px solid var(--rule)}
+.summary .sum-h{margin:0 0 10px}
+.summary p{margin:0 0 .9em}
