@@ -68,3 +68,9 @@ footer{border-top:1px solid var(--rule);padding-top:32px;padding-bottom:56px;fon
 .summary p{margin:0 0 .9em}
 
 .more{max-width:70ch;font-size:16px;color:var(--ink);margin:0 0 36px}.more a{color:var(--ink)}
+
+.exh{max-width:1000px;margin:0 0 18px;border-top:1px solid var(--rule);padding-top:14px}
+.exh summary{cursor:pointer;font-size:17px;color:var(--ink);line-height:1.45;max-width:70ch}
+.exh summary:hover{text-decoration:underline}
+.exh[open]{padding-bottom:6px}
+.exh .exhibit{margin-top:14px}
