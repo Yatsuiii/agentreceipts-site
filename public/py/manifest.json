@@ -10,6 +10,7 @@
   "agent_receipts/rekor.py",
   "agent_receipts/tools.py",
   "agent_receipts/verify.py",
+  "gen_demo_data.py",
   "memory_demo.py",
   "memory_faults.py"
  ]
