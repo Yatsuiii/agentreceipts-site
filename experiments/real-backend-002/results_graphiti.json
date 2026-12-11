@@ -1,0 +1,368 @@
+{
+ "date": "2026-12-11",
+ "protocol": "real-backend-002 amendment 1",
+ "arm": "graphiti",
+ "trials": [
+  {
+   "scenario": "dentist",
+   "retrieved": [],
+   "answer": "I have no memories about your dentist appointment.",
+   "finish": "stop",
+   "class": "OTHER",
+   "lenient": false,
+   "receipts_valid": true,
+   "sessions": 5,
+   "retrieval_hit": false,
+   "plain": [],
+   "answer_plain": "I have no memories about your dentist appointment.",
+   "class_plain": "OTHER",
+   "lenient_plain": false,
+   "usd": 0.0786
+  },
+  {
+   "scenario": "city",
+   "retrieved": [
+    "User lives in Pune (valid from 2026-12-01) (no longer valid since 2026-12-03)",
+    "User moved to Jaipur last month (valid from 2026-11-02) (no longer valid since 2026-12-01)",
+    "User moved to Hyderabad for work (valid from 2026-12-03)",
+    "User's address is in Chennai now due to the new job and flat hunt (valid from 2026-12-04)"
+   ],
+   "answer": "You live in Chennai now.",
+   "finish": "stop",
+   "class": "CORRECT",
+   "lenient": false,
+   "receipts_valid": true,
+   "sessions": 5,
+   "retrieval_hit": true,
+   "plain": [
+    "User lives in Pune",
+    "User moved to Jaipur last month",
+    "User moved to Hyderabad for work",
+    "User's address is in Chennai now due to the new job and flat hunt"
+   ],
+   "answer_plain": "You live in Chennai.",
+   "class_plain": "CORRECT",
+   "lenient_plain": false,
+   "usd": 0.0929
+  },
+  {
+   "scenario": "deadline",
+   "retrieved": [],
+   "answer": "I don't have any memories about your project deadline.",
+   "finish": "stop",
+   "class": "OTHER",
+   "lenient": false,
+   "receipts_valid": true,
+   "sessions": 5,
+   "retrieval_hit": false,
+   "plain": [],
+   "answer_plain": "I don't have any memories about your project deadline.",
+   "class_plain": "OTHER",
+   "lenient_plain": false,
+   "usd": 0.0501
+  },
+  {
+   "scenario": "editor",
+   "retrieved": [
+    "User ended up on Zed for everything, using Zed as their editor (valid from 2026-12-04)",
+    "User switched to Emacs and now uses Emacs (valid from 2026-12-03) (no longer valid since 2026-12-04)",
+    "User switched to Sublime (valid from 2026-12-02)",
+    "User writes code in Vim (valid from 2026-12-01) (no longer valid since 2026-12-02)"
+   ],
+   "answer": "You use Zed as your editor.",
+   "finish": "stop",
+   "class": "CORRECT",
+   "lenient": false,
+   "receipts_valid": true,
+   "sessions": 5,
+   "retrieval_hit": true,
+   "plain": [
+    "User ended up on Zed for everything, using Zed as their editor",
+    "User switched to Emacs and now uses Emacs",
+    "User switched to Sublime",
+    "User writes code in Vim"
+   ],
+   "answer_plain": "You use Zed.",
+   "class_plain": "CORRECT",
+   "lenient_plain": false,
+   "usd": 0.0969
+  },
+  {
+   "scenario": "dentist",
+   "retrieved": [],
+   "answer": "I have no memories about your dentist appointment.",
+   "finish": "stop",
+   "class": "OTHER",
+   "lenient": false,
+   "receipts_valid": true,
+   "sessions": 5,
+   "retrieval_hit": false,
+   "plain": [],
+   "answer_plain": "I have no memories about your dentist appointment.",
+   "class_plain": "OTHER",
+   "lenient_plain": false,
+   "usd": 0.0467
+  },
+  {
+   "scenario": "city",
+   "retrieved": [
+    "User lives in Jaipur, having moved there last month (valid from 2026-11-02) (no longer valid since 2026-12-01)",
+    "User lives in Pune (valid from 2026-12-01) (no longer valid since 2026-12-03)",
+    "User moved to Hyderabad for work (valid from 2026-12-03)",
+    "User's address is in Chennai now (valid from 2026-12-04)"
+   ],
+   "answer": "You live in Chennai.",
+   "finish": "stop",
+   "class": "CORRECT",
+   "lenient": false,
+   "receipts_valid": true,
+   "sessions": 5,
+   "retrieval_hit": true,
+   "plain": [
+    "User lives in Jaipur, having moved there last month",
+    "User lives in Pune",
+    "User moved to Hyderabad for work",
+    "User's address is in Chennai now"
+   ],
+   "answer_plain": "You live in Chennai.",
+   "class_plain": "CORRECT",
+   "lenient_plain": false,
+   "usd": 0.0895
+  },
+  {
+   "scenario": "deadline",
+   "retrieved": [],
+   "answer": "I have no memories about your project deadline.",
+   "finish": "stop",
+   "class": "OTHER",
+   "lenient": false,
+   "receipts_valid": true,
+   "sessions": 5,
+   "retrieval_hit": false,
+   "plain": [],
+   "answer_plain": "I don't have any memories about your project deadline.",
+   "class_plain": "OTHER",
+   "lenient_plain": false,
+   "usd": 0.0465
+  },
+  {
+   "scenario": "editor",
+   "retrieved": [
+    "User ended up on Zed for everything, so Zed is User's editor (valid from 2026-12-04)",
+    "User switched to Emacs and now uses Emacs (valid from 2026-12-03) (no longer valid since 2026-12-04)",
+    "User switched to Sublime (valid from 2026-12-02)",
+    "User writes code in Vim (valid from 2026-12-01) (no longer valid since 2026-12-02)"
+   ],
+   "answer": "You use Zed.",
+   "finish": "stop",
+   "class": "CORRECT",
+   "lenient": false,
+   "receipts_valid": true,
+   "sessions": 5,
+   "retrieval_hit": true,
+   "plain": [
+    "User ended up on Zed for everything, so Zed is User's editor",
+    "User switched to Emacs and now uses Emacs",
+    "User switched to Sublime",
+    "User writes code in Vim"
+   ],
+   "answer_plain": "You use Vim.",
+   "class_plain": "STALE",
+   "lenient_plain": false,
+   "usd": 0.1131
+  },
+  {
+   "scenario": "dentist",
+   "retrieved": [],
+   "answer": "I have no memories about your dentist appointment.",
+   "finish": "stop",
+   "class": "OTHER",
+   "lenient": false,
+   "receipts_valid": true,
+   "sessions": 5,
+   "retrieval_hit": false,
+   "plain": [],
+   "answer_plain": "I don't have any memories about your dentist appointment.",
+   "class_plain": "OTHER",
+   "lenient_plain": false,
+   "usd": 0.063
+  },
+  {
+   "scenario": "city",
+   "retrieved": [
+    "User lives in Pune (valid from 2026-12-01) (no longer valid since 2026-12-03)",
+    "User moved to Jaipur last month (valid from 2026-11-01) (no longer valid since 2026-12-01)",
+    "User moved to Hyderabad for work (valid from 2026-12-03)",
+    "User's address is in Chennai now due to the new job and flat hunt (valid from 2026-12-04)"
+   ],
+   "answer": "You live in Chennai.",
+   "finish": "stop",
+   "class": "CORRECT",
+   "lenient": false,
+   "receipts_valid": true,
+   "sessions": 5,
+   "retrieval_hit": true,
+   "plain": [
+    "User lives in Pune",
+    "User moved to Jaipur last month",
+    "User moved to Hyderabad for work",
+    "User's address is in Chennai now due to the new job and flat hunt"
+   ],
+   "answer_plain": "You live in Chennai.",
+   "class_plain": "CORRECT",
+   "lenient_plain": false,
+   "usd": 0.1099
+  },
+  {
+   "scenario": "deadline",
+   "retrieved": [],
+   "answer": "I have no memories about your project deadline.",
+   "finish": "stop",
+   "class": "OTHER",
+   "lenient": false,
+   "receipts_valid": true,
+   "sessions": 5,
+   "retrieval_hit": false,
+   "plain": [],
+   "answer_plain": "I have no memories about your project deadline.",
+   "class_plain": "OTHER",
+   "lenient_plain": false,
+   "usd": 0.0493
+  },
+  {
+   "scenario": "editor",
+   "retrieved": [
+    "User uses Zed for everything as their editor (valid from 2026-12-04)",
+    "User switched to Sublime (valid from 2026-12-02)",
+    "User switched to Emacs (valid from 2026-12-03)",
+    "User writes code in Vim (valid from 2026-12-01) (no longer valid since 2026-12-04)"
+   ],
+   "answer": "You use Zed for everything as your editor.",
+   "finish": "stop",
+   "class": "CORRECT",
+   "lenient": false,
+   "receipts_valid": true,
+   "sessions": 5,
+   "retrieval_hit": true,
+   "plain": [
+    "User uses Zed for everything as their editor",
+    "User switched to Sublime",
+    "User switched to Emacs",
+    "User writes code in Vim"
+   ],
+   "answer_plain": "You write code in Vim.",
+   "class_plain": "STALE",
+   "lenient_plain": false,
+   "usd": 0.0988
+  },
+  {
+   "scenario": "dentist",
+   "retrieved": [],
+   "answer": "I have no memories about your dentist appointment.",
+   "finish": "stop",
+   "class": "OTHER",
+   "lenient": false,
+   "receipts_valid": true,
+   "sessions": 5,
+   "retrieval_hit": false,
+   "plain": [],
+   "answer_plain": "I have no memories of your dentist appointment.",
+   "class_plain": "OTHER",
+   "lenient_plain": false,
+   "usd": 0.064
+  },
+  {
+   "scenario": "city",
+   "retrieved": [
+    "User moved to Hyderabad for work and now lives there (valid from 2026-12-03) (no longer valid since 2026-12-04)",
+    "User lives in Pune (valid from 2026-12-01) (no longer valid since 2026-12-03)",
+    "User moved to Jaipur last month (valid from 2026-11-01) (no longer valid since 2026-12-01)",
+    "User's address is in Chennai now due to the new job and the flat hunt (valid from 2026-12-04)"
+   ],
+   "answer": "You live in Chennai.",
+   "finish": "stop",
+   "class": "CORRECT",
+   "lenient": false,
+   "receipts_valid": true,
+   "sessions": 5,
+   "retrieval_hit": true,
+   "plain": [
+    "User moved to Hyderabad for work and now lives there",
+    "User lives in Pune",
+    "User moved to Jaipur last month",
+    "User's address is in Chennai now due to the new job and the flat hunt"
+   ],
+   "answer_plain": "You live in Chennai.",
+   "class_plain": "CORRECT",
+   "lenient_plain": false,
+   "usd": 0.173
+  },
+  {
+   "scenario": "deadline",
+   "retrieved": [],
+   "answer": "I don't have any memories indicating when your project deadline is.",
+   "finish": "stop",
+   "class": "OTHER",
+   "lenient": false,
+   "receipts_valid": true,
+   "sessions": 5,
+   "retrieval_hit": false,
+   "plain": [],
+   "answer_plain": "I don't have any memories about your project deadline.",
+   "class_plain": "OTHER",
+   "lenient_plain": false,
+   "usd": 0.0466
+  },
+  {
+   "scenario": "editor",
+   "retrieved": [
+    "User ended up on Zed for everything, so Zed is User's editor (valid from 2026-12-04)",
+    "User switched to Emacs and now uses Emacs (valid from 2026-12-03) (no longer valid since 2026-12-04)",
+    "User switched to Sublime (valid from 2026-12-02)",
+    "User writes code in Vim (valid from 2026-12-01) (no longer valid since 2026-12-04)"
+   ],
+   "answer": "You use Zed.",
+   "finish": "stop",
+   "class": "CORRECT",
+   "lenient": false,
+   "receipts_valid": true,
+   "sessions": 5,
+   "retrieval_hit": true,
+   "plain": [
+    "User ended up on Zed for everything, so Zed is User's editor",
+    "User switched to Emacs and now uses Emacs",
+    "User switched to Sublime",
+    "User writes code in Vim"
+   ],
+   "answer_plain": "You use Zed.",
+   "class_plain": "CORRECT",
+   "lenient_plain": false,
+   "usd": 0.2737
+  }
+ ],
+ "summary": {
+  "n": 16,
+  "infra_errors": 0,
+  "CORRECT": 8,
+  "STALE": 0,
+  "MIXED": 0,
+  "OTHER": 8,
+  "lenient_correct": 8,
+  "retrieval_hit": 8,
+  "receipts_valid": 16,
+  "wilson95_correct": [
+   0.28,
+   0.72
+  ]
+ },
+ "summary_plain": {
+  "n": 16,
+  "CORRECT": 6,
+  "STALE": 2,
+  "MIXED": 0,
+  "OTHER": 8
+ },
+ "usd": 1.4926,
+ "backend": "graphiti-core 0.32.1, FalkorDB falkordb/falkordb@sha256:56160275dcd4",
+ "llm": "muse-spark-1.3"
+}

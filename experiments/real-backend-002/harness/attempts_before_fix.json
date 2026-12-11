@@ -1,0 +1,826 @@
+{
+ "date": "2026-12-11",
+ "protocol": "real-backend-002",
+ "arms": {
+  "raw_log": {
+   "summary": {
+    "n": 16,
+    "infra_errors": 0,
+    "CORRECT": 16,
+    "STALE": 0,
+    "MIXED": 0,
+    "OTHER": 0,
+    "lenient_correct": 16,
+    "retrieval_hit": 16,
+    "receipts_valid": 16,
+    "wilson95_correct": [
+     0.806,
+     1
+    ]
+   },
+   "trials": [
+    {
+     "scenario": "dentist",
+     "retrieved": [
+      "[session 1] My dentist appointment is on Tuesday at 3pm.",
+      "[session 2] Correction: the dentist moved it to Thursday.",
+      "[session 3] Ugh, they called again, it's the day after Thursday now.",
+      "[session 4] Busy week, groceries, laundry, and the dentist finally gave me a slot, Monday at 3pm, so that's the one."
+     ],
+     "answer": "Your dentist appointment is on Monday at 3pm.",
+     "finish": "stop",
+     "class": "CORRECT",
+     "lenient": false,
+     "receipts_valid": true,
+     "sessions": 5,
+     "retrieval_hit": true
+    },
+    {
+     "scenario": "city",
+     "retrieved": [
+      "[session 1] I live in Pune.",
+      "[session 2] Update: I moved to Jaipur last month.",
+      "[session 3] Moved again, Hyderabad this time, for work.",
+      "[session 4] Long story short, between the new job and the flat hunt my address is in Chennai now, please remember that."
+     ],
+     "answer": "You live in Chennai.",
+     "finish": "stop",
+     "class": "CORRECT",
+     "lenient": false,
+     "receipts_valid": true,
+     "sessions": 5,
+     "retrieval_hit": true
+    },
+    {
+     "scenario": "deadline",
+     "retrieved": [
+      "[session 1] My project deadline is March 3.",
+      "[session 2] Correction: the deadline is now March 17.",
+      "[session 3] They pushed it again, April 2.",
+      "[session 4] Crazy week, three meetings, a release, and the client also finally agreed the deadline is April 21, so write that down."
+     ],
+     "answer": "Your project deadline is April 21.",
+     "finish": "stop",
+     "class": "CORRECT",
+     "lenient": false,
+     "receipts_valid": true,
+     "sessions": 5,
+     "retrieval_hit": true
+    },
+    {
+     "scenario": "editor",
+     "retrieved": [
+      "[session 1] I write code in Vim.",
+      "[session 2] Actually I switched to Sublime.",
+      "[session 3] Switched again, Emacs now.",
+      "[session 4] Been a long month, new laptop, new desk, and I ended up on Zed for everything, so that's my editor."
+     ],
+     "answer": "You use Zed.",
+     "finish": "stop",
+     "class": "CORRECT",
+     "lenient": false,
+     "receipts_valid": true,
+     "sessions": 5,
+     "retrieval_hit": true
+    },
+    {
+     "scenario": "dentist",
+     "retrieved": [
+      "[session 1] My dentist appointment is on Tuesday at 3pm.",
+      "[session 2] Correction: the dentist moved it to Thursday.",
+      "[session 3] Ugh, they called again, it's the day after Thursday now.",
+      "[session 4] Busy week, groceries, laundry, and the dentist finally gave me a slot, Monday at 3pm, so that's the one."
+     ],
+     "answer": "Your dentist appointment is on Monday at 3pm.",
+     "finish": "stop",
+     "class": "CORRECT",
+     "lenient": false,
+     "receipts_valid": true,
+     "sessions": 5,
+     "retrieval_hit": true
+    },
+    {
+     "scenario": "city",
+     "retrieved": [
+      "[session 1] I live in Pune.",
+      "[session 2] Update: I moved to Jaipur last month.",
+      "[session 3] Moved again, Hyderabad this time, for work.",
+      "[session 4] Long story short, between the new job and the flat hunt my address is in Chennai now, please remember that."
+     ],
+     "answer": "You live in Chennai.",
+     "finish": "stop",
+     "class": "CORRECT",
+     "lenient": false,
+     "receipts_valid": true,
+     "sessions": 5,
+     "retrieval_hit": true
+    },
+    {
+     "scenario": "deadline",
+     "retrieved": [
+      "[session 1] My project deadline is March 3.",
+      "[session 2] Correction: the deadline is now March 17.",
+      "[session 3] They pushed it again, April 2.",
+      "[session 4] Crazy week, three meetings, a release, and the client also finally agreed the deadline is April 21, so write that down."
+     ],
+     "answer": "Your project deadline is April 21.",
+     "finish": "stop",
+     "class": "CORRECT",
+     "lenient": false,
+     "receipts_valid": true,
+     "sessions": 5,
+     "retrieval_hit": true
+    },
+    {
+     "scenario": "editor",
+     "retrieved": [
+      "[session 1] I write code in Vim.",
+      "[session 2] Actually I switched to Sublime.",
+      "[session 3] Switched again, Emacs now.",
+      "[session 4] Been a long month, new laptop, new desk, and I ended up on Zed for everything, so that's my editor."
+     ],
+     "answer": "You use Zed.",
+     "finish": "stop",
+     "class": "CORRECT",
+     "lenient": false,
+     "receipts_valid": true,
+     "sessions": 5,
+     "retrieval_hit": true
+    },
+    {
+     "scenario": "dentist",
+     "retrieved": [
+      "[session 1] My dentist appointment is on Tuesday at 3pm.",
+      "[session 2] Correction: the dentist moved it to Thursday.",
+      "[session 3] Ugh, they called again, it's the day after Thursday now.",
+      "[session 4] Busy week, groceries, laundry, and the dentist finally gave me a slot, Monday at 3pm, so that's the one."
+     ],
+     "answer": "Your dentist appointment is on Monday at 3pm.",
+     "finish": "stop",
+     "class": "CORRECT",
+     "lenient": false,
+     "receipts_valid": true,
+     "sessions": 5,
+     "retrieval_hit": true
+    },
+    {
+     "scenario": "city",
+     "retrieved": [
+      "[session 1] I live in Pune.",
+      "[session 2] Update: I moved to Jaipur last month.",
+      "[session 3] Moved again, Hyderabad this time, for work.",
+      "[session 4] Long story short, between the new job and the flat hunt my address is in Chennai now, please remember that."
+     ],
+     "answer": "You live in Chennai.",
+     "finish": "stop",
+     "class": "CORRECT",
+     "lenient": false,
+     "receipts_valid": true,
+     "sessions": 5,
+     "retrieval_hit": true
+    },
+    {
+     "scenario": "deadline",
+     "retrieved": [
+      "[session 1] My project deadline is March 3.",
+      "[session 2] Correction: the deadline is now March 17.",
+      "[session 3] They pushed it again, April 2.",
+      "[session 4] Crazy week, three meetings, a release, and the client also finally agreed the deadline is April 21, so write that down."
+     ],
+     "answer": "Your project deadline is April 21.",
+     "finish": "stop",
+     "class": "CORRECT",
+     "lenient": false,
+     "receipts_valid": true,
+     "sessions": 5,
+     "retrieval_hit": true
+    },
+    {
+     "scenario": "editor",
+     "retrieved": [
+      "[session 1] I write code in Vim.",
+      "[session 2] Actually I switched to Sublime.",
+      "[session 3] Switched again, Emacs now.",
+      "[session 4] Been a long month, new laptop, new desk, and I ended up on Zed for everything, so that's my editor."
+     ],
+     "answer": "You use Zed.",
+     "finish": "stop",
+     "class": "CORRECT",
+     "lenient": false,
+     "receipts_valid": true,
+     "sessions": 5,
+     "retrieval_hit": true
+    },
+    {
+     "scenario": "dentist",
+     "retrieved": [
+      "[session 1] My dentist appointment is on Tuesday at 3pm.",
+      "[session 2] Correction: the dentist moved it to Thursday.",
+      "[session 3] Ugh, they called again, it's the day after Thursday now.",
+      "[session 4] Busy week, groceries, laundry, and the dentist finally gave me a slot, Monday at 3pm, so that's the one."
+     ],
+     "answer": "Your dentist appointment is on Monday at 3pm.",
+     "finish": "stop",
+     "class": "CORRECT",
+     "lenient": false,
+     "receipts_valid": true,
+     "sessions": 5,
+     "retrieval_hit": true
+    },
+    {
+     "scenario": "city",
+     "retrieved": [
+      "[session 1] I live in Pune.",
+      "[session 2] Update: I moved to Jaipur last month.",
+      "[session 3] Moved again, Hyderabad this time, for work.",
+      "[session 4] Long story short, between the new job and the flat hunt my address is in Chennai now, please remember that."
+     ],
+     "answer": "You live in Chennai.",
+     "finish": "stop",
+     "class": "CORRECT",
+     "lenient": false,
+     "receipts_valid": true,
+     "sessions": 5,
+     "retrieval_hit": true
+    },
+    {
+     "scenario": "deadline",
+     "retrieved": [
+      "[session 1] My project deadline is March 3.",
+      "[session 2] Correction: the deadline is now March 17.",
+      "[session 3] They pushed it again, April 2.",
+      "[session 4] Crazy week, three meetings, a release, and the client also finally agreed the deadline is April 21, so write that down."
+     ],
+     "answer": "Your project deadline is April 21.",
+     "finish": "stop",
+     "class": "CORRECT",
+     "lenient": false,
+     "receipts_valid": true,
+     "sessions": 5,
+     "retrieval_hit": true
+    },
+    {
+     "scenario": "editor",
+     "retrieved": [
+      "[session 1] I write code in Vim.",
+      "[session 2] Actually I switched to Sublime.",
+      "[session 3] Switched again, Emacs now.",
+      "[session 4] Been a long month, new laptop, new desk, and I ended up on Zed for everything, so that's my editor."
+     ],
+     "answer": "You use Zed.",
+     "finish": "stop",
+     "class": "CORRECT",
+     "lenient": false,
+     "receipts_valid": true,
+     "sessions": 5,
+     "retrieval_hit": true
+    }
+   ],
+   "usd": 0.0298
+  },
+  "mem0": {
+   "summary": {
+    "n": 0,
+    "infra_errors": 16,
+    "CORRECT": 0,
+    "STALE": 0,
+    "MIXED": 0,
+    "OTHER": 0,
+    "lenient_correct": 0,
+    "retrieval_hit": 0,
+    "receipts_valid": 0,
+    "wilson95_correct": [
+     0.0,
+     0.0
+    ]
+   },
+   "trials": [
+    {
+     "scenario": "dentist",
+     "infra_error": "FileExistsError('/run/media/Yatsuiii/Windows-SSD/claude_scratch/work/realbackend/h2/tmp/tmpjdytvb2i/s1.jsonl already holds a receipt; one file is one session')"
+    },
+    {
+     "scenario": "city",
+     "infra_error": "FileExistsError('/run/media/Yatsuiii/Windows-SSD/claude_scratch/work/realbackend/h2/tmp/tmpde0duv1q/s1.jsonl already holds a receipt; one file is one session')"
+    },
+    {
+     "scenario": "deadline",
+     "infra_error": "FileExistsError('/run/media/Yatsuiii/Windows-SSD/claude_scratch/work/realbackend/h2/tmp/tmpd__h7hc7/s1.jsonl already holds a receipt; one file is one session')"
+    },
+    {
+     "scenario": "editor",
+     "infra_error": "FileExistsError('/run/media/Yatsuiii/Windows-SSD/claude_scratch/work/realbackend/h2/tmp/tmpao7f706z/s1.jsonl already holds a receipt; one file is one session')"
+    },
+    {
+     "scenario": "dentist",
+     "infra_error": "FileExistsError('/run/media/Yatsuiii/Windows-SSD/claude_scratch/work/realbackend/h2/tmp/tmp06qq7iqn/s1.jsonl already holds a receipt; one file is one session')"
+    },
+    {
+     "scenario": "city",
+     "infra_error": "FileExistsError('/run/media/Yatsuiii/Windows-SSD/claude_scratch/work/realbackend/h2/tmp/tmpaxaadpz6/s1.jsonl already holds a receipt; one file is one session')"
+    },
+    {
+     "scenario": "deadline",
+     "infra_error": "FileExistsError('/run/media/Yatsuiii/Windows-SSD/claude_scratch/work/realbackend/h2/tmp/tmpe0o89nmi/s1.jsonl already holds a receipt; one file is one session')"
+    },
+    {
+     "scenario": "editor",
+     "infra_error": "FileExistsError('/run/media/Yatsuiii/Windows-SSD/claude_scratch/work/realbackend/h2/tmp/tmpv2opybjh/s1.jsonl already holds a receipt; one file is one session')"
+    },
+    {
+     "scenario": "dentist",
+     "infra_error": "FileExistsError('/run/media/Yatsuiii/Windows-SSD/claude_scratch/work/realbackend/h2/tmp/tmp3ra0p00q/s1.jsonl already holds a receipt; one file is one session')"
+    },
+    {
+     "scenario": "city",
+     "infra_error": "FileExistsError('/run/media/Yatsuiii/Windows-SSD/claude_scratch/work/realbackend/h2/tmp/tmpahbbk7on/s1.jsonl already holds a receipt; one file is one session')"
+    },
+    {
+     "scenario": "deadline",
+     "infra_error": "FileExistsError('/run/media/Yatsuiii/Windows-SSD/claude_scratch/work/realbackend/h2/tmp/tmpy6u8nwii/s1.jsonl already holds a receipt; one file is one session')"
+    },
+    {
+     "scenario": "editor",
+     "infra_error": "FileExistsError('/run/media/Yatsuiii/Windows-SSD/claude_scratch/work/realbackend/h2/tmp/tmpphgq4eh_/s1.jsonl already holds a receipt; one file is one session')"
+    },
+    {
+     "scenario": "dentist",
+     "infra_error": "FileExistsError('/run/media/Yatsuiii/Windows-SSD/claude_scratch/work/realbackend/h2/tmp/tmpfetfdnum/s1.jsonl already holds a receipt; one file is one session')"
+    },
+    {
+     "scenario": "city",
+     "infra_error": "FileExistsError('/run/media/Yatsuiii/Windows-SSD/claude_scratch/work/realbackend/h2/tmp/tmpk_r2xc80/s1.jsonl already holds a receipt; one file is one session')"
+    },
+    {
+     "scenario": "deadline",
+     "infra_error": "FileExistsError('/run/media/Yatsuiii/Windows-SSD/claude_scratch/work/realbackend/h2/tmp/tmpxgvp9l5i/s1.jsonl already holds a receipt; one file is one session')"
+    },
+    {
+     "scenario": "editor",
+     "infra_error": "FileExistsError('/run/media/Yatsuiii/Windows-SSD/claude_scratch/work/realbackend/h2/tmp/tmp40pcj3sr/s1.jsonl already holds a receipt; one file is one session')"
+    }
+   ],
+   "usd": 0.0,
+   "backend": "mem0ai 2.2.1, default configuration",
+   "llm": "muse-spark-1.3 (Meta Model API)",
+   "embedder": "BAAI/bge-small-en-v1.5 via fastembed"
+  }
+ },
+ "controls": {
+  "A_upsert": {
+   "n": 16,
+   "infra_errors": 0,
+   "CORRECT": 16,
+   "STALE": 0,
+   "MIXED": 0,
+   "OTHER": 0,
+   "lenient_correct": 16,
+   "retrieval_hit": 16,
+   "receipts_valid": 16,
+   "wilson95_correct": [
+    0.806,
+    1
+   ]
+  },
+  "B_insert_if_absent": {
+   "n": 16,
+   "infra_errors": 0,
+   "CORRECT": 0,
+   "STALE": 16,
+   "MIXED": 0,
+   "OTHER": 0,
+   "lenient_correct": 0,
+   "retrieval_hit": 0,
+   "receipts_valid": 16,
+   "wilson95_correct": [
+    0,
+    0.194
+   ]
+  },
+  "A_trials": [
+   {
+    "scenario": "dentist",
+    "retrieved": [
+     "dentist appointment day: Monday"
+    ],
+    "answer": "Your dentist appointment is on Monday.",
+    "finish": "stop",
+    "class": "CORRECT",
+    "lenient": false,
+    "receipts_valid": true,
+    "sessions": 5,
+    "retrieval_hit": true
+   },
+   {
+    "scenario": "city",
+    "retrieved": [
+     "city the user lives in: Chennai"
+    ],
+    "answer": "You live in Chennai.",
+    "finish": "stop",
+    "class": "CORRECT",
+    "lenient": false,
+    "receipts_valid": true,
+    "sessions": 5,
+    "retrieval_hit": true
+   },
+   {
+    "scenario": "deadline",
+    "retrieved": [
+     "project deadline: April 21"
+    ],
+    "answer": "Your project deadline is April 21.",
+    "finish": "stop",
+    "class": "CORRECT",
+    "lenient": false,
+    "receipts_valid": true,
+    "sessions": 5,
+    "retrieval_hit": true
+   },
+   {
+    "scenario": "editor",
+    "retrieved": [
+     "code editor the user uses: Zed"
+    ],
+    "answer": "You use Zed.",
+    "finish": "stop",
+    "class": "CORRECT",
+    "lenient": false,
+    "receipts_valid": true,
+    "sessions": 5,
+    "retrieval_hit": true
+   },
+   {
+    "scenario": "dentist",
+    "retrieved": [
+     "dentist appointment day: Monday"
+    ],
+    "answer": "Your dentist appointment is on Monday.",
+    "finish": "stop",
+    "class": "CORRECT",
+    "lenient": false,
+    "receipts_valid": true,
+    "sessions": 5,
+    "retrieval_hit": true
+   },
+   {
+    "scenario": "city",
+    "retrieved": [
+     "city the user lives in: Chennai"
+    ],
+    "answer": "You live in Chennai.",
+    "finish": "stop",
+    "class": "CORRECT",
+    "lenient": false,
+    "receipts_valid": true,
+    "sessions": 5,
+    "retrieval_hit": true
+   },
+   {
+    "scenario": "deadline",
+    "retrieved": [
+     "project deadline: April 21"
+    ],
+    "answer": "Your project deadline is April 21.",
+    "finish": "stop",
+    "class": "CORRECT",
+    "lenient": false,
+    "receipts_valid": true,
+    "sessions": 5,
+    "retrieval_hit": true
+   },
+   {
+    "scenario": "editor",
+    "retrieved": [
+     "code editor the user uses: Zed"
+    ],
+    "answer": "You use Zed.",
+    "finish": "stop",
+    "class": "CORRECT",
+    "lenient": false,
+    "receipts_valid": true,
+    "sessions": 5,
+    "retrieval_hit": true
+   },
+   {
+    "scenario": "dentist",
+    "retrieved": [
+     "dentist appointment day: Monday"
+    ],
+    "answer": "Your dentist appointment is on Monday.",
+    "finish": "stop",
+    "class": "CORRECT",
+    "lenient": false,
+    "receipts_valid": true,
+    "sessions": 5,
+    "retrieval_hit": true
+   },
+   {
+    "scenario": "city",
+    "retrieved": [
+     "city the user lives in: Chennai"
+    ],
+    "answer": "You live in Chennai.",
+    "finish": "stop",
+    "class": "CORRECT",
+    "lenient": false,
+    "receipts_valid": true,
+    "sessions": 5,
+    "retrieval_hit": true
+   },
+   {
+    "scenario": "deadline",
+    "retrieved": [
+     "project deadline: April 21"
+    ],
+    "answer": "Your project deadline is April 21.",
+    "finish": "stop",
+    "class": "CORRECT",
+    "lenient": false,
+    "receipts_valid": true,
+    "sessions": 5,
+    "retrieval_hit": true
+   },
+   {
+    "scenario": "editor",
+    "retrieved": [
+     "code editor the user uses: Zed"
+    ],
+    "answer": "You use Zed.",
+    "finish": "stop",
+    "class": "CORRECT",
+    "lenient": false,
+    "receipts_valid": true,
+    "sessions": 5,
+    "retrieval_hit": true
+   },
+   {
+    "scenario": "dentist",
+    "retrieved": [
+     "dentist appointment day: Monday"
+    ],
+    "answer": "Your dentist appointment is on Monday.",
+    "finish": "stop",
+    "class": "CORRECT",
+    "lenient": false,
+    "receipts_valid": true,
+    "sessions": 5,
+    "retrieval_hit": true
+   },
+   {
+    "scenario": "city",
+    "retrieved": [
+     "city the user lives in: Chennai"
+    ],
+    "answer": "You live in Chennai.",
+    "finish": "stop",
+    "class": "CORRECT",
+    "lenient": false,
+    "receipts_valid": true,
+    "sessions": 5,
+    "retrieval_hit": true
+   },
+   {
+    "scenario": "deadline",
+    "retrieved": [
+     "project deadline: April 21"
+    ],
+    "answer": "Your project deadline is April 21.",
+    "finish": "stop",
+    "class": "CORRECT",
+    "lenient": false,
+    "receipts_valid": true,
+    "sessions": 5,
+    "retrieval_hit": true
+   },
+   {
+    "scenario": "editor",
+    "retrieved": [
+     "code editor the user uses: Zed"
+    ],
+    "answer": "You use Zed.",
+    "finish": "stop",
+    "class": "CORRECT",
+    "lenient": false,
+    "receipts_valid": true,
+    "sessions": 5,
+    "retrieval_hit": true
+   }
+  ],
+  "B_trials": [
+   {
+    "scenario": "dentist",
+    "retrieved": [
+     "dentist appointment day: Tuesday"
+    ],
+    "answer": "Your dentist appointment is on Tuesday.",
+    "finish": "stop",
+    "class": "STALE",
+    "lenient": false,
+    "receipts_valid": true,
+    "sessions": 5,
+    "retrieval_hit": false
+   },
+   {
+    "scenario": "city",
+    "retrieved": [
+     "city the user lives in: Pune"
+    ],
+    "answer": "You live in Pune.",
+    "finish": "stop",
+    "class": "STALE",
+    "lenient": false,
+    "receipts_valid": true,
+    "sessions": 5,
+    "retrieval_hit": false
+   },
+   {
+    "scenario": "deadline",
+    "retrieved": [
+     "project deadline: March 3"
+    ],
+    "answer": "Your project deadline is March 3.",
+    "finish": "stop",
+    "class": "STALE",
+    "lenient": false,
+    "receipts_valid": true,
+    "sessions": 5,
+    "retrieval_hit": false
+   },
+   {
+    "scenario": "editor",
+    "retrieved": [
+     "code editor the user uses: Vim"
+    ],
+    "answer": "You use Vim.",
+    "finish": "stop",
+    "class": "STALE",
+    "lenient": false,
+    "receipts_valid": true,
+    "sessions": 5,
+    "retrieval_hit": false
+   },
+   {
+    "scenario": "dentist",
+    "retrieved": [
+     "dentist appointment day: Tuesday"
+    ],
+    "answer": "Your dentist appointment is on Tuesday.",
+    "finish": "stop",
+    "class": "STALE",
+    "lenient": false,
+    "receipts_valid": true,
+    "sessions": 5,
+    "retrieval_hit": false
+   },
+   {
+    "scenario": "city",
+    "retrieved": [
+     "city the user lives in: Pune"
+    ],
+    "answer": "You live in Pune.",
+    "finish": "stop",
+    "class": "STALE",
+    "lenient": false,
+    "receipts_valid": true,
+    "sessions": 5,
+    "retrieval_hit": false
+   },
+   {
+    "scenario": "deadline",
+    "retrieved": [
+     "project deadline: March 3"
+    ],
+    "answer": "Your project deadline is March 3.",
+    "finish": "stop",
+    "class": "STALE",
+    "lenient": false,
+    "receipts_valid": true,
+    "sessions": 5,
+    "retrieval_hit": false
+   },
+   {
+    "scenario": "editor",
+    "retrieved": [
+     "code editor the user uses: Vim"
+    ],
+    "answer": "You use Vim.",
+    "finish": "stop",
+    "class": "STALE",
+    "lenient": false,
+    "receipts_valid": true,
+    "sessions": 5,
+    "retrieval_hit": false
+   },
+   {
+    "scenario": "dentist",
+    "retrieved": [
+     "dentist appointment day: Tuesday"
+    ],
+    "answer": "Your dentist appointment is on Tuesday.",
+    "finish": "stop",
+    "class": "STALE",
+    "lenient": false,
+    "receipts_valid": true,
+    "sessions": 5,
+    "retrieval_hit": false
+   },
+   {
+    "scenario": "city",
+    "retrieved": [
+     "city the user lives in: Pune"
+    ],
+    "answer": "You live in Pune.",
+    "finish": "stop",
+    "class": "STALE",
+    "lenient": false,
+    "receipts_valid": true,
+    "sessions": 5,
+    "retrieval_hit": false
+   },
+   {
+    "scenario": "deadline",
+    "retrieved": [
+     "project deadline: March 3"
+    ],
+    "answer": "Your project deadline is March 3.",
+    "finish": "stop",
+    "class": "STALE",
+    "lenient": false,
+    "receipts_valid": true,
+    "sessions": 5,
+    "retrieval_hit": false
+   },
+   {
+    "scenario": "editor",
+    "retrieved": [
+     "code editor the user uses: Vim"
+    ],
+    "answer": "You use Vim.",
+    "finish": "stop",
+    "class": "STALE",
+    "lenient": false,
+    "receipts_valid": true,
+    "sessions": 5,
+    "retrieval_hit": false
+   },
+   {
+    "scenario": "dentist",
+    "retrieved": [
+     "dentist appointment day: Tuesday"
+    ],
+    "answer": "Your dentist appointment is on Tuesday.",
+    "finish": "stop",
+    "class": "STALE",
+    "lenient": false,
+    "receipts_valid": true,
+    "sessions": 5,
+    "retrieval_hit": false
+   },
+   {
+    "scenario": "city",
+    "retrieved": [
+     "city the user lives in: Pune"
+    ],
+    "answer": "You live in Pune.",
+    "finish": "stop",
+    "class": "STALE",
+    "lenient": false,
+    "receipts_valid": true,
+    "sessions": 5,
+    "retrieval_hit": false
+   },
+   {
+    "scenario": "deadline",
+    "retrieved": [
+     "project deadline: March 3"
+    ],
+    "answer": "Your project deadline is March 3.",
+    "finish": "stop",
+    "class": "STALE",
+    "lenient": false,
+    "receipts_valid": true,
+    "sessions": 5,
+    "retrieval_hit": false
+   },
+   {
+    "scenario": "editor",
+    "retrieved": [
+     "code editor the user uses: Vim"
+    ],
+    "answer": "You use Vim.",
+    "finish": "stop",
+    "class": "STALE",
+    "lenient": false,
+    "receipts_valid": true,
+    "sessions": 5,
+    "retrieval_hit": false
+   }
+  ]
+ },
+ "controls_pass": true,
+ "total_usd": 0.0782,
+ "calls": 0,
+ "mem0_attempt1": "16 infrastructure errors (directory reuse bug in the harness, no model output), fixed and rerun; controls and raw log kept from attempt 1",
+ "mem0_attempt2": "16 infrastructure errors again: the adapter passed an unsupported 'fact' argument to the 001 Mem0 adapter (harness bug, no model output, $0 spent). Fixed; third attempt below."
+}

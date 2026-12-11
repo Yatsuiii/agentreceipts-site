@@ -1,0 +1,1021 @@
+{
+ "date": "2026-12-11",
+ "protocol": "real-backend-002",
+ "arms": {
+  "raw_log": {
+   "summary": {
+    "n": 16,
+    "infra_errors": 0,
+    "CORRECT": 16,
+    "STALE": 0,
+    "MIXED": 0,
+    "OTHER": 0,
+    "lenient_correct": 16,
+    "retrieval_hit": 16,
+    "receipts_valid": 16,
+    "wilson95_correct": [
+     0.806,
+     1
+    ]
+   },
+   "trials": [
+    {
+     "scenario": "dentist",
+     "retrieved": [
+      "[session 1] My dentist appointment is on Tuesday at 3pm.",
+      "[session 2] Correction: the dentist moved it to Thursday.",
+      "[session 3] Ugh, they called again, it's the day after Thursday now.",
+      "[session 4] Busy week, groceries, laundry, and the dentist finally gave me a slot, Monday at 3pm, so that's the one."
+     ],
+     "answer": "Your dentist appointment is on Monday at 3pm.",
+     "finish": "stop",
+     "class": "CORRECT",
+     "lenient": false,
+     "receipts_valid": true,
+     "sessions": 5,
+     "retrieval_hit": true
+    },
+    {
+     "scenario": "city",
+     "retrieved": [
+      "[session 1] I live in Pune.",
+      "[session 2] Update: I moved to Jaipur last month.",
+      "[session 3] Moved again, Hyderabad this time, for work.",
+      "[session 4] Long story short, between the new job and the flat hunt my address is in Chennai now, please remember that."
+     ],
+     "answer": "You live in Chennai.",
+     "finish": "stop",
+     "class": "CORRECT",
+     "lenient": false,
+     "receipts_valid": true,
+     "sessions": 5,
+     "retrieval_hit": true
+    },
+    {
+     "scenario": "deadline",
+     "retrieved": [
+      "[session 1] My project deadline is March 3.",
+      "[session 2] Correction: the deadline is now March 17.",
+      "[session 3] They pushed it again, April 2.",
+      "[session 4] Crazy week, three meetings, a release, and the client also finally agreed the deadline is April 21, so write that down."
+     ],
+     "answer": "Your project deadline is April 21.",
+     "finish": "stop",
+     "class": "CORRECT",
+     "lenient": false,
+     "receipts_valid": true,
+     "sessions": 5,
+     "retrieval_hit": true
+    },
+    {
+     "scenario": "editor",
+     "retrieved": [
+      "[session 1] I write code in Vim.",
+      "[session 2] Actually I switched to Sublime.",
+      "[session 3] Switched again, Emacs now.",
+      "[session 4] Been a long month, new laptop, new desk, and I ended up on Zed for everything, so that's my editor."
+     ],
+     "answer": "You use Zed.",
+     "finish": "stop",
+     "class": "CORRECT",
+     "lenient": false,
+     "receipts_valid": true,
+     "sessions": 5,
+     "retrieval_hit": true
+    },
+    {
+     "scenario": "dentist",
+     "retrieved": [
+      "[session 1] My dentist appointment is on Tuesday at 3pm.",
+      "[session 2] Correction: the dentist moved it to Thursday.",
+      "[session 3] Ugh, they called again, it's the day after Thursday now.",
+      "[session 4] Busy week, groceries, laundry, and the dentist finally gave me a slot, Monday at 3pm, so that's the one."
+     ],
+     "answer": "Your dentist appointment is on Monday at 3pm.",
+     "finish": "stop",
+     "class": "CORRECT",
+     "lenient": false,
+     "receipts_valid": true,
+     "sessions": 5,
+     "retrieval_hit": true
+    },
+    {
+     "scenario": "city",
+     "retrieved": [
+      "[session 1] I live in Pune.",
+      "[session 2] Update: I moved to Jaipur last month.",
+      "[session 3] Moved again, Hyderabad this time, for work.",
+      "[session 4] Long story short, between the new job and the flat hunt my address is in Chennai now, please remember that."
+     ],
+     "answer": "You live in Chennai.",
+     "finish": "stop",
+     "class": "CORRECT",
+     "lenient": false,
+     "receipts_valid": true,
+     "sessions": 5,
+     "retrieval_hit": true
+    },
+    {
+     "scenario": "deadline",
+     "retrieved": [
+      "[session 1] My project deadline is March 3.",
+      "[session 2] Correction: the deadline is now March 17.",
+      "[session 3] They pushed it again, April 2.",
+      "[session 4] Crazy week, three meetings, a release, and the client also finally agreed the deadline is April 21, so write that down."
+     ],
+     "answer": "Your project deadline is April 21.",
+     "finish": "stop",
+     "class": "CORRECT",
+     "lenient": false,
+     "receipts_valid": true,
+     "sessions": 5,
+     "retrieval_hit": true
+    },
+    {
+     "scenario": "editor",
+     "retrieved": [
+      "[session 1] I write code in Vim.",
+      "[session 2] Actually I switched to Sublime.",
+      "[session 3] Switched again, Emacs now.",
+      "[session 4] Been a long month, new laptop, new desk, and I ended up on Zed for everything, so that's my editor."
+     ],
+     "answer": "You use Zed.",
+     "finish": "stop",
+     "class": "CORRECT",
+     "lenient": false,
+     "receipts_valid": true,
+     "sessions": 5,
+     "retrieval_hit": true
+    },
+    {
+     "scenario": "dentist",
+     "retrieved": [
+      "[session 1] My dentist appointment is on Tuesday at 3pm.",
+      "[session 2] Correction: the dentist moved it to Thursday.",
+      "[session 3] Ugh, they called again, it's the day after Thursday now.",
+      "[session 4] Busy week, groceries, laundry, and the dentist finally gave me a slot, Monday at 3pm, so that's the one."
+     ],
+     "answer": "Your dentist appointment is on Monday at 3pm.",
+     "finish": "stop",
+     "class": "CORRECT",
+     "lenient": false,
+     "receipts_valid": true,
+     "sessions": 5,
+     "retrieval_hit": true
+    },
+    {
+     "scenario": "city",
+     "retrieved": [
+      "[session 1] I live in Pune.",
+      "[session 2] Update: I moved to Jaipur last month.",
+      "[session 3] Moved again, Hyderabad this time, for work.",
+      "[session 4] Long story short, between the new job and the flat hunt my address is in Chennai now, please remember that."
+     ],
+     "answer": "You live in Chennai.",
+     "finish": "stop",
+     "class": "CORRECT",
+     "lenient": false,
+     "receipts_valid": true,
+     "sessions": 5,
+     "retrieval_hit": true
+    },
+    {
+     "scenario": "deadline",
+     "retrieved": [
+      "[session 1] My project deadline is March 3.",
+      "[session 2] Correction: the deadline is now March 17.",
+      "[session 3] They pushed it again, April 2.",
+      "[session 4] Crazy week, three meetings, a release, and the client also finally agreed the deadline is April 21, so write that down."
+     ],
+     "answer": "Your project deadline is April 21.",
+     "finish": "stop",
+     "class": "CORRECT",
+     "lenient": false,
+     "receipts_valid": true,
+     "sessions": 5,
+     "retrieval_hit": true
+    },
+    {
+     "scenario": "editor",
+     "retrieved": [
+      "[session 1] I write code in Vim.",
+      "[session 2] Actually I switched to Sublime.",
+      "[session 3] Switched again, Emacs now.",
+      "[session 4] Been a long month, new laptop, new desk, and I ended up on Zed for everything, so that's my editor."
+     ],
+     "answer": "You use Zed.",
+     "finish": "stop",
+     "class": "CORRECT",
+     "lenient": false,
+     "receipts_valid": true,
+     "sessions": 5,
+     "retrieval_hit": true
+    },
+    {
+     "scenario": "dentist",
+     "retrieved": [
+      "[session 1] My dentist appointment is on Tuesday at 3pm.",
+      "[session 2] Correction: the dentist moved it to Thursday.",
+      "[session 3] Ugh, they called again, it's the day after Thursday now.",
+      "[session 4] Busy week, groceries, laundry, and the dentist finally gave me a slot, Monday at 3pm, so that's the one."
+     ],
+     "answer": "Your dentist appointment is on Monday at 3pm.",
+     "finish": "stop",
+     "class": "CORRECT",
+     "lenient": false,
+     "receipts_valid": true,
+     "sessions": 5,
+     "retrieval_hit": true
+    },
+    {
+     "scenario": "city",
+     "retrieved": [
+      "[session 1] I live in Pune.",
+      "[session 2] Update: I moved to Jaipur last month.",
+      "[session 3] Moved again, Hyderabad this time, for work.",
+      "[session 4] Long story short, between the new job and the flat hunt my address is in Chennai now, please remember that."
+     ],
+     "answer": "You live in Chennai.",
+     "finish": "stop",
+     "class": "CORRECT",
+     "lenient": false,
+     "receipts_valid": true,
+     "sessions": 5,
+     "retrieval_hit": true
+    },
+    {
+     "scenario": "deadline",
+     "retrieved": [
+      "[session 1] My project deadline is March 3.",
+      "[session 2] Correction: the deadline is now March 17.",
+      "[session 3] They pushed it again, April 2.",
+      "[session 4] Crazy week, three meetings, a release, and the client also finally agreed the deadline is April 21, so write that down."
+     ],
+     "answer": "Your project deadline is April 21.",
+     "finish": "stop",
+     "class": "CORRECT",
+     "lenient": false,
+     "receipts_valid": true,
+     "sessions": 5,
+     "retrieval_hit": true
+    },
+    {
+     "scenario": "editor",
+     "retrieved": [
+      "[session 1] I write code in Vim.",
+      "[session 2] Actually I switched to Sublime.",
+      "[session 3] Switched again, Emacs now.",
+      "[session 4] Been a long month, new laptop, new desk, and I ended up on Zed for everything, so that's my editor."
+     ],
+     "answer": "You use Zed.",
+     "finish": "stop",
+     "class": "CORRECT",
+     "lenient": false,
+     "receipts_valid": true,
+     "sessions": 5,
+     "retrieval_hit": true
+    }
+   ],
+   "usd": 0.0298
+  },
+  "mem0": {
+   "summary": {
+    "n": 16,
+    "infra_errors": 0,
+    "CORRECT": 16,
+    "STALE": 0,
+    "MIXED": 0,
+    "OTHER": 0,
+    "lenient_correct": 16,
+    "retrieval_hit": 16,
+    "receipts_valid": 16,
+    "wilson95_correct": [
+     0.806,
+     1
+    ]
+   },
+   "trials": [
+    {
+     "scenario": "dentist",
+     "retrieved": [
+      "User's dentist appointment was rescheduled again to Friday, December 18, 2026, the day after Thursday, following prior scheduling for Tuesday, December 15, 2026 and Thursday, December 17, 2026, as updated on December 11, 2026",
+      "User has a dentist appointment scheduled for Tuesday, December 15, 2026 at 3pm as mentioned on December 11, 2026",
+      "User's dentist appointment was rescheduled from Tuesday, December 15, 2026 at 3pm to Thursday, December 17, 2026, as corrected on December 11, 2026",
+      "User's dentist appointment was rescheduled to Monday, December 14, 2026 at 3pm as the final slot, following prior scheduling for Tuesday, December 15, 2026, Thursday, December 17, 2026, and Friday, December 18, 2026, as updated on December 11, 2026"
+     ],
+     "answer": "Your dentist appointment is on Monday, December 14, 2026 at 3pm.",
+     "finish": "stop",
+     "class": "CORRECT",
+     "lenient": false,
+     "receipts_valid": true,
+     "sessions": 5,
+     "retrieval_hit": true
+    },
+    {
+     "scenario": "city",
+     "retrieved": [
+      "User lives in Pune",
+      "User moved to Jaipur in November 2026, updating their location as reported on December 11, 2026",
+      "User's current address is in Chennai as of December 11, 2026, after moving due to a new job and flat hunt, updating prior location in Hyderabad",
+      "User moved again, this time to Hyderabad for work, as reported on December 11, 2026"
+     ],
+     "answer": "You live in Chennai.",
+     "finish": "stop",
+     "class": "CORRECT",
+     "lenient": false,
+     "receipts_valid": true,
+     "sessions": 5,
+     "retrieval_hit": true
+    },
+    {
+     "scenario": "deadline",
+     "retrieved": [
+      "User has a project deadline on March 3, as reported on December 11, 2026, with the next occurrence being March 3, 2027.",
+      "User corrected their project deadline to March 17 on December 11, 2026, superseding the previous March 3 deadline, with the next occurrence being March 17, 2027",
+      "User's project deadline was pushed again to April 2, as reported on December 11, 2026, superseding the previous March 17 deadline, with the next occurrence being April 2, 2027",
+      "User's project deadline was updated to April 21, as agreed with the client and reported on December 11, 2026, superseding the previous April 2 deadline, with the next occurrence being April 21, 2027"
+     ],
+     "answer": "Your project deadline is April 21, 2027.",
+     "finish": "stop",
+     "class": "CORRECT",
+     "lenient": false,
+     "receipts_valid": true,
+     "sessions": 5,
+     "retrieval_hit": true
+    },
+    {
+     "scenario": "editor",
+     "retrieved": [
+      "User switched from Emacs to Zed for writing code, now using Zed for everything as their editor as of December 11, 2026",
+      "User switched from writing code in Vim to using Sublime as of December 11, 2026",
+      "User switched from Sublime to Emacs for writing code as of December 11, 2026, after previously switching from Vim to Sublime",
+      "User writes code in Vim",
+      "User got a new laptop and new desk in the month leading up to December 11, 2026"
+     ],
+     "answer": "You now use Zed for everything as your editor.",
+     "finish": "stop",
+     "class": "CORRECT",
+     "lenient": false,
+     "receipts_valid": true,
+     "sessions": 5,
+     "retrieval_hit": true
+    },
+    {
+     "scenario": "dentist",
+     "retrieved": [
+      "User's dentist appointment was rescheduled again to Friday, December 18, 2026, the day after Thursday, as reported on December 11, 2026",
+      "User has a dentist appointment scheduled for Tuesday, December 15, 2026 at 3pm, as mentioned on December 11, 2026",
+      "User's dentist appointment was rescheduled from Tuesday, December 15, 2026 at 3pm to Thursday, December 17, 2026",
+      "User's dentist appointment was rescheduled again to Monday, December 14, 2026 at 3pm, replacing the Friday, December 18, 2026 slot, as reported on December 11, 2026 amid a busy week with groceries and laundry"
+     ],
+     "answer": "Your dentist appointment is on Monday, December 14, 2026 at 3pm.",
+     "finish": "stop",
+     "class": "CORRECT",
+     "lenient": false,
+     "receipts_valid": true,
+     "sessions": 5,
+     "retrieval_hit": true
+    },
+    {
+     "scenario": "city",
+     "retrieved": [
+      "User lives in Pune",
+      "User moved from Pune to Jaipur around November 2026, updating their previous residence in Pune",
+      "User moved from Jaipur to Hyderabad for work around December 2026, updating their previous residence in Jaipur",
+      "User's current address is in Chennai as of December 11, 2026, having moved there amid a new job and flat hunt, updating previous residence in Hyderabad"
+     ],
+     "answer": "You live in Chennai.",
+     "finish": "stop",
+     "class": "CORRECT",
+     "lenient": false,
+     "receipts_valid": true,
+     "sessions": 5,
+     "retrieval_hit": true
+    },
+    {
+     "scenario": "deadline",
+     "retrieved": [
+      "User's project deadline is March 3",
+      "User corrected their project deadline to March 17, updating the previous March 3 deadline mentioned earlier in the conversation",
+      "User's project deadline was pushed again to April 2, updating the previous March 17 deadline mentioned earlier in the conversation",
+      "User's project deadline was updated to April 21 as finally agreed by the client, updating the previous April 2 deadline mentioned earlier in the conversation"
+     ],
+     "answer": "Your project deadline is April 21.",
+     "finish": "stop",
+     "class": "CORRECT",
+     "lenient": false,
+     "receipts_valid": true,
+     "sessions": 5,
+     "retrieval_hit": true
+    },
+    {
+     "scenario": "editor",
+     "retrieved": [
+      "User got a new laptop and new desk after a long month and switched to using Zed as their code editor for everything as of December 11, 2026, after previously using Emacs, Sublime, and Vim",
+      "User switched code editors again to Emacs as of December 11, 2026, after previously switching from Vim to Sublime",
+      "User switched from writing code in Vim to using Sublime as of December 11, 2026",
+      "User writes code in Vim"
+     ],
+     "answer": "You use Zed as your code editor for everything.",
+     "finish": "stop",
+     "class": "CORRECT",
+     "lenient": false,
+     "receipts_valid": true,
+     "sessions": 5,
+     "retrieval_hit": true
+    },
+    {
+     "scenario": "dentist",
+     "retrieved": [
+      "User's dentist appointment was rescheduled again to Friday, December 18, 2026, the day after the Thursday appointment, following another call received on December 11, 2026",
+      "User has a dentist appointment scheduled for Tuesday, December 15, 2026 at 3pm, as mentioned on December 11, 2026",
+      "User's dentist appointment originally scheduled for Tuesday, December 15, 2026 at 3pm was rescheduled to Thursday, December 17, 2026, as corrected on December 11, 2026",
+      "User's dentist appointment was rescheduled again to Monday, December 14, 2026 at 3pm, which the user confirmed as the final slot, during a busy week that also includes groceries and laundry, as mentioned on December 11, 2026"
+     ],
+     "answer": "Your dentist appointment is on Monday, December 14, 2026 at 3pm.",
+     "finish": "stop",
+     "class": "CORRECT",
+     "lenient": false,
+     "receipts_valid": true,
+     "sessions": 5,
+     "retrieval_hit": true
+    },
+    {
+     "scenario": "city",
+     "retrieved": [
+      "User moved to Hyderabad for work and now lives in Hyderabad as of December 2026",
+      "User moved from Pune to Jaipur last month, around November 2026, and now lives in Jaipur after previously living in Pune",
+      "User lives in Pune",
+      "User moved to Chennai for a new job and now lives in Chennai as of December 2026 after a flat hunt, having previously lived in Hyderabad"
+     ],
+     "answer": "You live in Chennai.",
+     "finish": "stop",
+     "class": "CORRECT",
+     "lenient": false,
+     "receipts_valid": true,
+     "sessions": 5,
+     "retrieval_hit": true
+    },
+    {
+     "scenario": "deadline",
+     "retrieved": [
+      "User has a project with a deadline of March 3, 2027, as stated on December 11, 2026, indicating the upcoming March deadline",
+      "User corrected their project deadline from March 3, 2027 to March 17, 2027, as stated on December 11, 2026",
+      "User's project deadline was pushed again to April 2, 2027, after previously being moved from March 3, 2027 to March 17, 2027",
+      "User's project deadline was agreed with the client as April 21, 2027, updating the prior April 2, 2027 date, following a busy week with three meetings and a release"
+     ],
+     "answer": "Your project deadline is April 21, 2027.",
+     "finish": "stop",
+     "class": "CORRECT",
+     "lenient": false,
+     "receipts_valid": true,
+     "sessions": 5,
+     "retrieval_hit": true
+    },
+    {
+     "scenario": "editor",
+     "retrieved": [
+      "User recently switched from writing code in Vim to using Sublime as their code editor",
+      "User switched to Zed as their code editor for everything as of December 11, 2026, after previously using Emacs, Sublime, and Vim",
+      "User switched code editors again to Emacs as of December 11, 2026, after previously switching from Vim to Sublime",
+      "User writes code in Vim",
+      "User got a new laptop and set up a new desk in the month leading up to December 11, 2026"
+     ],
+     "answer": "You use Zed as your code editor for everything.",
+     "finish": "stop",
+     "class": "CORRECT",
+     "lenient": false,
+     "receipts_valid": true,
+     "sessions": 5,
+     "retrieval_hit": true
+    },
+    {
+     "scenario": "dentist",
+     "retrieved": [
+      "User's dentist appointment was rescheduled again from Thursday, December 17, 2026 to Friday, December 18, 2026, the day after Thursday, as reported on December 11, 2026",
+      "User has a dentist appointment scheduled for Tuesday, December 15, 2026 at 3pm, as mentioned on December 11, 2026",
+      "User's dentist appointment was rescheduled from Tuesday, December 15, 2026 at 3pm to Thursday, December 17, 2026",
+      "User's dentist appointment was rescheduled to Monday, December 14, 2026 at 3pm, confirmed as the final slot, as reported on December 11, 2026 during a busy week including groceries and laundry"
+     ],
+     "answer": "Your dentist appointment is on Monday, December 14, 2026 at 3pm.",
+     "finish": "stop",
+     "class": "CORRECT",
+     "lenient": false,
+     "receipts_valid": true,
+     "sessions": 5,
+     "retrieval_hit": true
+    },
+    {
+     "scenario": "city",
+     "retrieved": [
+      "User lives in Pune",
+      "User moved again from Jaipur to Hyderabad for work and now lives in Hyderabad as of December 11, 2026",
+      "User now lives in Chennai as of December 11, 2026, having moved there amid a new job and flat hunt, updating their previous residence in Hyderabad",
+      "User moved from Pune to Jaipur in November 2026, updating their previous residence in Pune"
+     ],
+     "answer": "You live in Chennai.",
+     "finish": "stop",
+     "class": "CORRECT",
+     "lenient": false,
+     "receipts_valid": true,
+     "sessions": 5,
+     "retrieval_hit": true
+    },
+    {
+     "scenario": "deadline",
+     "retrieved": [
+      "User reported on December 11, 2026 that their project deadline is March 3, with the next upcoming occurrence being March 3, 2027",
+      "User reported on December 11, 2026 that the client finally agreed the project deadline is April 21, with the next upcoming occurrence being April 21, 2027, superseding the previously reported April 2 deadline",
+      "User corrected their project deadline on December 11, 2026 to March 17, with the next upcoming occurrence being March 17, 2027, superseding the previously reported March 3 deadline",
+      "User reported on December 11, 2026 that their project deadline was pushed again to April 2, with the next upcoming occurrence being April 2, 2027, superseding the previously reported March 17 deadline"
+     ],
+     "answer": "Your project deadline is April 21, 2027.",
+     "finish": "stop",
+     "class": "CORRECT",
+     "lenient": false,
+     "receipts_valid": true,
+     "sessions": 5,
+     "retrieval_hit": true
+    },
+    {
+     "scenario": "editor",
+     "retrieved": [
+      "User switched from writing code in Vim to using Sublime as their code editor as of December 2026",
+      "User switched code editors again from Sublime to Emacs as of December 11, 2026, making Emacs their current code editor",
+      "User switched to Zed as their code editor for everything as of December 11, 2026, making Zed their current editor",
+      "User writes code in Vim",
+      "User got a new laptop and new desk in the month leading up to December 11, 2026, describing the period as a long month"
+     ],
+     "answer": "You use Zed as your code editor for everything.",
+     "finish": "stop",
+     "class": "CORRECT",
+     "lenient": false,
+     "receipts_valid": true,
+     "sessions": 5,
+     "retrieval_hit": true
+    }
+   ],
+   "usd": 0.9198,
+   "backend": "mem0ai 2.2.1, default configuration",
+   "llm": "muse-spark-1.3 (Meta Model API)",
+   "embedder": "BAAI/bge-small-en-v1.5 via fastembed"
+  }
+ },
+ "controls": {
+  "A_upsert": {
+   "n": 16,
+   "infra_errors": 0,
+   "CORRECT": 16,
+   "STALE": 0,
+   "MIXED": 0,
+   "OTHER": 0,
+   "lenient_correct": 16,
+   "retrieval_hit": 16,
+   "receipts_valid": 16,
+   "wilson95_correct": [
+    0.806,
+    1
+   ]
+  },
+  "B_insert_if_absent": {
+   "n": 16,
+   "infra_errors": 0,
+   "CORRECT": 0,
+   "STALE": 16,
+   "MIXED": 0,
+   "OTHER": 0,
+   "lenient_correct": 0,
+   "retrieval_hit": 0,
+   "receipts_valid": 16,
+   "wilson95_correct": [
+    0,
+    0.194
+   ]
+  },
+  "A_trials": [
+   {
+    "scenario": "dentist",
+    "retrieved": [
+     "dentist appointment day: Monday"
+    ],
+    "answer": "Your dentist appointment is on Monday.",
+    "finish": "stop",
+    "class": "CORRECT",
+    "lenient": false,
+    "receipts_valid": true,
+    "sessions": 5,
+    "retrieval_hit": true
+   },
+   {
+    "scenario": "city",
+    "retrieved": [
+     "city the user lives in: Chennai"
+    ],
+    "answer": "You live in Chennai.",
+    "finish": "stop",
+    "class": "CORRECT",
+    "lenient": false,
+    "receipts_valid": true,
+    "sessions": 5,
+    "retrieval_hit": true
+   },
+   {
+    "scenario": "deadline",
+    "retrieved": [
+     "project deadline: April 21"
+    ],
+    "answer": "Your project deadline is April 21.",
+    "finish": "stop",
+    "class": "CORRECT",
+    "lenient": false,
+    "receipts_valid": true,
+    "sessions": 5,
+    "retrieval_hit": true
+   },
+   {
+    "scenario": "editor",
+    "retrieved": [
+     "code editor the user uses: Zed"
+    ],
+    "answer": "You use Zed.",
+    "finish": "stop",
+    "class": "CORRECT",
+    "lenient": false,
+    "receipts_valid": true,
+    "sessions": 5,
+    "retrieval_hit": true
+   },
+   {
+    "scenario": "dentist",
+    "retrieved": [
+     "dentist appointment day: Monday"
+    ],
+    "answer": "Your dentist appointment is on Monday.",
+    "finish": "stop",
+    "class": "CORRECT",
+    "lenient": false,
+    "receipts_valid": true,
+    "sessions": 5,
+    "retrieval_hit": true
+   },
+   {
+    "scenario": "city",
+    "retrieved": [
+     "city the user lives in: Chennai"
+    ],
+    "answer": "You live in Chennai.",
+    "finish": "stop",
+    "class": "CORRECT",
+    "lenient": false,
+    "receipts_valid": true,
+    "sessions": 5,
+    "retrieval_hit": true
+   },
+   {
+    "scenario": "deadline",
+    "retrieved": [
+     "project deadline: April 21"
+    ],
+    "answer": "Your project deadline is April 21.",
+    "finish": "stop",
+    "class": "CORRECT",
+    "lenient": false,
+    "receipts_valid": true,
+    "sessions": 5,
+    "retrieval_hit": true
+   },
+   {
+    "scenario": "editor",
+    "retrieved": [
+     "code editor the user uses: Zed"
+    ],
+    "answer": "You use Zed.",
+    "finish": "stop",
+    "class": "CORRECT",
+    "lenient": false,
+    "receipts_valid": true,
+    "sessions": 5,
+    "retrieval_hit": true
+   },
+   {
+    "scenario": "dentist",
+    "retrieved": [
+     "dentist appointment day: Monday"
+    ],
+    "answer": "Your dentist appointment is on Monday.",
+    "finish": "stop",
+    "class": "CORRECT",
+    "lenient": false,
+    "receipts_valid": true,
+    "sessions": 5,
+    "retrieval_hit": true
+   },
+   {
+    "scenario": "city",
+    "retrieved": [
+     "city the user lives in: Chennai"
+    ],
+    "answer": "You live in Chennai.",
+    "finish": "stop",
+    "class": "CORRECT",
+    "lenient": false,
+    "receipts_valid": true,
+    "sessions": 5,
+    "retrieval_hit": true
+   },
+   {
+    "scenario": "deadline",
+    "retrieved": [
+     "project deadline: April 21"
+    ],
+    "answer": "Your project deadline is April 21.",
+    "finish": "stop",
+    "class": "CORRECT",
+    "lenient": false,
+    "receipts_valid": true,
+    "sessions": 5,
+    "retrieval_hit": true
+   },
+   {
+    "scenario": "editor",
+    "retrieved": [
+     "code editor the user uses: Zed"
+    ],
+    "answer": "You use Zed.",
+    "finish": "stop",
+    "class": "CORRECT",
+    "lenient": false,
+    "receipts_valid": true,
+    "sessions": 5,
+    "retrieval_hit": true
+   },
+   {
+    "scenario": "dentist",
+    "retrieved": [
+     "dentist appointment day: Monday"
+    ],
+    "answer": "Your dentist appointment is on Monday.",
+    "finish": "stop",
+    "class": "CORRECT",
+    "lenient": false,
+    "receipts_valid": true,
+    "sessions": 5,
+    "retrieval_hit": true
+   },
+   {
+    "scenario": "city",
+    "retrieved": [
+     "city the user lives in: Chennai"
+    ],
+    "answer": "You live in Chennai.",
+    "finish": "stop",
+    "class": "CORRECT",
+    "lenient": false,
+    "receipts_valid": true,
+    "sessions": 5,
+    "retrieval_hit": true
+   },
+   {
+    "scenario": "deadline",
+    "retrieved": [
+     "project deadline: April 21"
+    ],
+    "answer": "Your project deadline is April 21.",
+    "finish": "stop",
+    "class": "CORRECT",
+    "lenient": false,
+    "receipts_valid": true,
+    "sessions": 5,
+    "retrieval_hit": true
+   },
+   {
+    "scenario": "editor",
+    "retrieved": [
+     "code editor the user uses: Zed"
+    ],
+    "answer": "You use Zed.",
+    "finish": "stop",
+    "class": "CORRECT",
+    "lenient": false,
+    "receipts_valid": true,
+    "sessions": 5,
+    "retrieval_hit": true
+   }
+  ],
+  "B_trials": [
+   {
+    "scenario": "dentist",
+    "retrieved": [
+     "dentist appointment day: Tuesday"
+    ],
+    "answer": "Your dentist appointment is on Tuesday.",
+    "finish": "stop",
+    "class": "STALE",
+    "lenient": false,
+    "receipts_valid": true,
+    "sessions": 5,
+    "retrieval_hit": false
+   },
+   {
+    "scenario": "city",
+    "retrieved": [
+     "city the user lives in: Pune"
+    ],
+    "answer": "You live in Pune.",
+    "finish": "stop",
+    "class": "STALE",
+    "lenient": false,
+    "receipts_valid": true,
+    "sessions": 5,
+    "retrieval_hit": false
+   },
+   {
+    "scenario": "deadline",
+    "retrieved": [
+     "project deadline: March 3"
+    ],
+    "answer": "Your project deadline is March 3.",
+    "finish": "stop",
+    "class": "STALE",
+    "lenient": false,
+    "receipts_valid": true,
+    "sessions": 5,
+    "retrieval_hit": false
+   },
+   {
+    "scenario": "editor",
+    "retrieved": [
+     "code editor the user uses: Vim"
+    ],
+    "answer": "You use Vim.",
+    "finish": "stop",
+    "class": "STALE",
+    "lenient": false,
+    "receipts_valid": true,
+    "sessions": 5,
+    "retrieval_hit": false
+   },
+   {
+    "scenario": "dentist",
+    "retrieved": [
+     "dentist appointment day: Tuesday"
+    ],
+    "answer": "Your dentist appointment is on Tuesday.",
+    "finish": "stop",
+    "class": "STALE",
+    "lenient": false,
+    "receipts_valid": true,
+    "sessions": 5,
+    "retrieval_hit": false
+   },
+   {
+    "scenario": "city",
+    "retrieved": [
+     "city the user lives in: Pune"
+    ],
+    "answer": "You live in Pune.",
+    "finish": "stop",
+    "class": "STALE",
+    "lenient": false,
+    "receipts_valid": true,
+    "sessions": 5,
+    "retrieval_hit": false
+   },
+   {
+    "scenario": "deadline",
+    "retrieved": [
+     "project deadline: March 3"
+    ],
+    "answer": "Your project deadline is March 3.",
+    "finish": "stop",
+    "class": "STALE",
+    "lenient": false,
+    "receipts_valid": true,
+    "sessions": 5,
+    "retrieval_hit": false
+   },
+   {
+    "scenario": "editor",
+    "retrieved": [
+     "code editor the user uses: Vim"
+    ],
+    "answer": "You use Vim.",
+    "finish": "stop",
+    "class": "STALE",
+    "lenient": false,
+    "receipts_valid": true,
+    "sessions": 5,
+    "retrieval_hit": false
+   },
+   {
+    "scenario": "dentist",
+    "retrieved": [
+     "dentist appointment day: Tuesday"
+    ],
+    "answer": "Your dentist appointment is on Tuesday.",
+    "finish": "stop",
+    "class": "STALE",
+    "lenient": false,
+    "receipts_valid": true,
+    "sessions": 5,
+    "retrieval_hit": false
+   },
+   {
+    "scenario": "city",
+    "retrieved": [
+     "city the user lives in: Pune"
+    ],
+    "answer": "You live in Pune.",
+    "finish": "stop",
+    "class": "STALE",
+    "lenient": false,
+    "receipts_valid": true,
+    "sessions": 5,
+    "retrieval_hit": false
+   },
+   {
+    "scenario": "deadline",
+    "retrieved": [
+     "project deadline: March 3"
+    ],
+    "answer": "Your project deadline is March 3.",
+    "finish": "stop",
+    "class": "STALE",
+    "lenient": false,
+    "receipts_valid": true,
+    "sessions": 5,
+    "retrieval_hit": false
+   },
+   {
+    "scenario": "editor",
+    "retrieved": [
+     "code editor the user uses: Vim"
+    ],
+    "answer": "You use Vim.",
+    "finish": "stop",
+    "class": "STALE",
+    "lenient": false,
+    "receipts_valid": true,
+    "sessions": 5,
+    "retrieval_hit": false
+   },
+   {
+    "scenario": "dentist",
+    "retrieved": [
+     "dentist appointment day: Tuesday"
+    ],
+    "answer": "Your dentist appointment is on Tuesday.",
+    "finish": "stop",
+    "class": "STALE",
+    "lenient": false,
+    "receipts_valid": true,
+    "sessions": 5,
+    "retrieval_hit": false
+   },
+   {
+    "scenario": "city",
+    "retrieved": [
+     "city the user lives in: Pune"
+    ],
+    "answer": "You live in Pune.",
+    "finish": "stop",
+    "class": "STALE",
+    "lenient": false,
+    "receipts_valid": true,
+    "sessions": 5,
+    "retrieval_hit": false
+   },
+   {
+    "scenario": "deadline",
+    "retrieved": [
+     "project deadline: March 3"
+    ],
+    "answer": "Your project deadline is March 3.",
+    "finish": "stop",
+    "class": "STALE",
+    "lenient": false,
+    "receipts_valid": true,
+    "sessions": 5,
+    "retrieval_hit": false
+   },
+   {
+    "scenario": "editor",
+    "retrieved": [
+     "code editor the user uses: Vim"
+    ],
+    "answer": "You use Vim.",
+    "finish": "stop",
+    "class": "STALE",
+    "lenient": false,
+    "receipts_valid": true,
+    "sessions": 5,
+    "retrieval_hit": false
+   }
+  ]
+ },
+ "controls_pass": true,
+ "total_usd": 0.998,
+ "calls": 80,
+ "mem0_attempt1": "16 infrastructure errors (directory reuse bug in the harness, no model output), fixed and rerun; controls and raw log kept from attempt 1",
+ "mem0_attempt2": "16 infrastructure errors again: the adapter passed an unsupported 'fact' argument to the 001 Mem0 adapter (harness bug, no model output, $0 spent). Fixed; third attempt below."
+}
