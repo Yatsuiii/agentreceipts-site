@@ -40,7 +40,7 @@
     <h1>A signed record of what your agent did, checkable offline by someone who wasn't there.</h1>
     <p class="lede">Agent Receipts is an open-source Python SDK. It writes a signed, chained record of every tool call an agent makes. A receipt shows what was recorded. It does not show that a correction survived in memory, and the demo below runs both checks and keeps them apart.</p>
     <p class="cta"><a class="btn primary" href="#demo">See the demo</a><a class="btn" href="#pilot">Ask about a paid pilot</a></p>
-    <p class="verline">agent-receipts v0.0.1 · pre-release · MIT · page last updated 10 Dec 2026</p>
+    <p class="verline">agent-receipts v0.0.1 · pre-release · MIT · page last updated 11 Dec 2026</p>
   </div>
 
   <div class="hero-visual" aria-label="A valid receipt next to a failed memory check">
@@ -143,6 +143,7 @@ python3 memory_demo.py --json     # full receipts and check results</code></pre>
     </div>
   </div>
   <p class="small">In the SDK's frozen tampering tests, agent-receipts caught 13 of 14 attacks, an unsigned hash chain 5 (4 once a flaw in my simulated attacker is removed), and a plain log 1. The cases, the misses and how to re-run them are in the <a href="https://github.com/Yatsuiii/reproduction-receipts/blob/main/agent-receipts/README.md">README</a>. There is one live Rekor anchor so far, from a demo with a throwaway key: <a href="https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4033359777">log index 4033359777</a>, recorded 21 Nov 2026.</p>
+  <p class="small"><strong>A real-backend check, 11 Dec 2026.</strong> I preregistered a test of whether a real memory backend keeps a user's correction, then ran it on Mem0 2.2.1: in 20 of 20 trials the old "Tuesday" memory stayed as its own record next to the "Thursday" correction, while all 40 receipts verified. Synthetic scenario, one extraction model, no failure claimed beyond that setup. <a href="https://github.com/Yatsuiii/agentreceipts-site/blob/main/experiments/real-backend-001/RESULT.md">Result, protocol and raw trials</a>.</p>
 </section>
 
 <section id="pilot" class="block" aria-labelledby="pilot-h">
