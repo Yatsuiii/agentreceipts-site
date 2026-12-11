@@ -45,7 +45,7 @@ function render() {
 function setMode(m) { mode = m; render(); }
 $("#mode-bad").addEventListener("click", () => setMode("insert_if_absent"));
 $("#mode-good").addEventListener("click", () => setMode("upsert"));
-fetch("data/demo.json?v=202612111932").then((r) => r.json()).then((d) => { D = d; render(); }).catch(() => { $("#verify").textContent = "Could not load the demo data. The raw output below is from a real run."; });
+fetch("data/demo.json?v=202612111941").then((r) => r.json()).then((d) => { D = d; render(); }).catch(() => { $("#verify").textContent = "Could not load the demo data. The raw output below is from a real run."; });
 
 /* optional: re-run the real SDK in the browser */
 const PYODIDE = "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/";
@@ -59,11 +59,11 @@ async function runtime(st) {
   if (!window.loadPyodide) await loadScript(PYODIDE + "pyodide.js", window.PYODIDE_SRI);
   const p = await window.loadPyodide({ indexURL: PYODIDE });
   st.textContent = "loading the demo code";
-  const manifest = await (await fetch("py/manifest.json?v=202612111932")).json();
+  const manifest = await (await fetch("py/manifest.json?v=202612111941")).json();
   for (const f of manifest.files) {
     const path = "/demo/" + f;
     p.FS.mkdirTree(path.split("/").slice(0, -1).join("/"));
-    p.FS.writeFile(path, await (await fetch("py/" + f + "?v=202612111932")).text());
+    p.FS.writeFile(path, await (await fetch("py/" + f + "?v=202612111941")).text());
   }
   py = p; return p;
 }

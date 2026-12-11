@@ -66,3 +66,5 @@ footer{border-top:1px solid var(--rule);padding-top:32px;padding-bottom:56px;fon
 .summary{max-width:70ch;margin:8px 0 44px;padding-top:28px;border-top:1px solid var(--rule)}
 .summary .sum-h{margin:0 0 10px}
 .summary p{margin:0 0 .9em}
+
+.more{max-width:70ch;font-size:16px;color:var(--ink);margin:0 0 36px}.more a{color:var(--ink)}

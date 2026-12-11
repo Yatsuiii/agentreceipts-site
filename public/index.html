@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://agentreceipts.tech/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2314213d'/%3E%3Cpath d='M9 7h14v18l-3.5-2.6L16 25l-3.5-2.6L9 25z' fill='%23f4f5f6'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=202612111932">
+<link rel="stylesheet" href="style.css?v=202612111941">
 </head>
 <body>
 
@@ -36,19 +36,19 @@
     <p class="verdict mono" id="verify" role="status"></p>
   </div>
 
-  <div class="exhibit" aria-labelledby="ex2">
-    <p class="cap" id="ex2">Exhibit 2. A new session on the same store.</p>
+  <div class="exhibit" aria-labelledby="ex1b">
+    <p class="cap" id="ex1b">The same store, in a new session.</p>
     <div class="scroll"><table class="ledger mono wrap"><thead><tr><th>asked</th><th>returned</th><th>the user said</th><th>check</th></tr></thead>
     <tbody><tr><td>appointment</td><td id="r-ret"></td><td id="r-said">Thursday 3:00 pm</td><td id="r-chk"></td></tr></tbody></table></div>
   </div>
 
   <div class="summary">
     <h2 class="sum-h">What I tested, and what it means</h2>
-    <p>I tried the receipt against three real agent frameworks, then ran two real memory systems, Mem0 and Graphiti, on questions written by other people and on cases I wrote myself. The receipt caught every tamper case that the frameworks' own records missed. Both memory systems scored below simply putting the whole chat history in front of the model, clearly so for Graphiti and by a margin I cannot call at this sample size for Mem0.</p>
+    <p>I tried the receipt against three real agent frameworks, then ran two real memory systems, Mem0 and Graphiti, on questions written by other people. The receipt caught every tamper case that the frameworks' own records missed. Both memory systems scored below simply putting the whole chat history in front of the model, clearly so for Graphiti and by a margin I cannot call at this sample size for Mem0.</p>
     <p>What that means: a signed receipt proves the record is intact and says nothing about whether the agent's memory was right. These results do not tell you how your own memory store behaves, and the only way to find out is to run the check on it.</p>
   </div>
-  <div class="exhibit wide" aria-labelledby="ex3">
-    <p class="cap" id="ex3"><span class="pt">Exhibit 3. The receipt caught all 12 tamper cases on three real agent frameworks. Their own records caught none.</span> Each framework runs the same four-call plan, one call failing, in its own runtime, with a scripted stand-in for the model so no API is called. The expected results were frozen before the adapters were written.</p>
+  <div class="exhibit wide" aria-labelledby="ex2">
+    <p class="cap" id="ex2"><span class="pt">Exhibit 2. The receipt caught all 12 tamper cases on three real agent frameworks. Their own records caught none.</span> Each framework runs the same four-call plan, one call failing, in its own runtime, with a scripted stand-in for the model so no API is called. The expected results were frozen before the adapters were written.</p>
     <div class="scroll"><table class="ledger mono wrap">
     <thead><tr><th>framework</th><th>tool runs in receipt / in its own record</th><th>own record marks the failure as an error</th><th>tamper cases caught: receipt / own record</th></tr></thead>
     <tbody>
@@ -58,8 +58,8 @@
     </tbody></table></div>
     <p class="verdict prose">CrewAI re-ran the failing tool six times on its own, confirmed by a counter inside the tool, and its own record shows one call. Not tested: a real model choosing the calls, streaming, parallel calls. Source: <a href="https://github.com/Yatsuiii/reproduction-receipts/tree/main/agent-receipts/examples/frameworks">examples/frameworks</a>.</p>
   </div>
-  <div class="exhibit wide" aria-labelledby="ex4">
-    <p class="cap" id="ex4"><span class="pt">Exhibit 4. On questions written by other people, both memory systems scored below simply giving the model the whole chat history.</span> The questions are the knowledge-update set from LongMemEval (72 questions: a fact is stated, then changes, then the user asks). Preregistered, with a yes or no judgment against the gold answer. Graphiti ran on a seeded 39 of them because of its cost, so the right column compares everyone on those 39. Judged correct:</p>
+  <div class="exhibit wide" aria-labelledby="ex3">
+    <p class="cap" id="ex3"><span class="pt">Exhibit 3. On questions written by other people, both memory systems scored below simply giving the model the whole chat history.</span> The questions are the knowledge-update set from LongMemEval (72 questions: a fact is stated, then changes, then the user asks). Preregistered, with a yes or no judgment against the gold answer. Graphiti ran on a seeded 39 of them because of its cost, so the right column compares everyone on those 39. Judged correct:</p>
     <div class="scroll"><table class="ledger mono wrap">
     <thead><tr><th>arm</th><th>all 72 questions</th><th>the 39 Graphiti ran</th></tr></thead>
     <tbody>
@@ -70,37 +70,8 @@
     </tbody></table></div>
     <p class="verdict prose">Graphiti is statistically worse than whole history: it answered none of the questions whole history missed and missed 10 that whole history got right (p = 0.002). Mem0 answered 4 questions that whole history missed and missed 11 that whole history got right, which is not enough to call at 72 questions (p = 0.12). Graphiti's dates carry it: with the same retrieval, facts shown with their valid-from and no-longer-valid dates scored 28, and the fact text alone scored 18. This is the small oracle version of the benchmark with one model doing extraction, answering and judging, so it says nothing about long histories where putting everything in context is not an option. <a href="https://github.com/Yatsuiii/agentreceipts-site/blob/main/experiments/real-backend-003/RESULT.md">Protocol, harness, raw answers and the disclosures</a>.</p>
   </div>
-  <div class="exhibit wide" aria-labelledby="ex5">
-    <p class="cap" id="ex5"><span class="pt">Exhibit 5. On four scenarios I wrote myself, Mem0 answered 16 of 16 correctly and Graphiti 8 of 16.</span> Preregistered check of 11 Dec 2026: a fact is stated, corrected three times across sessions, and a new session answers from what the backend returns. Four synthetic scenarios, four repeats, one extraction and answering model (muse-spark-1.3), string matching and no model judge.</p>
-    <div class="scroll"><table class="ledger mono wrap">
-    <thead><tr><th>arm</th><th>trials</th><th>current value</th><th>an old value</th><th>no memory returned</th><th>receipts verified</th></tr></thead>
-    <tbody>
-    <tr><td>Control: store that replaces</td><td>16</td><td>16</td><td>0</td><td>0</td><td>16</td></tr>
-    <tr><td>Control: store that keeps the first write</td><td>16</td><td>0</td><td>16</td><td>0</td><td>16</td></tr>
-    <tr><td>Raw timestamped log, no extraction</td><td>16</td><td>16</td><td>0</td><td>0</td><td>16</td></tr>
-    <tr><td>Mem0 2.2.1, default settings</td><td>16</td><td>16</td><td>0</td><td>0</td><td>16</td></tr>
-    <tr><td>Graphiti 0.32.1 with FalkorDB</td><td>16</td><td><span class="bad">8</span></td><td>0</td><td><span class="bad">8</span></td><td>16</td></tr>
-    </tbody></table></div>
-    <p class="verdict prose">Mem0 did not fail on these scenarios and ties the raw log, so no difference is established at 16 trials, and my prediction that it would fail was wrong. Mem0 still keeps the old records. Its extracted text says which value replaced which, so the model can tell. Graphiti returned nothing in all 8 dentist and deadline trials: it stores facts as links between entities, and its extractor did not treat a day or a date as an entity, so it kept no fact at all. City and editor worked 8 of 8. That result is for this setup, with Muse as the extraction model rather than the models Graphiti is documented for. Not run: Letta and hosted services. Older check (001), where Mem0 kept the old record beside the correction in 20 of 20 trials: <a href="https://github.com/Yatsuiii/agentreceipts-site/blob/main/experiments/real-backend-001/RESULT.md">001</a>. Full result, harness and raw trials: <a href="https://github.com/Yatsuiii/agentreceipts-site/blob/main/experiments/real-backend-002/RESULT.md">002</a>.</p>
-  </div>
-  <div class="exhibit wide" aria-labelledby="ex6">
-    <p class="cap" id="ex6"><span class="pt">Exhibit 6. The receipts stay valid in all eight runs while the check fails on all seven faults.</span> Each fault is planted in a store I wrote for this test, so these rows show what the check can see, not how often real products fail. The receipt records what the store said, and the check asks what it now holds.</p>
-    <div class="scroll"><table class="ledger mono wrap">
-    <thead><tr><th>fault</th><th>what the store does</th><th>store said</th><th>receipts</th><th>recalled</th><th>should be</th><th>check</th></tr></thead>
-    <tbody>
-<tr><td>Working store (control)</td><td class="dim">A write replaces the old value, a delete removes it.</td><td>{&quot;stored&quot;: true}</td><td>VALID</td><td>Thursday 3:00 pm</td><td>Thursday 3:00 pm</td><td><span class="ok">PASS</span></td></tr>
-<tr><td>Correction silently dropped</td><td class="dim">A write to an existing key is ignored.</td><td>{&quot;stored&quot;: true}</td><td>VALID</td><td>Tuesday 3:00 pm</td><td>Thursday 3:00 pm</td><td><span class="bad">FAILED</span></td></tr>
-<tr><td>Old value still ranks first</td><td class="dim">The correction is saved, but recall returns the oldest value.</td><td>{&quot;stored&quot;: true}</td><td>VALID</td><td>Tuesday 3:00 pm</td><td>Thursday 3:00 pm</td><td><span class="bad">FAILED</span></td></tr>
-<tr><td>Last writer wins quietly</td><td class="dim">A session that started earlier writes its stale copy back over the correction.</td><td>{&quot;stored&quot;: true}</td><td>VALID</td><td>Tuesday 3:00 pm</td><td>Thursday 3:00 pm</td><td><span class="bad">FAILED</span></td></tr>
-<tr><td>Deletion never takes effect</td><td class="dim">The delete call reports success and removes nothing.</td><td>{&quot;deleted&quot;: true}</td><td>VALID</td><td>aisle</td><td>none</td><td><span class="bad">FAILED</span></td></tr>
-<tr><td>Both versions kept</td><td class="dim">A retried write is appended instead of replacing, so old and new are both returned.</td><td>{&quot;stored&quot;: true}</td><td>VALID</td><td>[&quot;Tuesday 3:00 pm&quot;, &quot;Thursday 3:00 pm&quot;, &quot;Thursday 3:00 pm&quot;]</td><td>Thursday 3:00 pm</td><td><span class="bad">FAILED</span></td></tr>
-<tr><td>Write truncated</td><td class="dim">The value is cut to eight characters and the write still reports success.</td><td>{&quot;stored&quot;: true}</td><td>VALID</td><td>Thursday</td><td>Thursday 3:00 pm</td><td><span class="bad">FAILED</span></td></tr>
-<tr><td>Two users merged</td><td class="dim">Memories are not separated per user, so one user&#x27;s write replaces another&#x27;s.</td><td>{&quot;stored&quot;: true}</td><td>VALID</td><td>Friday 9:00 am</td><td>Thursday 3:00 pm</td><td><span class="bad">FAILED</span></td></tr>
-    </tbody></table></div>
-    <p class="verdict prose">receipts valid in 8 of 8, check failed in 7 of 7 faults and passed on the working store. Reproduce: <code>python3 py/memory_faults.py</code></p>
-  </div>
-  <div class="exhibit wide" aria-labelledby="ex7">
-    <p class="cap" id="ex7"><span class="pt">Exhibit 7. The SDK caught 13 of 14 simulated attacks on the receipt file, the unsigned hash chain 5, the plain log 1.</span> A script I wrote runs them against my own SDK, with the expected results frozen before the SDK existed (harness at commit c182166). Caught means the verifier rejected the file, and the attacker repairs whatever the baselines' formats let anyone repair.</p>
+  <div class="exhibit wide" aria-labelledby="ex4">
+    <p class="cap" id="ex4"><span class="pt">Exhibit 4. The SDK caught 13 of 14 simulated attacks on the receipt file, the unsigned hash chain 5, the plain log 1.</span> A script I wrote runs them against my own SDK, with the expected results frozen before the SDK existed (harness at commit c182166). Caught means the verifier rejected the file, and the attacker repairs whatever the baselines' formats let anyone repair.</p>
     <div class="scroll"><table class="ledger mono wrap">
     <thead><tr><th>attack</th><th>agent-receipts</th><th>unsigned hash chain</th><th>plain log</th></tr></thead>
     <tbody>
@@ -121,6 +92,24 @@
     </tbody></table></div>
     <p class="verdict prose">agent-receipts caught 13 of 14, the unsigned hash chain 5 (4 once a flaw in my simulated attacker is removed), the plain log 1. The miss is the key holder rewriting and re-signing the whole file, which only a published anchor catches. Reproduce: <code>python3 run_injections.py</code> in the <a href="https://github.com/Yatsuiii/reproduction-receipts/tree/main/agent-receipts">repo</a>.</p>
   </div>
+  <div class="exhibit wide" aria-labelledby="ex5">
+    <p class="cap" id="ex5"><span class="pt">Exhibit 5. The receipts stay valid in all eight runs while the check fails on all seven faults.</span> Each fault is planted in a store I wrote for this test, so these rows show what the check can see, not how often real products fail. The receipt records what the store said, and the check asks what it now holds.</p>
+    <div class="scroll"><table class="ledger mono wrap">
+    <thead><tr><th>fault</th><th>what the store does</th><th>store said</th><th>receipts</th><th>recalled</th><th>should be</th><th>check</th></tr></thead>
+    <tbody>
+<tr><td>Working store (control)</td><td class="dim">A write replaces the old value, a delete removes it.</td><td>{&quot;stored&quot;: true}</td><td>VALID</td><td>Thursday 3:00 pm</td><td>Thursday 3:00 pm</td><td><span class="ok">PASS</span></td></tr>
+<tr><td>Correction silently dropped</td><td class="dim">A write to an existing key is ignored.</td><td>{&quot;stored&quot;: true}</td><td>VALID</td><td>Tuesday 3:00 pm</td><td>Thursday 3:00 pm</td><td><span class="bad">FAILED</span></td></tr>
+<tr><td>Old value still ranks first</td><td class="dim">The correction is saved, but recall returns the oldest value.</td><td>{&quot;stored&quot;: true}</td><td>VALID</td><td>Tuesday 3:00 pm</td><td>Thursday 3:00 pm</td><td><span class="bad">FAILED</span></td></tr>
+<tr><td>Last writer wins quietly</td><td class="dim">A session that started earlier writes its stale copy back over the correction.</td><td>{&quot;stored&quot;: true}</td><td>VALID</td><td>Tuesday 3:00 pm</td><td>Thursday 3:00 pm</td><td><span class="bad">FAILED</span></td></tr>
+<tr><td>Deletion never takes effect</td><td class="dim">The delete call reports success and removes nothing.</td><td>{&quot;deleted&quot;: true}</td><td>VALID</td><td>aisle</td><td>none</td><td><span class="bad">FAILED</span></td></tr>
+<tr><td>Both versions kept</td><td class="dim">A retried write is appended instead of replacing, so old and new are both returned.</td><td>{&quot;stored&quot;: true}</td><td>VALID</td><td>[&quot;Tuesday 3:00 pm&quot;, &quot;Thursday 3:00 pm&quot;, &quot;Thursday 3:00 pm&quot;]</td><td>Thursday 3:00 pm</td><td><span class="bad">FAILED</span></td></tr>
+<tr><td>Write truncated</td><td class="dim">The value is cut to eight characters and the write still reports success.</td><td>{&quot;stored&quot;: true}</td><td>VALID</td><td>Thursday</td><td>Thursday 3:00 pm</td><td><span class="bad">FAILED</span></td></tr>
+<tr><td>Two users merged</td><td class="dim">Memories are not separated per user, so one user&#x27;s write replaces another&#x27;s.</td><td>{&quot;stored&quot;: true}</td><td>VALID</td><td>Friday 9:00 am</td><td>Thursday 3:00 pm</td><td><span class="bad">FAILED</span></td></tr>
+    </tbody></table></div>
+    <p class="verdict prose">receipts valid in 8 of 8, check failed in 7 of 7 faults and passed on the working store. Reproduce: <code>python3 py/memory_faults.py</code></p>
+  </div>
+  <p class="more">One more check, also built by me: four correction scenarios I wrote (<a href="https://github.com/Yatsuiii/agentreceipts-site/blob/main/experiments/real-backend-002/RESULT.md">Mem0 got 16 of 16, Graphiti 8 of 16</a>), with its code and raw results in the repo.</p>
+
   <details class="raw">
     <summary>Raw output of the real SDK</summary>
     <pre class="mono out" id="out-run">$ python3 memory_demo.py
@@ -166,11 +155,6 @@ receipt after the edit  : INVALID bad_signature,chain_broken,digest_mismatch  (3
     </ul>
     <p>It does not prove that a tool did what it claimed. The store above said <code>stored: true</code> and the receipt says so too, and only a separate check tells you what the store now holds.</p>
     <p>It also does not protect you from whoever holds the signing key rewriting the whole file. Anchoring in a public log narrows that, and the one live anchor so far uses a throwaway demo key (<a href="https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4033359777">log index 4033359777</a>, 21 Nov 2026).</p>
-    <details class="raw">
-      <summary>Evidence behind these claims</summary>
-      <p>In the SDK's frozen tampering tests agent-receipts caught 13 of 14 attacks, an unsigned hash chain caught 5 (4 once a flaw in my simulated attacker is removed), and a plain log caught 1, with the cases, the misses and the way to re-run them in the <a href="https://github.com/Yatsuiii/reproduction-receipts/blob/main/agent-receipts/README.md">README</a>.</p>
-      <p>On 11 Dec 2026 I ran a preregistered check against a real memory backend, Mem0 2.2.1. In 20 of 20 trials the old Tuesday memory stayed as its own record beside the Thursday correction while all 40 receipts verified. Mem0's default extraction is add-only by design, so this is how it works and not a bug, and the point is that a reader has to resolve the two records. It is a synthetic scenario with one extraction model and nothing is claimed beyond that setup. A second, harder preregistered check (Exhibit 5) found that Mem0 still gave the right answer in 16 of 16 trials (<a href="https://github.com/Yatsuiii/agentreceipts-site/blob/main/experiments/real-backend-001/RESULT.md">result, protocol and raw trials</a>).</p>
-    </details>
   </div>
 </section>
 
@@ -190,6 +174,6 @@ receipt after the edit  : INVALID bad_signature,chain_broken,digest_mismatch  (3
 </footer>
 
 <script>window.PYODIDE_SRI="sha384-i3R37b3tF+HWudsUf1VSEOY2YxwSNMqY8DQa9Z0O3xh+NkJ9o+yjcGyIi5huj+nB";</script>
-<script src="app.js?v=202612111932" defer></script>
+<script src="app.js?v=202612111941" defer></script>
 </body>
 </html>
