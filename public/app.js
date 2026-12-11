@@ -1,6 +1,6 @@
 "use strict";
 const $ = (s) => document.querySelector(s);
-const CODES = { bad_signature: "a signature no longer matches", chain_broken: "the link to the previous record is broken", digest_mismatch: "the content no longer matches its hash" };
+const CODES = { bad_signature: "signature mismatch", chain_broken: "previous-record link broken", digest_mismatch: "content no longer matches its hash" };
 let D = null, mode = "insert_if_absent", edited = null;
 
 function td(text, cls) { const c = document.createElement("td"); c.textContent = text; if (cls) c.className = cls; return c; }
@@ -45,7 +45,7 @@ function render() {
 function setMode(m) { mode = m; render(); }
 $("#mode-bad").addEventListener("click", () => setMode("insert_if_absent"));
 $("#mode-good").addEventListener("click", () => setMode("upsert"));
-fetch("data/demo.json?v=202612111942").then((r) => r.json()).then((d) => { D = d; render(); }).catch(() => { $("#verify").textContent = "Could not load the demo data. The raw output below is from a real run."; });
+fetch("data/demo.json?v=202612111951").then((r) => r.json()).then((d) => { D = d; render(); }).catch(() => { $("#verify").textContent = "Could not load the demo data. The raw output below is from a real run."; });
 
 /* optional: re-run the real SDK in the browser */
 const PYODIDE = "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/";
@@ -59,11 +59,11 @@ async function runtime(st) {
   if (!window.loadPyodide) await loadScript(PYODIDE + "pyodide.js", window.PYODIDE_SRI);
   const p = await window.loadPyodide({ indexURL: PYODIDE });
   st.textContent = "loading the demo code";
-  const manifest = await (await fetch("py/manifest.json?v=202612111942")).json();
+  const manifest = await (await fetch("py/manifest.json?v=202612111951")).json();
   for (const f of manifest.files) {
     const path = "/demo/" + f;
     p.FS.mkdirTree(path.split("/").slice(0, -1).join("/"));
-    p.FS.writeFile(path, await (await fetch("py/" + f + "?v=202612111942")).text());
+    p.FS.writeFile(path, await (await fetch("py/" + f + "?v=202612111951")).text());
   }
   py = p; return p;
 }
