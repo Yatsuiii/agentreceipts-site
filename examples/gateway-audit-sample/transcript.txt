@@ -1,0 +1,46 @@
+$ python3 -m agent_receipts verify sample/session.jsonl --trust "$SAMPLE_KEY"
+VALID: sample/session.jsonl  actor=sample-gateway@example.invalid session=40178088c614f1766320bc338ba54422 calls=5
+  close hash (anchor): e008dfa20822b7b7cef05ea4ba2a84a94283c7507070f439af0228fe596c77bb
+(exit code 0)
+
+$ python3 -m agent_receipts verify tampered/1_deleted_the_blocked_export.jsonl --trust "$SAMPLE_KEY"
+INVALID: tampered/1_deleted_the_blocked_export.jsonl  actor=sample-gateway@example.invalid session=40178088c614f1766320bc338ba54422 calls=4
+  sequence         line 3 (seq 3): seq 3 at position 2
+  chain_broken     line 3 (seq 3): prev does not match the hash of line 2
+  sequence         line 4 (seq 4): seq 4 at position 3
+  sequence         line 5 (seq 5): seq 5 at position 4
+  sequence         line 6 (seq 6): seq 6 at position 5
+  count_mismatch   line 6 (seq 6): close says 5 calls, file has 4
+  close hash (anchor): e008dfa20822b7b7cef05ea4ba2a84a94283c7507070f439af0228fe596c77bb
+(exit code 1)
+
+$ python3 -m agent_receipts verify tampered/2_edited_an_argument.jsonl --trust "$SAMPLE_KEY"
+INVALID: tampered/2_edited_an_argument.jsonl  actor=sample-gateway@example.invalid session=40178088c614f1766320bc338ba54422 calls=5
+  bad_signature    line 4 (seq 3): signature does not verify
+  digest_mismatch  line 4 (seq 3): inline args do not hash to args_sha256
+  chain_broken     line 5 (seq 4): prev does not match the hash of line 4
+  close hash (anchor): e008dfa20822b7b7cef05ea4ba2a84a94283c7507070f439af0228fe596c77bb
+(exit code 1)
+
+$ python3 -m agent_receipts verify tampered/3_reordered_two_calls.jsonl --trust "$SAMPLE_KEY"
+INVALID: tampered/3_reordered_two_calls.jsonl  actor=sample-gateway@example.invalid session=40178088c614f1766320bc338ba54422 calls=5
+  sequence         line 4 (seq 4): seq 4 at position 3
+  chain_broken     line 4 (seq 4): prev does not match the hash of line 3
+  sequence         line 5 (seq 3): seq 3 at position 4
+  chain_broken     line 5 (seq 3): prev does not match the hash of line 4
+  clock_backwards  line 5 (seq 3): t 1800100004.2 is earlier than the record before (1800100005.6)
+  chain_broken     line 6 (seq 5): prev does not match the hash of line 5
+  close hash (anchor): e008dfa20822b7b7cef05ea4ba2a84a94283c7507070f439af0228fe596c77bb
+(exit code 1)
+
+$ python3 -m agent_receipts verify tampered/4_truncated_the_tail.jsonl --trust "$SAMPLE_KEY"
+INVALID: tampered/4_truncated_the_tail.jsonl  actor=sample-gateway@example.invalid session=40178088c614f1766320bc338ba54422 calls=4
+  unclosed         line 5: last record is not a close: the receipt may be truncated
+(exit code 1)
+
+$ python3 -m agent_receipts verify tampered/5_resigned_by_someone_else.jsonl --trust "$SAMPLE_KEY"
+INVALID: tampered/5_resigned_by_someone_else.jsonl  actor=sample-gateway@example.invalid session=e49405a84d914525a9f4e75bd11f6e79 calls=1
+  untrusted_key    line 1 (seq 0): receipt is signed by ea4a6c63e29c520a..., trust list gives 03a107bff3ce10be... for 'sample-gateway@example.invalid'
+  close hash (anchor): 6c379ea4afd88b81d022c017115270be40d1f56ff7478c71737dce3f8b0e8cc8
+(exit code 1)
+
