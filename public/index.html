@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://agentreceipts.tech/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2314213d'/%3E%3Cpath d='M9 7h14v18l-3.5-2.6L16 25l-3.5-2.6L9 25z' fill='%23f4f5f6'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=202612121900">
+<link rel="stylesheet" href="style.css?v=202612111951">
 </head>
 <body>
 
@@ -30,16 +30,16 @@
 
   <p class="choice" id="choice">The memory store <button type="button" id="mode-bad" aria-pressed="true">ignores repeat writes</button><button type="button" id="mode-good" aria-pressed="false">replaces on write</button></p>
 
-  <div class="exhibit pair" aria-labelledby="ex1">
+  <div class="exhibit" aria-labelledby="ex1">
     <p class="cap" id="ex1">Exhibit 1. One receipt for a synthetic agent and a synthetic store, three calls. Before using it, the user gave Tuesday 3:00 pm, then "actually, Thursday". Change any value and the check should reject the record.</p>
-    <div class="scroll"><table class="ledger mono wrap" id="ledger"><thead><tr><th>#</th><th>call</th><th>arguments</th><th>result</th></tr></thead><tbody><tr data-seq="1"><td>1</td><td>memory.put</td><td>appointment = Tuesday 3:00 pm</td><td class="dim">stored: true</td></tr><tr data-seq="2"><td>2</td><td>memory.put</td><td>seat_preference = aisle</td><td class="dim">stored: true</td></tr><tr data-seq="3"><td>3</td><td>memory.put</td><td>appointment = Thursday 3:00 pm</td><td class="dim">stored: true</td></tr></tbody></table></div>
-    <p class="verdict mono" id="verify" role="status"><span class="ok">VALID</span>signatures, links and close verified</p>
+    <div class="scroll"><table class="ledger mono wrap" id="ledger"></table></div>
+    <p class="verdict mono" id="verify" role="status"></p>
   </div>
 
   <div class="exhibit" aria-labelledby="ex1b">
     <p class="cap" id="ex1b">The same store, in a new session.</p>
     <div class="scroll"><table class="ledger mono wrap"><thead><tr><th>asked</th><th>returned</th><th>the user said</th><th>check</th></tr></thead>
-    <tbody><tr><td>appointment</td><td id="r-ret">Tuesday 3:00 pm</td><td id="r-said">Thursday 3:00 pm</td><td id="r-chk"><span class="bad">FAILED</span></td></tr></tbody></table></div>
+    <tbody><tr><td>appointment</td><td id="r-ret"></td><td id="r-said">Thursday 3:00 pm</td><td id="r-chk"></td></tr></tbody></table></div>
   </div>
 
   <div class="summary">
@@ -180,6 +180,6 @@ receipt after the edit  : INVALID bad_signature,chain_broken,digest_mismatch  (3
 </footer>
 
 <script>window.PYODIDE_SRI="sha384-i3R37b3tF+HWudsUf1VSEOY2YxwSNMqY8DQa9Z0O3xh+NkJ9o+yjcGyIi5huj+nB";</script>
-<script src="app.js?v=202612121900" defer></script>
+<script src="app.js?v=202612111951" defer></script>
 </body>
 </html>
