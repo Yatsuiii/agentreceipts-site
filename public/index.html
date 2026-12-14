@@ -6,49 +6,113 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#f4f5f6">
-<meta name="description" content="The receipt can be valid while the memory is wrong. Open source signed records of an AI agent's tool calls, checkable offline, with an interactive memory demo.">
+<meta name="description" content="Test whether your agent remembers a correction in a new session. Try both memory stores, edit a signed receipt and run the Python SDK in your browser.">
 <link rel="canonical" href="https://agentreceipts.tech/">
 <meta property="og:title" content="Agent Receipts">
-<meta property="og:description" content="The receipt can be valid while the memory is wrong.">
+<meta property="og:description" content="An agent can report a successful write and still forget a correction. Try the memory test and verify the signed record.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://agentreceipts.tech/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2314213d'/%3E%3Cpath d='M9 7h14v18l-3.5-2.6L16 25l-3.5-2.6L9 25z' fill='%23f4f5f6'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=202612111951">
+<link rel="stylesheet" href="style.css?v=202612141545">
 </head>
 <body>
 
 <header class="top">
   <a class="name" href="/">Agent Receipts</a>
-  <nav aria-label="Sections"><a href="#demo">Try it</a><a href="#proves">What it proves</a><a href="#pilot">Paid pilot</a><a href="https://github.com/Yatsuiii/reproduction-receipts/tree/main/agent-receipts">GitHub</a></nav>
+  <nav aria-label="Sections"><a href="#demo">Try it</a><a href="#sdk">Run the SDK</a><a href="#evidence">Evidence</a><a href="#pilot">Paid pilot</a><a href="https://github.com/Yatsuiii/reproduction-receipts/tree/main/agent-receipts">GitHub</a></nav>
 </header>
 
 <main>
-<section class="lead" id="demo">
-  <h1>The receipt can be valid while the memory is wrong.</h1>
-  <p class="intro">Every step an AI agent takes is signed, so the recorded actions cannot be quietly changed. It does not establish that the agent remembered correctly.</p>
-  <p class="who">For teams that ship agents with memory between sessions. Paid pilots are described at the bottom.</p>
+<section class="lead">
+  <h1>You said Thursday. <br>Your agent kept Tuesday.</h1>
+  <p class="intro">An agent can report a successful write and lose the correction by the next session. One stale reminder could send a patient to the dentist on the wrong day.</p>
+  <p class="who">Agent Receipts tests whether user corrections survive across sessions. <a href="#pilot">Request a paid pilot</a></p>
+</section>
 
-  <p class="choice" id="choice">The memory store <button type="button" id="mode-bad" aria-pressed="true">ignores repeat writes</button><button type="button" id="mode-good" aria-pressed="false">replaces on write</button></p>
-
-  <div class="exhibit" aria-labelledby="ex1">
-    <p class="cap" id="ex1">Exhibit 1. One receipt for a synthetic agent and a synthetic store, three calls. Before using it, the user gave Tuesday 3:00 pm, then "actually, Thursday". Change any value and the check should reject the record.</p>
-    <div class="scroll"><table class="ledger mono wrap" id="ledger"></table></div>
-    <p class="verdict mono" id="verify" role="status"></p>
+<section id="demo" aria-labelledby="ex1">
+  <h2 id="ex1">Try the correction</h2>
+  <p class="cap">Exhibit 1. The appointment moved from Tuesday to Thursday. Switch between the two synthetic stores to replay their saved SDK results.</p>
+  <div class="comparison">
+    <div>
+      <div class="choice" id="choice" role="group" aria-label="Memory store write policy">
+        <button type="button" id="mode-bad" aria-pressed="true">ignores repeat writes</button>
+        <button type="button" id="mode-good" aria-pressed="false">replaces on write</button>
+      </div>
+      <dl class="recall" aria-live="polite" aria-atomic="true">
+        <div><dt>User’s correction</dt><dd id="r-said">Thursday 3:00 pm</dd></div>
+        <div><dt>New session</dt><dd id="r-ret">Loading…</dd></div>
+        <div><dt>Recall check</dt><dd id="r-chk"></dd></div>
+      </dl>
+    </div>
+    <div>
+      <h3 id="writes">Signed receipt for three <code>memory.put</code> calls</h3>
+      <div class="scroll"><table class="ledger mono wrap" id="ledger" aria-labelledby="writes"></table></div>
+      <p class="verdict mono" id="verify" role="status"></p>
+      <p class="cap">Edit an underlined value, such as Thursday in record 3. This changes the receipt only. <button type="button" id="reset" hidden>Restore receipt</button></p>
+    </div>
   </div>
+  <p class="lesson">Both stores report success and both original receipts verify. Only one store remembers Thursday. <a href="#proves">What a receipt proves</a></p>
+</section>
 
-  <div class="exhibit" aria-labelledby="ex1b">
-    <p class="cap" id="ex1b">The same store, in a new session.</p>
-    <div class="scroll"><table class="ledger mono wrap"><thead><tr><th>asked</th><th>returned</th><th>the user said</th><th>check</th></tr></thead>
-    <tbody><tr><td>appointment</td><td id="r-ret"></td><td id="r-said">Thursday 3:00 pm</td><td id="r-chk"></td></tr></tbody></table></div>
+<section id="sdk" aria-label="Python SDK">
+  <div class="runner">
+    <button type="button" id="live" aria-controls="output" aria-describedby="download">Run the Python SDK</button>
+    <div>
+      <p>Run both stores and a separate tamper test in your browser using the original synthetic data.</p>
+      <p class="fine" id="download"><a href="https://pyodide.org">Pyodide</a> downloads about 10 MB from jsDelivr the first time. Demo inputs and results stay in your browser.</p>
+    </div>
   </div>
+  <p id="status" role="status"></p>
+  <details class="raw" id="output">
+    <summary>View saved SDK output and local instructions</summary>
+    <pre class="mono out" id="out-run">$ python3 memory_demo.py
+DEMO with synthetic data. Not a customer deployment.
 
+== Correction survives   (store: upsert: A write replaces what is stored.)
+   receipt session1: VALID  (3 calls)
+   receipt session2: VALID  (2 calls)
+   check, fresh session: appointment = &#x27;Thursday 3:00 pm&#x27;   seat = &#x27;aisle&#x27;
+   corrected fact survived: True   unrelated preference kept: True   -&gt; PASS
+
+== Correction lost   (store: insert_if_absent: A write to an existing key is ignored, but the call still reports success.)
+   receipt session1: VALID  (3 calls)
+   receipt session2: VALID  (2 calls)
+   check, fresh session: appointment = &#x27;Tuesday 3:00 pm&#x27;   seat = &#x27;aisle&#x27;
+   corrected fact survived: False   unrelated preference kept: True   -&gt; FAIL
+
+A valid receipt shows what was recorded. Only the check shows whether the correction survived.</pre>
+    <pre class="mono out" id="out-tamper">$ python3 memory_demo.py --tamper
+receipt as written      : VALID  (3 calls)
+edit line 3 value        : &#x27;Thursday 3:00 pm&#x27; -&gt; &#x27;Tuesday 3:00 pm&#x27;
+receipt after the edit  : INVALID bad_signature,chain_broken,digest_mismatch  (3 calls)</pre>
+    <p class="fine">The interactive example replays the SDK’s checks for a single edit to each record (<code>py/gen_demo_data.py</code>). The Python run creates fresh receipts and changes record 3 back to Tuesday. The demo uses a public test key.</p>
+    <p class="fine">To reproduce with Python 3.10 or newer, run these commands. No extra packages are needed.</p>
+    <pre class="mono out">git clone https://github.com/Yatsuiii/agentreceipts-site
+cd agentreceipts-site/public/py
+python3 memory_demo.py
+python3 memory_demo.py --tamper</pre>
+  </details>
+</section>
+
+<section class="sec" id="pilot">
+  <h2>Paid pilot</h2>
+  <div class="body">
+    <h3>Regression testing for memory corrections</h3>
+    <p>For teams shipping agents with persistent memory, I test a named commit of your agent against your actual memory backend. We agree on a fixed set of corrections and what a fresh session should recall.</p>
+    <p>You get a written report showing what passed or failed, checks your engineers can rerun and signed receipts anyone with the trusted public key can verify offline.</p>
+    <p>Tell me which backend you use, how corrections reach it and what a wrong answer costs you. I’ll reply in writing with scope, timeline and price.</p>
+    <p class="mail"><a href="mailto:founder@agentreceipts.tech?subject=Agent%20Receipts%20pilot">founder@agentreceipts.tech</a></p>
+    <p class="fine">I have no customers yet. This would be the first pilot. No accredited body is involved, and the report offers no certification or accreditation.</p>
+  </div>
+</section>
+
+<section id="evidence">
   <div class="summary">
-    <h2 class="sum-h">What I tested, and what it means</h2>
-    <p>I used the receipt against three real agent frameworks, then evaluated two real memory systems, Mem0 and Graphiti, on questions written by other people. The receipt caught every tamper case that the frameworks' own records missed. Both memory systems scored below simply putting the whole chat history in front of the model, clearly for Graphiti, and for Mem0 by a margin I cannot call at this sample size.</p>
-    <p>This is a signed receipt: intact, or it is not. It proves the record was not altered, not that the agent's memory was accurate. None of these results tell you what your own memory store does; you have to run the check against it.</p>
+    <h2>What I tested</h2>
+    <p>I checked whether three frameworks’ records and signed receipts detected edits. Separately, I tested how well two memory systems recalled updated facts. The results below apply to the versions, configurations and samples I tested. Your own backend needs its own check.</p>
   </div>
   <div class="exhibit wide" aria-labelledby="ex2">
-    <p class="cap" id="ex2"><span class="pt">Exhibit 2. The receipt caught all 12 tamper cases across three real agent frameworks. Their own records caught zero.</span> Each framework executes the same four-call plan, one call fails, in its own runtime, with a scripted stand-in for the model (so no API call). The expected results were frozen before the adapters were written.</p>
+    <p class="cap" id="ex2"><span class="pt">Exhibit 2. In these three framework runs, the receipt caught all 12 tamper cases. The frameworks’ own records caught zero.</span> Each framework executes the same four-call plan, one call fails, in its own runtime, with a scripted stand-in for the model (so no API call). The expected results were frozen before the adapters were written.</p>
     <div class="scroll"><table class="ledger mono wrap">
     <thead><tr><th>framework</th><th>tool runs in receipt / in its own record</th><th>own record marks the failure as an error</th><th>tamper cases caught: receipt / own record</th></tr></thead>
     <tbody>
@@ -59,16 +123,16 @@
     <p class="verdict prose">CrewAI re-ran the failing tool six times on its own, confirmed by a counter inside the tool, yet its own record shows one call. Not tested: a real model choosing the calls, streaming, parallel calls. Source: <a href="https://github.com/Yatsuiii/reproduction-receipts/tree/main/agent-receipts/examples/frameworks">examples/frameworks</a>.</p>
   </div>
   <div class="exhibit wide" aria-labelledby="ex3">
-    <p class="cap" id="ex3"><span class="pt">Exhibit 3. On questions written by other people, both memory systems scored below simply handing the model the whole chat history.</span> The questions are the knowledge-update set from LongMemEval (72 questions: a fact is stated, then changes, then the user asks). Preregistered, with a yes or no judgment against the gold answer. Graphiti ran on a seeded 39 of them because of its cost, so the right column compares everyone on those 39. Judged correct:</p>
+    <p class="cap" id="ex3"><span class="pt">Exhibit 3. On short histories, the full-history baseline beat this Graphiti configuration. The gap for Mem0 was inconclusive.</span> The questions are the knowledge-update set from LongMemEval (72 questions: a fact is stated, then changes, then the user asks). Preregistered, with a yes or no judgment against the gold answer. Cost limited Graphiti to 36 seeded questions plus three preflight questions. The right column compares all configurations on those same 39. Counts show answers judged correct.</p>
     <div class="scroll"><table class="ledger mono wrap">
     <thead><tr><th>arm</th><th>all 72 questions</th><th>the 39 Graphiti ran</th></tr></thead>
     <tbody>
     <tr><td>No memory</td><td>0</td><td>0</td></tr>
-    <tr><td>Whole history in context</td><td>68</td><td>38</td></tr>
+    <tr><td>Full user history in context</td><td>68</td><td>38</td></tr>
     <tr><td>Mem0 2.2.1</td><td>61</td><td>33</td></tr>
     <tr><td>Graphiti 0.32.1 with FalkorDB</td><td>not run</td><td><span class="bad">28</span></td></tr>
     </tbody></table></div>
-    <p class="verdict prose">A note on Graphiti: it got none of the questions right that whole history missed, and missed 10 that whole history got right (p = 0.002). Mem0 got 4 right that whole history missed, and missed 11 that whole history got right, which at 72 questions is not enough to call (p = 0.12). Graphiti's dates carry it: the same retrieval, with facts shown with their valid-from and no-longer-valid dates, scored 28; the fact text alone scored 18. This is the small oracle version of the benchmark, with one model doing extraction, answering and judging. It does not say anything about long histories, where putting everything in context is not an option. <a href="https://github.com/Yatsuiii/agentreceipts-site/blob/main/experiments/real-backend-003/RESULT.md">Protocol, harness, raw answers and the disclosures</a>.</p>
+    <p class="verdict prose">A note on Graphiti: it got none of the questions right that whole history missed, and missed 10 that whole history got right (p = 0.002). Mem0 got 4 right that whole history missed, and missed 11 that whole history got right, which at 72 questions is not enough to call (p = 0.12). With the same retrieval, Graphiti scored 28 with dates of validity and 18 with fact text alone. I used one configuration per backend and the oracle subset without distractor sessions, ingesting only user turns. One model did extraction, answering and judging, which can bias scores. One empty judgment for full history counted as incorrect. These results do not cover long histories where the full conversation cannot fit in context. <a href="https://github.com/Yatsuiii/agentreceipts-site/blob/main/experiments/real-backend-003/RESULT.md">Protocol, harness, raw answers and the disclosures</a>.</p>
   </div>
   <details class="exh">
     <summary>Exhibit 4. The SDK caught 13 of 14 simulated attacks on the receipt file, the unsigned hash chain 5, the plain log 1.</summary>
@@ -114,40 +178,14 @@
     <p class="verdict prose">Receipts are valid in 8 of 8 runs; the check fails on 7 of 7 faults and passes on the working store. Reproduce: <code>python3 py/memory_faults.py</code></p>
   </div>
   </details>
-  <p class="more">One more check that I built myself: four correction scenarios I wrote (<a href="https://github.com/Yatsuiii/agentreceipts-site/blob/main/experiments/real-backend-002/RESULT.md">Mem0 got 16 of 16, Graphiti 8 of 16</a>), where the code and raw results are in the repo.</p>
+  <p class="more">I also wrote four synthetic correction scenarios and repeated each four times. In the configurations tested, <a href="https://github.com/Yatsuiii/agentreceipts-site/blob/main/experiments/real-backend-002/RESULT.md">Mem0 got 16 of 16, Graphiti 8 of 16</a>. The code and raw results are in the repo.</p>
 
-  <details class="raw">
-    <summary>Raw output of the real SDK</summary>
-    <pre class="mono out" id="out-run">$ python3 memory_demo.py
-DEMO with synthetic data. Not a customer deployment.
-
-== Correction survives   (store: upsert: A write replaces what is stored.)
-   receipt session1: VALID  (3 calls)
-   receipt session2: VALID  (2 calls)
-   check, fresh session: appointment = &#x27;Thursday 3:00 pm&#x27;   seat = &#x27;aisle&#x27;
-   corrected fact survived: True   unrelated preference kept: True   -&gt; PASS
-
-== Correction lost   (store: insert_if_absent: A write to an existing key is ignored, but the call still reports success.)
-   receipt session1: VALID  (3 calls)
-   receipt session2: VALID  (2 calls)
-   check, fresh session: appointment = &#x27;Tuesday 3:00 pm&#x27;   seat = &#x27;aisle&#x27;
-   corrected fact survived: False   unrelated preference kept: True   -&gt; FAIL
-
-A valid receipt shows what was recorded. Only the check shows whether the correction survived.</pre>
-    <pre class="mono out" id="out-tamper">$ python3 memory_demo.py --tamper
-receipt as written      : VALID  (3 calls)
-edit line 3 value        : &#x27;Thursday 3:00 pm&#x27; -&gt; &#x27;Tuesday 3:00 pm&#x27;
-receipt after the edit  : INVALID bad_signature,chain_broken,digest_mismatch  (3 calls)</pre>
-    <p><button type="button" id="live">Run this in your browser (downloads about 10 MB the first time)</button><span id="status" role="status"></span></p>
-    <p class="fine">The check on the page replays what the real SDK reported after re-verifying each record following a rewrite (<code>py/gen_demo_data.py</code>), and changing a signed record triggers the same failure. The button above runs the same Python through <a href="https://pyodide.org">Pyodide</a>, downloading about 10 MB the first time, with nothing sent anywhere. On a local machine with Python 3.10 or newer and no extra dependencies: <code>git clone https://github.com/Yatsuiii/agentreceipts-site</code>, then <code>cd agentreceipts-site/public/py</code> and <code>python3 memory_demo.py</code>. Synthetic data, the real SDK, not a customer deployment.</p>
-  </details>
 </section>
 
 <section class="sec" id="why">
-  <h2>Why a log is not evidence</h2>
+  <h2>Why sign the record?</h2>
   <div class="body">
-    <p>Logs are written by the system being audited. A tamper evident record proves the record, but says nothing about the behaviour. As buyers start asking for evidence, all a vendor can hand them is a log it wrote itself.</p>
-    <p>What I sell is a fixed scope attestation on a named commit, with checks your own engineers can run again.</p>
+    <p>A log can show that the store reported success. A signed receipt lets someone else check whether the recorded calls have changed since signing. To find out what the agent will actually recall, open a new session on the same store and ask again.</p>
   </div>
 </section>
 
@@ -155,31 +193,23 @@ receipt after the edit  : INVALID bad_signature,chain_broken,digest_mismatch  (3
   <h2>What a receipt proves, and what it does not</h2>
   <div class="body">
     <ul class="plain">
-      <li>Each tool call was recorded with its exact arguments, result and time.</li>
-      <li>Nothing was edited, removed, reordered or added since signing, and the receipt was not cut short.</li>
-      <li>It was signed by the key the deployer vouched for. A third party only needs the file and the public key to verify it offline, with <code>python -m agent_receipts verify FILE --trust ACTOR=PUBHEX</code>.</li>
+      <li>The signed record includes the arguments, result and time for each recorded tool call.</li>
+      <li>The verifier checks signatures, record order and the closing record. It can detect edits and truncation. It cannot tell whether calls went unrecorded.</li>
+      <li>The verifier checks the signature against a public key you trust independently. A third party only needs the file and the public key to verify it offline, with <code>python -m agent_receipts verify FILE --trust ACTOR=PUBHEX</code>.</li>
     </ul>
     <p>It does not prove that a tool did what it claimed. The store above said <code>stored: true</code> and the receipt says so too. Only a separate check tells you what the store now holds.</p>
     <p>It also does not protect you from whoever holds the signing key rewriting the whole file. Anchoring in a public log narrows that, but the one live anchor so far uses a throwaway demo key (<a href="https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4033359777">log index 4033359777</a>, 21 Nov 2026).</p>
   </div>
 </section>
 
-<section class="sec" id="pilot">
-  <h2>Paid pilot</h2>
-  <div class="body">
-    <p>If your team ships agents with persistent memory, the pilot is one fixed scope attestation written for a named commit of your agent and your real memory store. Write with the memory backend you use, how corrections reach it, and what a wrong recall costs you. I reply in writing with scope, timeline and price.</p>
-    <p class="mail"><a href="mailto:founder@agentreceipts.tech?subject=Agent%20Receipts%20pilot">founder@agentreceipts.tech</a></p>
-    <p class="fine">It produces evidence a reviewer can weigh. It is not accreditation or certification, and no accredited body is involved. I have no customers for this yet. A pilot would be the first.</p>
-  </div>
-</section>
 </main>
 
 <footer>
   <p>Built by Raghav Sharma. Fixes of mine are merged in Google's Agent Development Kit, the A2A Python SDK, agentrust's cMCP and DataHub. <a href="https://github.com/Yatsuiii">github.com/Yatsuiii</a></p>
-  <p class="fine">Page last updated 11 Dec 2026. MIT licence. No cookies, no analytics.</p>
+  <p class="fine">Page last updated 14 Dec 2026. MIT-licensed SDK. Cookieless analytics by Cloudflare.</p>
 </footer>
 
 <script>window.PYODIDE_SRI="sha384-i3R37b3tF+HWudsUf1VSEOY2YxwSNMqY8DQa9Z0O3xh+NkJ9o+yjcGyIi5huj+nB";</script>
-<script src="app.js?v=202612111951" defer></script>
+<script src="app.js?v=202612141545" defer></script>
 </body>
 </html>

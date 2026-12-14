@@ -7,6 +7,7 @@ function td(text, cls) { const c = document.createElement("td"); c.textContent =
 
 function status() {
   const s = D.stores[mode], v = $("#verify"), k = document.createElement("span");
+  $("#reset").hidden = !edited;
   v.replaceChildren();
   if (!edited) { k.className = "ok"; k.textContent = "VALID"; v.append(k, "signatures, links and close verified"); }
   else { k.className = "bad"; k.textContent = "INVALID"; v.append(k, "record " + edited + ": " + s.edits[String(edited)].codes.map((c) => CODES[c] || c).join("; ")); }
@@ -24,7 +25,7 @@ function render() {
   s.calls.forEach((c) => {
     const tr = document.createElement("tr"); tr.dataset.seq = c.seq;
     const a = document.createElement("td"), val = document.createElement("span");
-    val.className = "edit"; val.contentEditable = "plaintext-only"; val.spellcheck = false; val.textContent = c.value; val.setAttribute("aria-label", "value of record " + c.seq);
+    val.className = "edit"; val.contentEditable = "plaintext-only"; val.setAttribute("role", "textbox"); val.spellcheck = false; val.textContent = c.value; val.setAttribute("aria-label", "value of record " + c.seq);
     val.addEventListener("input", () => {
       const same = val.textContent === c.value;
       if (!same) { document.querySelectorAll(".edit").forEach((o) => { if (o !== val) { const r = o.closest("tr").dataset.seq; o.textContent = s.calls.find((x) => String(x.seq) === r).value; } }); }
@@ -45,7 +46,16 @@ function render() {
 function setMode(m) { mode = m; render(); }
 $("#mode-bad").addEventListener("click", () => setMode("insert_if_absent"));
 $("#mode-good").addEventListener("click", () => setMode("upsert"));
-fetch("data/demo.json?v=202612111951").then((r) => r.json()).then((d) => { D = d; render(); }).catch(() => { $("#verify").textContent = "Could not load the demo data. The raw output below is from a real run."; });
+$("#reset").addEventListener("click", () => {
+  const record = edited;
+  render();
+  $('#ledger tr[data-seq="' + record + '"] .edit').focus();
+});
+fetch("data/demo.json?v=202612111951").then((r) => r.json()).then((d) => { D = d; render(); }).catch(() => {
+  $("#r-ret").textContent = "Unavailable";
+  $("#verify").textContent = "Could not load the demo. See the saved SDK output below.";
+  document.querySelectorAll(".choice button").forEach((button) => button.disabled = true);
+});
 
 /* optional: re-run the real SDK in the browser */
 const PYODIDE = "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/";
@@ -63,7 +73,9 @@ async function runtime(st) {
   for (const f of manifest.files) {
     const path = "/demo/" + f;
     p.FS.mkdirTree(path.split("/").slice(0, -1).join("/"));
-    p.FS.writeFile(path, await (await fetch("py/" + f + "?v=202612111951")).text());
+    const response = await fetch("py/" + f + "?v=202612111951");
+    if (!response.ok) throw new Error("could not load " + f);
+    p.FS.writeFile(path, await response.text());
   }
   py = p; return p;
 }
@@ -72,9 +84,13 @@ $("#live").addEventListener("click", async () => {
   try {
     const p = await runtime(st); st.textContent = "running";
     const head = "import sys\nsys.path.insert(0, '/demo')\nimport memory_demo\n";
-    $("#out-run").textContent = "$ python3 memory_demo.py\n" + p.runPython(head + "memory_demo.text_all(memory_demo.run_all())");
-    $("#out-tamper").textContent = "$ python3 memory_demo.py --tamper\n" + p.runPython(head + "memory_demo.text_tamper(memory_demo.tamper_demo())");
+    const run = "$ python3 memory_demo.py\n" + p.runPython(head + "memory_demo.text_all(memory_demo.run_all())");
+    const tamper = "$ python3 memory_demo.py --tamper\n" + p.runPython(head + "memory_demo.text_tamper(memory_demo.tamper_demo())");
+    $("#out-run").textContent = run;
+    $("#out-tamper").textContent = tamper;
+    $("#output summary").textContent = "Browser SDK output and local instructions";
+    $("#output").open = true;
     st.textContent = "ran in your browser with the SDK's own Python code";
-  } catch (e) { st.textContent = "did not work here (" + e.message + ")"; }
+  } catch (e) { st.textContent = "Run failed (" + e.message + "). Retry or use the local instructions below."; }
   finally { b.disabled = false; }
 });
