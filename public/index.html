@@ -139,7 +139,7 @@ receipt as written      : VALID  (3 calls)
 edit line 3 value        : &#x27;Thursday 3:00 pm&#x27; -&gt; &#x27;Tuesday 3:00 pm&#x27;
 receipt after the edit  : INVALID bad_signature,chain_broken,digest_mismatch  (3 calls)</pre>
     <p><button type="button" id="live">Run this in your browser (downloads about 10 MB the first time)</button><span id="status" role="status"></span></p>
-    <p class="fine">The check on the page replays what the real SDK reported after re-verifying each record following a rewrite (<code>py/gen_demo_data.py</code>), and changing a signed record triggers the same failure. The button above runs the same Python through <a href="https://pyodide.org">Pyodide</a>, downloading about 10 MB the first time, with nothing sent anywhere. On a local machine with Python 3.10 or newer and no extra dependencies: <code>git clone https://github.com/Yatsuiii/agentreceipts-site</code>, then <code>cd agentreceipts-site/public/py</code> and <code>python3 memory_demo.py</code>. Synthetic data, the real SDK, not a customer deployment.</p>
+    <p class="fine">The check on the page replays what the real SDK reported after re-verifying each record following a rewrite (<code>py/gen_demo_data.py</code>), and changing a signed record triggers the same failure. The button above runs the same Python through <a href="https://pyodide.org">Pyodide</a>, downloading about 10 MB from jsDelivr the first time. Demo inputs and results stay in your browser. On a local machine with Python 3.10 or newer and no extra dependencies: <code>git clone https://github.com/Yatsuiii/agentreceipts-site</code>, then <code>cd agentreceipts-site/public/py</code> and <code>python3 memory_demo.py</code>. Synthetic data, the real SDK, not a customer deployment.</p>
   </details>
 </section>
 
@@ -176,7 +176,7 @@ receipt after the edit  : INVALID bad_signature,chain_broken,digest_mismatch  (3
 
 <footer>
   <p>Built by Raghav Sharma. Fixes of mine are merged in Google's Agent Development Kit, the A2A Python SDK, agentrust's cMCP and DataHub. <a href="https://github.com/Yatsuiii">github.com/Yatsuiii</a></p>
-  <p class="fine">Page last updated 12 Dec 2026. MIT licence. No cookies.</p>
+  <p class="fine">Page last updated 14 Dec 2026. MIT-licensed SDK. Cookieless analytics by Cloudflare.</p>
 </footer>
 
 <script>window.PYODIDE_SRI="sha384-i3R37b3tF+HWudsUf1VSEOY2YxwSNMqY8DQa9Z0O3xh+NkJ9o+yjcGyIi5huj+nB";</script>
