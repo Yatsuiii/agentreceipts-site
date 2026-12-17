@@ -11,4 +11,4 @@ jobs:
       - name: manifest is current
         run: |
           python3 tools/build.py
-          git diff --exit-code public/py/manifest.json
+          git diff --exit-code public/py/manifest.json public/py/examples.json

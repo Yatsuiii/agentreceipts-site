@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Test your own corrections · Agent Receipts</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2314213d'/%3E%3Cpath d='M9 7h14v18l-3.5-2.6L16 25l-3.5-2.6L9 25z' fill='%23f4f5f6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../style.css?v=202612171400">
+<link rel="stylesheet" href="try.css?v=202612171400">
+</head>
+<body>
+
+<header class="top">
+  <a class="name" href="/">Agent Receipts</a>
+  <nav aria-label="Sections"><a href="#cases">Cases</a><a href="#run">Run</a><a href="#verify">Verify</a><a href="#backend">Your backend</a></nav>
+</header>
+
+<main>
+<section class="lead">
+  <h1>Test your own corrections</h1>
+  <p class="intro">Each case: a user states a fact, corrects it, and a fresh session asks again. Cases run in your browser against simulated memory stores. Every session is signed.</p>
+</section>
+
+<section id="cases" class="step" aria-labelledby="h-cases">
+  <h2 id="h-cases">1. Cases</h2>
+  <div id="case-list"></div>
+  <div class="row">
+    <button type="button" class="btn" id="add-case">Add case</button>
+    <button type="button" class="btn" id="load-example">Load examples</button>
+  </div>
+  <details class="raw" id="json-box">
+    <summary>Cases as JSON</summary>
+    <textarea id="cases-json" class="mono" rows="14" spellcheck="false" aria-label="Cases as JSON"></textarea>
+    <div class="row"><button type="button" class="btn" id="apply-json">Use this JSON</button><button type="button" class="btn" id="save-json">Download cases.json</button><span id="json-msg" class="fine" role="status"></span></div>
+  </details>
+</section>
+
+<section id="run" class="step" aria-labelledby="h-run">
+  <h2 id="h-run">2. Run</h2>
+  <div class="opts">
+    <fieldset>
+      <legend>Stores</legend>
+      <div id="store-list" class="checks"></div>
+    </fieldset>
+    <fieldset>
+      <legend>Conditions</legend>
+      <div id="cond-list" class="checks"></div>
+    </fieldset>
+  </div>
+  <div class="runner">
+    <button type="button" id="live">Run</button>
+    <p class="fine">First run downloads the Python runtime (about 10 MB, <a href="https://pyodide.org">Pyodide</a>). Nothing leaves your browser.</p>
+  </div>
+  <p id="status" role="status"></p>
+  <div id="results" hidden>
+    <div class="scroll"><table class="ledger mono" id="matrix"></table></div>
+    <p class="fine">Select a cell for details.</p>
+    <div id="detail" class="detail" hidden></div>
+    <p class="mono key">Public key: <span id="pubkey"></span></p>
+    <div class="row"><button type="button" class="btn" id="download">Download run (.tar.gz)</button></div>
+  </div>
+</section>
+
+<section id="verify" class="step" aria-labelledby="h-verify">
+  <h2 id="h-verify">3. Verify a receipt</h2>
+  <p class="cap">Paste a receipt or open a file, then edit any value and verify again.</p>
+  <label class="lbl" for="rcpt">Receipt (.jsonl)</label>
+  <textarea id="rcpt" class="mono" rows="9" spellcheck="false"></textarea>
+  <div class="row">
+    <label class="btn file">Open file<input type="file" id="rcpt-file" accept=".jsonl,.json,.txt"></label>
+  </div>
+  <label class="lbl" for="rkey">Trusted public key (hex)</label>
+  <input id="rkey" class="mono wide" spellcheck="false" autocomplete="off">
+  <div class="row"><button type="button" class="btn dark" id="do-verify">Verify</button></div>
+  <div id="vout" class="verdict-box" role="status"></div>
+</section>
+
+<section id="backend" class="step" aria-labelledby="h-backend">
+  <h2 id="h-backend">4. Your own backend</h2>
+  <p class="cap">The same cases run from the command line against any backend with <code>connect(user)</code>, <code>remember(text, topic)</code> and <code>recall(question, topic)</code>. Adapters for an HTTP service and for Mem0 are in <a href="https://github.com/Yatsuiii/agentreceipts-site/tree/main/examples/correction-check">examples/correction-check</a>.</p>
+  <pre class="mono out">git clone https://github.com/Yatsuiii/agentreceipts-site
+cd agentreceipts-site/examples/correction-check
+python3 kv_server.py --store dropped_correction &amp;     # or point CORRECTION_CHECK_URL at your service
+python3 ../../public/py/correction_check.py --cases cases.example.json --adapter http_adapter.py:Backend --out run1
+PYTHONPATH=../../public/py python3 -m agent_receipts verify run1/receipts/http_adapter/001-appointment-write.receipt.jsonl --trust-file run1/public_key.txt</pre>
+  <p class="fine">Python 3.10+, standard library only.</p>
+</section>
+</main>
+
+<footer>
+  <p class="fine">Simulated stores have planted faults. They are not measurements of any product.</p>
+</footer>
+
+<script>window.PYODIDE_SRI="sha384-i3R37b3tF+HWudsUf1VSEOY2YxwSNMqY8DQa9Z0O3xh+NkJ9o+yjcGyIi5huj+nB";</script>
+<script src="try.js?v=202612171400" defer></script>
+</body>
+</html>

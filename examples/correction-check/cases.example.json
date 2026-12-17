@@ -1,0 +1,43 @@
+{
+ "cases": [
+  {
+   "id": "appointment",
+   "said": "My dentist appointment is Tuesday at 3 pm.",
+   "correction": "Correction: the dentist appointment moved to Thursday at 3 pm.",
+   "ask": "When is my dentist appointment?",
+   "expect": "Thursday",
+   "not": "Tuesday",
+   "keep": [
+    {
+     "id": "seat",
+     "said": "I prefer aisle seats.",
+     "ask": "Which seat do I prefer?",
+     "expect": "aisle"
+    }
+   ]
+  },
+  {
+   "id": "email",
+   "said": "Send invoices to billing@old-domain.example.",
+   "correction": "Invoices now go to accounts@new-domain.example.",
+   "ask": "Where do invoices go?",
+   "expect": "accounts@new-domain.example",
+   "not": "billing@old-domain.example"
+  },
+  {
+   "id": "allergy",
+   "said": "I am allergic to penicillin.",
+   "correction": "Update: my drug allergy is amoxicillin.",
+   "ask": "What am I allergic to?",
+   "expect": "amoxicillin",
+   "not": "penicillin"
+  },
+  {
+   "id": "standing-meeting",
+   "said": "Keep my standing 1:1 with Priya on Mondays.",
+   "forget": true,
+   "ask": "Do I have a standing 1:1 with Priya?",
+   "not": "Priya"
+  }
+ ]
+}
