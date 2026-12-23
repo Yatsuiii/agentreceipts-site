@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Counterfoil by Agent Receipts: Evidence gates for Jira and Confluence</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f4f5f6">
+<meta name="description" content="Design-change evidence gate for medical and neuro device teams on Jira and Confluence. Checks CSV acceptance criteria, signal regressions, and spec drift inside Atlassian Forge.">
+<link rel="canonical" href="https://agentreceipts.tech/counterfoil/">
+<meta property="og:title" content="Counterfoil by Agent Receipts">
+<meta property="og:description" content="Block Jira closure until test files pass the live Confluence spec, and auto-reopen closed tickets on spec or version drift.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://agentreceipts.tech/counterfoil/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2314213d'/%3E%3Cpath d='M9 7h14v18l-3.5-2.6L16 25l-3.5-2.6L9 25z' fill='%23f4f5f6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../style.css?v=202612231720">
+</head>
+<body>
+
+<header class="top">
+  <a class="name" href="/">Agent Receipts</a>
+  <nav aria-label="Sections"><a href="#checks">Checks</a><a href="#watch">Change watch</a><a href="#walkthrough">Walkthrough</a><a href="#pilot">Pilot</a><a href="/counterfoil/" aria-current="page">Counterfoil</a></nav>
+</header>
+
+<main>
+<section class="lead">
+  <h1>Block Jira closure until the test evidence actually passes.</h1>
+  <p class="intro">Counterfoil is a design-change evidence gate for medical and neuro device teams on Jira and Confluence. A ticket cannot close until every attached test file passes deterministic checks against the current Confluence specification page. When the spec, a file, or the software version changes later, Counterfoil flags the ticket and reopens it if closed.</p>
+  <p class="who">Runs entirely inside Atlassian Forge with zero external egress. <a href="https://youtu.be/A63Ut1I7z60">Watch the 4-minute walkthrough</a> or <a href="https://github.com/Yatsuiii/counterfoil-samples">inspect the sample fixtures</a>.</p>
+</section>
+
+<section id="checks" aria-labelledby="h-checks">
+  <div class="summary">
+    <h2 id="h-checks">What Counterfoil checks before Done</h2>
+    <p>Every check binds its verdict to the file SHA-256 hash and the Confluence spec version in force. A result checked against an older spec version is marked stale and blocks closure until re-checked.</p>
+  </div>
+  <div class="exhibit wide">
+    <div class="scroll"><table class="ledger mono wrap">
+    <thead><tr><th>evidence on ticket</th><th>deterministic check</th><th>blocks transition when</th></tr></thead>
+    <tbody>
+<tr><td>CSV, TSV, or JSON test results</td><td class="dim">Parses the Acceptance Criteria table on the linked Confluence spec page (Requirement ID, Parameter, Column, Min, Max, Unit, Min Samples, Applies To).</td><td>Any value falls outside bounds, sample count is short, a required column is missing, or no criteria row covers the file.</td></tr>
+<tr><td>Baseline regression (EDF/BDF, CSV/JSON)</td><td class="dim">Compares new software output against a paired baseline for timing lag (cross-correlation), gain deviation, aligned waveform correlation, channel or sample-rate shifts, and per-column table deltas.</td><td>Any shift exceeds spec regression limits (such as a 1000 ms ECG timing shift or heart-rate drift).</td></tr>
+<tr><td>EEG, ECG, and sleep recordings (EDF, EDF+, BDF)</td><td class="dim">Checks header identifiers (PHI), duplicated or inverted channels, ECG limb-lead reversal and Einthoven consistency, flatline and rail clipping, EDF+D lapses, and montage match.</td><td>A signal defect lacks authorized engineering sign-off, or patient identifiers remain in the header.</td></tr>
+<tr><td>Other files (PDF, images, archives)</td><td class="dim">Locks the file by SHA-256 digest and binds review state to the current spec content hash.</td><td>No second-person sign-off is recorded for that exact file hash and spec version.</td></tr>
+    </tbody></table></div>
+    <p class="verdict prose">Sign-offs use Forge server-side user identity with optional separation of duties (uploaders cannot self-approve). Failed checks can carry a documented deviation if policy allows; identifier alerts and spec drift cannot be bypassed.</p>
+  </div>
+</section>
+
+<section id="watch" aria-labelledby="h-watch">
+  <div class="summary">
+    <h2 id="h-watch">Change watch after verification</h2>
+    <p>Passing once is not enough when requirements keep moving. Counterfoil watches Confluence pages and Jira issues for post-check drift.</p>
+  </div>
+  <div class="exhibit wide">
+    <div class="scroll"><table class="ledger mono wrap">
+    <thead><tr><th>event</th><th>what Counterfoil does</th></tr></thead>
+    <tbody>
+<tr><td>Confluence spec page edited</td><td>Marks verdicts from older spec versions as Spec changed, labels affected tickets <code>counterfoil-needs-recheck</code>, reopens closed tickets, and comments the exact criteria row diff (old to new limits).</td></tr>
+<tr><td>Evidence file added, replaced, or removed</td><td>Invalidates the prior closure state and reopens the ticket if already closed.</td></tr>
+<tr><td>Fix Version or configured software version changes</td><td>Reopens closed tickets whose evidence was generated against the earlier software version.</td></tr>
+<tr><td>Ticket moves to Done</td><td>Freezes a closure manifest (files, SHA-256 hashes, verdicts, spec version, links, Fix Versions) with a SHA-256 manifest hash in the audit chain.</td></tr>
+    </tbody></table></div>
+    <p class="verdict prose">Use Re-check all from project settings or the Confluence Evidence Impact byline to re-evaluate flagged tickets against the updated spec and clear labels where evidence still passes.</p>
+  </div>
+</section>
+
+<section class="sec" id="architecture">
+  <h2>Inside Atlassian</h2>
+  <div class="body">
+    <h3>Runs on Atlassian with zero external fetch</h3>
+    <ul class="plain">
+      <li>No <code>permissions.external.fetch</code> and no external webtriggers. Parsing, regression math, manifest hashing, and storage run inside Atlassian Forge (<code>nodejs22.x</code>, Forge SQL, and Forge KVS).</li>
+      <li>Jira Issue Panel (closure verdicts, file checks, interactive EDF waveform viewer, and header scrubber), Jira Workflow Validator closure gate, Project Settings policy page, Global Design Control Traceability matrix with CSV export, and Confluence Evidence Impact byline.</li>
+      <li>Rovo Evidence Auditor agent and Forge MCP server exposing structured tools (<code>check_release_evidence</code>, <code>get_change_impact</code>, <code>check_device_spec_drift</code>, and signal queries), plus a Teamwork Graph connector.</li>
+      <li>Per-user Jira and Confluence authorization checks (<code>asUser()</code>) and 126 passing automated unit tests covering parsers, signal regressions, closure gates, fail-closed release checks, and access controls.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="walkthrough">
+  <h2>Walkthrough and limits</h2>
+  <div class="body">
+    <h3>Inspect the live run and sample pack</h3>
+    <p>The <a href="https://youtu.be/A63Ut1I7z60">3:54 walkthrough video</a> walks through a wearable medical device release (v2.3): blocking a battery-life CSV violation, catching a 1000 ms ECG baseline shift, auto-reopening a closed ticket when an alarm-latency limit tightens in Confluence, and querying release readiness through Rovo and Atlassian MCP.</p>
+    <p>All synthetic fixtures (CSV test logs, EDF/ECG baseline and shifted recordings, Confluence spec template, and reviewer steps) are public at <a href="https://github.com/Yatsuiii/counterfoil-samples">github.com/Yatsuiii/counterfoil-samples</a>.</p>
+    <ul class="plain">
+      <li>Limits: Counterfoil is not an electronic-signature system under 21 CFR Part 11, and no QMS validation package is included.</li>
+      <li>PDFs and images are hash-locked and signed off rather than parsed.</li>
+      <li>Signal regression evaluates the first 60 s and up to 16 channels per recording (Forge runtime limit); files over 55 MB receive a header-only check.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="pilot">
+  <h2>Pilot and access</h2>
+  <div class="body">
+    <h3>Test Counterfoil on a sample release</h3>
+    <p>The Atlassian Marketplace listing is currently in Atlassian review. If your device or health-tech engineering team uses Jira and Confluence for design-control verification and wants early access or a scoped pilot on your own spec and fixtures, send a short note.</p>
+    <p class="mail"><a href="mailto:founder@agentreceipts.tech?subject=Counterfoil%20pilot">founder@agentreceipts.tech</a></p>
+    <p class="fine">Part of <a href="/">Agent Receipts</a>. Direct pilot with the author; no accredited body is involved.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>Counterfoil is built by Raghav Sharma under <a href="/">Agent Receipts</a>. <a href="https://github.com/Yatsuiii">github.com/Yatsuiii</a></p>
+  <p class="fine">Updated 23 Dec 2026. Cookieless analytics by Cloudflare.</p>
+</footer>
+
+</body>
+</html>

@@ -2,36 +2,53 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Agent Receipts</title>
+<title>Agent Receipts: AI governance, verifiable delegation, and independent assurance</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#f4f5f6">
-<meta name="description" content="Test whether your agent remembers a correction in a new session. Try both memory stores, edit a signed receipt and run the Python SDK in your browser.">
+<meta name="description" content="Customer-hosted AI verification software: delegation checks on verification requests, independent destination-system field reconciliation, and signed portable evidence.">
 <link rel="canonical" href="https://agentreceipts.tech/">
 <meta property="og:title" content="Agent Receipts">
-<meta property="og:description" content="An agent can report a successful write and still forget a correction. Try the memory test and verify the signed record.">
+<meta property="og:description" content="Verify what your AI agents actually changed across downstream systems, with signed audit records any reviewer can check offline.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://agentreceipts.tech/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2314213d'/%3E%3Cpath d='M9 7h14v18l-3.5-2.6L16 25l-3.5-2.6L9 25z' fill='%23f4f5f6'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=202612141545">
+<link rel="stylesheet" href="style.css?v=202612231720">
 </head>
 <body>
 
 <header class="top">
   <a class="name" href="/">Agent Receipts</a>
-  <nav aria-label="Sections"><a href="#demo">Try it</a><a href="#sdk">Run the SDK</a><a href="#evidence">Evidence</a><a href="#pilot">Paid pilot</a><a href="https://github.com/Yatsuiii/reproduction-receipts/tree/main/agent-receipts">GitHub</a></nav>
+  <nav aria-label="Sections"><a href="#workflows">Workflows</a><a href="#demo">Try it</a><a href="#evidence">Evidence</a><a href="#pilot">Pricing</a><a href="/counterfoil/">Counterfoil</a><a href="https://github.com/Yatsuiii/reproduction-receipts/tree/main/agent-receipts">GitHub</a></nav>
 </header>
 
 <main>
 <section class="lead">
-  <h1>You said Thursday. <br>Your agent kept Tuesday.</h1>
-  <p class="intro">An agent can report a successful write and lose the correction by the next session. One stale reminder could send a patient to the dentist on the wrong day.</p>
-  <p class="who">Agent Receipts tests whether user corrections survive across sessions. <a href="#pilot">Request a paid pilot</a></p>
+  <h1>Your company adopted AI. <br>Can you verify what it actually changed?</h1>
+  <p class="intro">AI agents now act across CRMs, ERPs, billing, closing software, clinical intake, and compliance tools. Agent Receipts gives your team one customer-hosted verification spine: check delegated authority, policy limits, and revocation before running verification checks (write prevention applies only where you wire an enforcement hook in front of your agent's tool call); independently reconcile claimed outcomes against configured destination-system fields; and export Ed25519-signed portable evidence anyone can check offline.</p>
+  <p class="who">Customer-hosted software for data sovereignty (managed deployment available where wanted). <a href="#pilot">$299/mo pilot for up to 10,000 verified actions/month with onboarding and support</a> (pre-approved overage only), <a href="#demo">try the live verification demo</a>, or see <a href="/counterfoil/">Counterfoil</a> for Jira and Confluence.</p>
+</section>
+
+<section id="workflows" aria-labelledby="h-workflows">
+  <div class="summary">
+    <h2 id="h-workflows">Where unverified AI workflows break</h2>
+    <p>Any company handing real operational writes to AI runs into the same gap: vendor dashboards tell you what the agent claimed it did, not whether downstream systems kept the change or whether the audit trail can survive outside review.</p>
+  </div>
+  <div class="exhibit wide">
+    <div class="scroll"><table class="ledger mono wrap">
+    <thead><tr><th>operating area</th><th>what goes wrong across systems</th><th>what Agent Receipts gives your team</th></tr></thead>
+    <tbody>
+<tr><td>Multi-system transitions &amp; ops</td><td class="dim">Confirmed bookings, subscription cancellations, refunds, address edits, or ERP/CRM writes that silently drop or diverge between what an AI agent told the customer and what actually posted in dispatch, warehouse, payment, or ledger records.</td><td>Customer-hosted reconciliation comparing what the agent confirmed against configured downstream system records, plus weekly exception reports and a signed diff of every mismatch.</td></tr>
+<tr><td>Legal, audit &amp; compliance</td><td class="dim">An AI assistant drafts, reviews, or updates client or regulatory records, and an examiner, court, or opposing counsel asks for proof independent of the vendor's log.</td><td>Ed25519-signed, hash-chained JSONL receipts verifiable offline with a single public key and zero access to the vendor's platform.</td></tr>
+<tr><td>Healthcare &amp; regulated engineering</td><td class="dim">Referral intake, patient records, or device verification evidence change silently when specs or downstream schemas shift.</td><td>Deterministic evidence checks bound to file hashes and spec versions (see <a href="/counterfoil/">Counterfoil</a> for Jira and Confluence).</td></tr>
+<tr><td>AI platforms, gateways &amp; memory</td><td class="dim">Tool retries go unlogged (CrewAI retried 6 times while logging 1) or memory stores return <code>stored: true</code> while serving stale values next session.</td><td>Signed per-call receipts plus automated fresh-session persistence and tamper regression tests in CI.</td></tr>
+    </tbody></table></div>
+  </div>
 </section>
 
 <section id="demo" aria-labelledby="ex1">
-  <h2 id="ex1">Try the correction</h2>
-  <p class="cap">Exhibit 1. The appointment moved from Tuesday to Thursday. Switch between the two synthetic stores to replay their saved SDK results.</p>
+  <h2 id="ex1">Try tampering with a receipt, then check the state</h2>
+  <p class="cap">Exhibit 1. Two checks, kept separate: editing any underlined value in the signed receipt catches tampering immediately, while switching the underlying store shows why a valid log alone cannot prove a downstream write survived.</p>
   <div class="comparison">
     <div>
       <div class="choice" id="choice" role="group" aria-label="Memory store write policy">
@@ -39,32 +56,32 @@
         <button type="button" id="mode-good" aria-pressed="false">replaces on write</button>
       </div>
       <dl class="recall" aria-live="polite" aria-atomic="true">
-        <div><dt>User’s correction</dt><dd id="r-said">Thursday 3:00 pm</dd></div>
-        <div><dt>New session</dt><dd id="r-ret">Loading…</dd></div>
-        <div><dt>Recall check</dt><dd id="r-chk"></dd></div>
+        <div><dt>Latest write</dt><dd id="r-said">Thursday 3:00 pm</dd></div>
+        <div><dt>Fresh session</dt><dd id="r-ret">Loading...</dd></div>
+        <div><dt>State check</dt><dd id="r-chk"></dd></div>
       </dl>
     </div>
     <div>
       <h3 id="writes">Signed receipt for three <code>memory.put</code> calls</h3>
       <div class="scroll"><table class="ledger mono wrap" id="ledger" aria-labelledby="writes"></table></div>
       <p class="verdict mono" id="verify" role="status"></p>
-      <p class="cap">Edit an underlined value, such as Thursday in record 3. This changes the receipt only. <button type="button" id="reset" hidden>Restore receipt</button></p>
+      <p class="cap">Edit an underlined value, such as Thursday in record 3, to tamper with the exported receipt. <button type="button" id="reset" hidden>Restore receipt</button></p>
     </div>
   </div>
-  <p class="lesson">Both stores report success and both original receipts verify. Only one store remembers Thursday. <a href="#proves">What a receipt proves</a></p>
+  <p class="lesson">Both stores return <code>stored: true</code> and both unmodified receipts verify, yet one store silently drops the update. <a href="#proves">What a receipt proves and does not prove</a></p>
 </section>
 
 <section id="sdk" aria-label="Python SDK">
   <div class="runner">
     <button type="button" id="live" aria-controls="output" aria-describedby="download">Run the Python SDK</button>
     <div>
-      <p>Run both stores and a separate tamper test in your browser using the original synthetic data.</p>
-      <p class="fine" id="download"><a href="https://pyodide.org">Pyodide</a> downloads about 10 MB from jsDelivr the first time. Demo inputs and results stay in your browser.</p>
+      <p>Run the MIT-licensed Python verifier directly in your browser on the synthetic persistence and tamper cases.</p>
+      <p class="fine" id="download"><a href="https://pyodide.org">Pyodide</a> downloads about 10 MB from jsDelivr once. Inputs and results stay in your browser.</p>
     </div>
   </div>
   <p id="status" role="status"></p>
   <details class="raw" id="output">
-    <summary>View saved SDK output and local instructions</summary>
+    <summary>View saved SDK output and local CLI commands</summary>
     <pre class="mono out" id="out-run">$ python3 memory_demo.py
 DEMO with synthetic data. Not a customer deployment.
 
@@ -85,59 +102,37 @@ A valid receipt shows what was recorded. Only the check shows whether the correc
 receipt as written      : VALID  (3 calls)
 edit line 3 value        : &#x27;Thursday 3:00 pm&#x27; -&gt; &#x27;Tuesday 3:00 pm&#x27;
 receipt after the edit  : INVALID bad_signature,chain_broken,digest_mismatch  (3 calls)</pre>
-    <p class="fine">The interactive example replays the SDK’s checks for a single edit to each record (<code>py/gen_demo_data.py</code>). The Python run creates fresh receipts and changes record 3 back to Tuesday. The demo uses a public test key.</p>
-    <p class="fine">To reproduce with Python 3.10 or newer, run these commands. No extra packages are needed.</p>
+    <p class="fine">The interactive table replays precomputed SDK verdicts for single-field edits (<code>py/gen_demo_data.py</code>). Clicking the button above generates fresh signed receipts in browser Python with a public test key.</p>
+    <p class="fine">Run locally with Python 3.10+ (standard library only):</p>
     <pre class="mono out">git clone https://github.com/Yatsuiii/agentreceipts-site
 cd agentreceipts-site/public/py
 python3 memory_demo.py
-python3 memory_demo.py --tamper</pre>
-  </details>
-</section>
+python3 memory_demo.py --tamper
 
-<section class="sec" id="pilot">
-  <h2>Paid pilot</h2>
-  <div class="body">
-    <h3>Regression testing for memory corrections</h3>
-    <p>For teams shipping agents with persistent memory, I test a named commit of your agent against your actual memory backend. We agree on a fixed set of corrections and what a fresh session should recall.</p>
-    <p>You get a written report showing what passed or failed, checks your engineers can rerun and signed receipts anyone with the trusted public key can verify offline.</p>
-    <p>Tell me which backend you use, how corrections reach it and what a wrong answer costs you. I’ll reply in writing with scope, timeline and price.</p>
-    <p class="mail"><a href="mailto:founder@agentreceipts.tech?subject=Agent%20Receipts%20pilot">founder@agentreceipts.tech</a></p>
-    <p class="fine">I have no customers yet. This would be the first pilot. No accredited body is involved, and the report offers no certification or accreditation.</p>
-  </div>
+# Offline verification of the synthetic gateway audit sample (5/5 tampered files rejected)
+cd ../../examples/gateway-audit-sample
+PYTHONPATH=../../public/py python3 -m agent_receipts verify sample/session.jsonl --trust &quot;$(grep -v &#x27;^#&#x27; sample/public_key.txt)&quot;</pre>
+  </details>
 </section>
 
 <section id="evidence">
   <div class="summary">
-    <h2>What I tested</h2>
-    <p>I checked whether three frameworks’ records and signed receipts detected edits. Separately, I tested how well two memory systems recalled updated facts. The results below apply to the versions, configurations and samples I tested. Your own backend needs its own check.</p>
+    <h2>Evidence from controlled tests</h2>
+    <p>Every harness, expected result, and raw output below is public in the repository so your engineering or risk team can reproduce or challenge the numbers.</p>
   </div>
   <div class="exhibit wide" aria-labelledby="ex2">
-    <p class="cap" id="ex2"><span class="pt">Exhibit 2. In these three framework runs, the receipt caught all 12 tamper cases. The frameworks’ own records caught zero.</span> Each framework executes the same four-call plan, one call fails, in its own runtime, with a scripted stand-in for the model (so no API call). The expected results were frozen before the adapters were written.</p>
+    <p class="cap" id="ex2"><span class="pt">Exhibit 2. Across three agent frameworks, signed receipts caught 12 of 12 tamper cases. Native framework records caught 0 of 12.</span> Each framework executes the same four-call plan, with one failing call, in its own runtime using a scripted model stand-in. Expected verdicts were frozen before the adapters were written.</p>
     <div class="scroll"><table class="ledger mono wrap">
-    <thead><tr><th>framework</th><th>tool runs in receipt / in its own record</th><th>own record marks the failure as an error</th><th>tamper cases caught: receipt / own record</th></tr></thead>
+    <thead><tr><th>framework</th><th>tool runs in receipt / native record</th><th>native record marks failure as error</th><th>tamper cases caught: receipt / native</th></tr></thead>
     <tbody>
 <tr><td>LangGraph 1.2.24</td><td>4 / 4</td><td>yes</td><td>4 / 0 of 4</td></tr>
 <tr><td>OpenAI Agents SDK 0.20.0</td><td>4 / 4</td><td>no</td><td>4 / 0 of 4</td></tr>
 <tr><td>CrewAI 1.15.44</td><td>9 / 4</td><td>no</td><td>4 / 0 of 4</td></tr>
     </tbody></table></div>
-    <p class="verdict prose">CrewAI re-ran the failing tool six times on its own, confirmed by a counter inside the tool, yet its own record shows one call. Not tested: a real model choosing the calls, streaming, parallel calls. Source: <a href="https://github.com/Yatsuiii/reproduction-receipts/tree/main/agent-receipts/examples/frameworks">examples/frameworks</a>.</p>
+    <p class="verdict prose">CrewAI silently retried the failing tool six times (verified by a counter inside the tool), while its own record logged one call. Scope note: scripted model stand-in, no live API calls, streaming, or parallel calls. Source: <a href="https://github.com/Yatsuiii/reproduction-receipts/tree/main/agent-receipts/examples/frameworks">examples/frameworks</a>. See also the standalone 5-call <a href="https://github.com/Yatsuiii/agentreceipts-site/tree/main/examples/gateway-audit-sample">gateway audit sample</a> (5 of 5 tampered files rejected offline, including deleting a blocked export).</p>
   </div>
-  <div class="exhibit wide" aria-labelledby="ex3">
-    <p class="cap" id="ex3"><span class="pt">Exhibit 3. On short histories, the full-history baseline beat this Graphiti configuration. The gap for Mem0 was inconclusive.</span> The questions are the knowledge-update set from LongMemEval (72 questions: a fact is stated, then changes, then the user asks). Preregistered, with a yes or no judgment against the gold answer. Cost limited Graphiti to 36 seeded questions plus three preflight questions. The right column compares all configurations on those same 39. Counts show answers judged correct.</p>
-    <div class="scroll"><table class="ledger mono wrap">
-    <thead><tr><th>arm</th><th>all 72 questions</th><th>the 39 Graphiti ran</th></tr></thead>
-    <tbody>
-    <tr><td>No memory</td><td>0</td><td>0</td></tr>
-    <tr><td>Full user history in context</td><td>68</td><td>38</td></tr>
-    <tr><td>Mem0 2.2.1</td><td>61</td><td>33</td></tr>
-    <tr><td>Graphiti 0.32.1 with FalkorDB</td><td>not run</td><td><span class="bad">28</span></td></tr>
-    </tbody></table></div>
-    <p class="verdict prose">A note on Graphiti: it got none of the questions right that whole history missed, and missed 10 that whole history got right (p = 0.002). Mem0 got 4 right that whole history missed, and missed 11 that whole history got right, which at 72 questions is not enough to call (p = 0.12). With the same retrieval, Graphiti scored 28 with dates of validity and 18 with fact text alone. I used one configuration per backend and the oracle subset without distractor sessions, ingesting only user turns. One model did extraction, answering and judging, which can bias scores. One empty judgment for full history counted as incorrect. These results do not cover long histories where the full conversation cannot fit in context. <a href="https://github.com/Yatsuiii/agentreceipts-site/blob/main/experiments/real-backend-003/RESULT.md">Protocol, harness, raw answers and the disclosures</a>.</p>
-  </div>
-  <details class="exh">
-    <summary>Exhibit 4. The SDK caught 13 of 14 simulated attacks on the receipt file, the unsigned hash chain 5, the plain log 1.</summary>
-    <div class="exhibit wide" aria-labelledby="ex4">
-    <p class="cap" id="ex4"> A script I wrote runs them against my own SDK. The expected results were frozen before the SDK existed (harness at commit c182166). Caught means the verifier rejected the file. The attacker repairs whatever the baselines' formats let anyone repair.</p>
+  <div class="exhibit wide" aria-labelledby="ex4">
+    <p class="cap" id="ex4"><span class="pt">Exhibit 3. Signed receipts caught 13 of 14 tampering attacks, versus 5 for an unsigned hash chain and 1 for a plain log.</span> Expected verdicts were frozen before the SDK was written (harness at commit <code>c182166</code>). The attacker repairs every field each baseline format permits.</p>
     <div class="scroll"><table class="ledger mono wrap">
     <thead><tr><th>attack</th><th>agent-receipts</th><th>unsigned hash chain</th><th>plain log</th></tr></thead>
     <tbody>
@@ -156,13 +151,27 @@ python3 memory_demo.py --tamper</pre>
 <tr><td>Same rewrite, after the close hash was published to a public log</td><td>caught</td><td>caught</td><td><span class="bad">missed</span></td></tr>
 <tr><td>Key holder rewrites with timestamps going backwards</td><td>caught</td><td>caught</td><td><span class="bad">missed</span></td></tr>
     </tbody></table></div>
-    <p class="verdict prose">agent-receipts caught 13 of 14 attacks, the unsigned hash chain caught 5 (4 after removing a flaw in my simulated attacker), the plain log caught 1. The one miss is the key holder rewriting and re-signing the whole file, which only a published anchor catches. Reproduce: <code>python3 run_injections.py</code> in the <a href="https://github.com/Yatsuiii/reproduction-receipts/tree/main/agent-receipts">repo</a>.</p>
+    <p class="verdict prose">After removing a flaw in the simulated attacker, the unsigned hash chain caught 4 of 14. The one uncatchable case is a signing-key holder rewriting and re-signing the entire file before publication, which requires an isolated signing key or external transparency anchor. Reproduce with <code>python3 run_injections.py</code> in the <a href="https://github.com/Yatsuiii/reproduction-receipts/tree/main/agent-receipts">SDK repo</a>.</p>
+  </div>
+  <details class="exh">
+    <summary>Exhibit 4. Memory persistence benchmark: full history beat this Graphiti configuration on short LongMemEval updates (p = 0.002); Mem0 was inconclusive.</summary>
+    <div class="exhibit wide" aria-labelledby="ex3">
+    <p class="cap" id="ex3">Preregistered run on the 72 knowledge-update questions from LongMemEval (a fact is stated, later updated, then queried). Cost capped Graphiti at 39 questions (36 seeded plus 3 preflight); the right column compares all systems on those exact 39 questions.</p>
+    <div class="scroll"><table class="ledger mono wrap">
+    <thead><tr><th>arm</th><th>all 72 questions</th><th>the 39 Graphiti ran</th></tr></thead>
+    <tbody>
+    <tr><td>No memory</td><td>0</td><td>0</td></tr>
+    <tr><td>Full user history in context</td><td>68</td><td>38</td></tr>
+    <tr><td>Mem0 2.2.1</td><td>61</td><td>33</td></tr>
+    <tr><td>Graphiti 0.32.1 with FalkorDB</td><td>not run</td><td><span class="bad">28</span></td></tr>
+    </tbody></table></div>
+    <p class="verdict prose">Graphiti got 0 questions right that full history missed and missed 10 that full history got right (p = 0.002); with fact text alone (without validity dates) it scored 18/39. Mem0 got 4 right that full history missed and missed 11 (p = 0.12, inconclusive at N = 72). Scope limits: one configuration per backend, oracle subset without distractors, user turns only, single model for extraction/answering/judging, short histories that fit in context. <a href="https://github.com/Yatsuiii/agentreceipts-site/blob/main/experiments/real-backend-003/RESULT.md">Protocol, harness, and raw answers</a>. Separately, across four repeated synthetic correction scenarios, <a href="https://github.com/Yatsuiii/agentreceipts-site/blob/main/experiments/real-backend-002/RESULT.md">Mem0 scored 16/16 and Graphiti 8/16</a>.</p>
   </div>
   </details>
   <details class="exh">
-    <summary>Exhibit 5. The receipts are valid in all eight runs, and the check fails on all seven faults.</summary>
+    <summary>Exhibit 5. Seven planted state-store faults: signed receipts stay valid in all 8 runs while the fresh-session check fails on all 7 faults.</summary>
     <div class="exhibit wide" aria-labelledby="ex5">
-    <p class="cap" id="ex5"> Each fault is planted in a store I wrote for this test, so these rows show what the check can see, not how often real products fail. The receipt records what the store said, and the check asks what it now holds.</p>
+    <p class="cap" id="ex5">Each fault is planted in a local test store to show what independent state verification catches that logging alone cannot see.</p>
     <div class="scroll"><table class="ledger mono wrap">
     <thead><tr><th>fault</th><th>what the store does</th><th>store said</th><th>receipts</th><th>recalled</th><th>should be</th><th>check</th></tr></thead>
     <tbody>
@@ -175,41 +184,63 @@ python3 memory_demo.py --tamper</pre>
 <tr><td>Write truncated</td><td class="dim">The value is cut to eight characters and the write still reports success.</td><td>{&quot;stored&quot;: true}</td><td>VALID</td><td>Thursday</td><td>Thursday 3:00 pm</td><td><span class="bad">FAILED</span></td></tr>
 <tr><td>Two users merged</td><td class="dim">Memories are not separated per user, so one user&#x27;s write replaces another&#x27;s.</td><td>{&quot;stored&quot;: true}</td><td>VALID</td><td>Friday 9:00 am</td><td>Thursday 3:00 pm</td><td><span class="bad">FAILED</span></td></tr>
     </tbody></table></div>
-    <p class="verdict prose">Receipts are valid in 8 of 8 runs; the check fails on 7 of 7 faults and passes on the working store. Reproduce: <code>python3 py/memory_faults.py</code></p>
+    <p class="verdict prose">Receipts verify in 8 of 8 runs; the fresh-session check flags 7 of 7 faults and passes on the working control. Reproduce with <code>python3 py/memory_faults.py</code>.</p>
   </div>
   </details>
-  <p class="more">I also wrote four synthetic correction scenarios and repeated each four times. In the configurations tested, <a href="https://github.com/Yatsuiii/agentreceipts-site/blob/main/experiments/real-backend-002/RESULT.md">Mem0 got 16 of 16, Graphiti 8 of 16</a>. The code and raw results are in the repo.</p>
-
 </section>
 
-<section class="sec" id="why">
-  <h2>Why sign the record?</h2>
+<section class="sec" id="pilot">
+  <h2>Pricing &amp; deployment</h2>
   <div class="body">
-    <p>A log can show that the store reported success. A signed receipt lets someone else check whether the recorded calls have changed since signing. To find out what the agent will actually recall, open a new session on the same store and ask again.</p>
+    <h3>Customer-hosted governance and assurance software</h3>
+    <p>Deploy inside your own infrastructure to preserve data sovereignty (managed deployment available where wanted). Works buyer-side against your own snapshots or read-only REST endpoints without asking your AI vendor to integrate anything. In the current pilot release, delegation and revocation checks gate verification reads inside the service; preventing an agent's external write requires wiring a customer-side enforcement hook in front of that write tool. Everything starts over email with no call required.</p>
+    <div class="scroll"><table class="ledger mono wrap">
+    <thead><tr><th>option</th><th>price</th><th>what you get</th></tr></thead>
+    <tbody>
+<tr><td>Customer-hosted pilot license</td><td>$299 / month</td><td>Up to 10,000 verified actions/month across multiple agreed workflows, with direct onboarding and support. Includes delegation and revocation checks on verification requests, configured destination-system reconciliation, signed portable evidence, and weekly exception reporting. Overage requires pre-approval; no automatic overage billing.</td></tr>
+<tr><td>Optional one-time audit</td><td>$1,000 one-time</td><td>Optional fixed-scope engagement (not recurring) on a named commit or workflow: signed JSONL receipts verifiable offline, repeatable CI persistence and tamper tests, and a written trust-boundary report.</td></tr>
+<tr><td>Larger / private deployments</td><td>Contract pricing</td><td>Higher action volume, air-gapped or private VPC rollouts, and custom workflow connectors.</td></tr>
+    </tbody></table></div>
+    <p style="margin-top:16px">Email with the workflows your AI touches and what breaks if authorization or state drifts. I will reply with the public benchmark audit report and setup steps.</p>
+    <p class="mail"><a href="mailto:founder@agentreceipts.tech?subject=Agent%20Receipts%20deployment">founder@agentreceipts.tech</a></p>
+    <p class="fine">Agent Receipts provides ongoing governance and assurance tooling built on an early-stage MIT-licensed SDK (v0.0.1). Neither a signature nor a matching destination state alone proves authorization or regulatory compliance, and this is not formal accredited certification.</p>
+  </div>
+</section>
+
+<section class="sec" id="products">
+  <h2>Products</h2>
+  <div class="body">
+    <h3>One verification engine across workflows</h3>
+    <ul class="plain">
+      <li><strong>Agent Receipts (this page):</strong> Open-source Python SDK and customer-hosted verification software (managed deployment available where wanted) for companies running AI agents across ERPs, CRMs, legal, audit, healthcare, and internal tools.</li>
+      <li><strong><a href="/counterfoil/">Counterfoil</a>:</strong> Jira and Confluence design-change evidence gate for medical and neuro device teams. Blocks ticket closure until CSV acceptance criteria, ECG/EDF baseline regressions, and spec-version checks pass inside Atlassian Forge (zero external egress, 126 automated tests).</li>
+    </ul>
   </div>
 </section>
 
 <section class="sec" id="proves">
-  <h2>What a receipt proves, and what it does not</h2>
+  <h2>Trust boundary</h2>
   <div class="body">
+    <h3>What a receipt proves, and what it does not</h3>
     <ul class="plain">
-      <li>The signed record includes the arguments, result and time for each recorded tool call.</li>
-      <li>The verifier checks signatures, record order and the closing record. It can detect edits and truncation. It cannot tell whether calls went unrecorded.</li>
-      <li>The verifier checks the signature against a public key you trust independently. A third party only needs the file and the public key to verify it offline, with <code>python -m agent_receipts verify FILE --trust ACTOR=PUBHEX</code>.</li>
+      <li>Each signed record binds the action name, arguments digest, return payload or error, timestamp, and previous record hash into an append-only chain ending in a signed close record.</li>
+      <li>Anyone holding the file and a trusted public key can verify offline whether any record was edited, deleted, reordered, truncated, or re-signed with another key: <code>python -m agent_receipts verify FILE --trust ACTOR=PUBHEX</code>.</li>
+      <li>A receipt cannot detect actions that bypassed the recorder, and it does not prove an external system honored a write (which is why downstream state verification remains a separate check).</li>
+      <li>In the current pilot service, delegation checks gate verification reads and emit signed denial receipts; they do not block an agent's external mutation unless the customer integrates an enforcement point in front of that write tool.</li>
+      <li>Reconciliation covers only configured destination fields: in our public 460-run Sierra tau-bench replay (466 signed receipts across 278 comparable runs), a 4-field order config caught 123 of 132 full-database mismatches and missed 9 sub-field discrepancies (8 exchange detail fields and 1 cancel reason) outside the configured projection.</li>
+      <li>Whoever controls the private signing key can rewrite a file from scratch unless the key is isolated from the producer or the close hash is anchored to an external transparency log (demo Rekor anchor: <a href="https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4033359777">log index 4033359777</a>, 21 Nov 2026, throwaway key).</li>
     </ul>
-    <p>It does not prove that a tool did what it claimed. The store above said <code>stored: true</code> and the receipt says so too. Only a separate check tells you what the store now holds.</p>
-    <p>It also does not protect you from whoever holds the signing key rewriting the whole file. Anchoring in a public log narrows that, but the one live anchor so far uses a throwaway demo key (<a href="https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4033359777">log index 4033359777</a>, 21 Nov 2026).</p>
   </div>
 </section>
 
 </main>
 
 <footer>
-  <p>Built by Raghav Sharma. Fixes of mine are merged in Google's Agent Development Kit, the A2A Python SDK, agentrust's cMCP and DataHub. <a href="https://github.com/Yatsuiii">github.com/Yatsuiii</a></p>
-  <p class="fine">Page last updated 14 Dec 2026. MIT-licensed SDK. Cookieless analytics by Cloudflare.</p>
+  <p>Built by Raghav Sharma. Merged contributions in <a href="https://github.com/agentrust-io/cmcp/pull/779">Confidential MCP</a> (an open-source agent governance project backed by OPAQUE Systems, whose team later joined Anthropic), Google's Agent Development Kit, the A2A Python SDK, and DataHub. <a href="https://github.com/Yatsuiii">github.com/Yatsuiii</a></p>
+  <p class="fine">Updated 23 Dec 2026. MIT-licensed SDK. Cookieless analytics by Cloudflare.</p>
 </footer>
 
 <script>window.PYODIDE_SRI="sha384-i3R37b3tF+HWudsUf1VSEOY2YxwSNMqY8DQa9Z0O3xh+NkJ9o+yjcGyIi5huj+nB";</script>
-<script src="app.js?v=202612141545" defer></script>
+<script src="app.js?v=202612231720" defer></script>
 </body>
 </html>

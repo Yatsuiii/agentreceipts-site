@@ -8,7 +8,7 @@ code,.mono{font-family:var(--mono)}code{font-size:.86em;background:var(--tint);p
 p{margin:0 0 1.1em}
 .top,main,footer{max-width:1080px;margin:0 auto;padding-left:32px;padding-right:32px}
 .top{display:flex;justify-content:space-between;align-items:baseline;padding-top:28px;padding-bottom:28px}
-.name{font-weight:700;text-decoration:none;font-size:19px}.top nav{display:flex;gap:28px;font-size:16px}.top nav a{text-decoration:none;color:var(--mute)}.top nav a:hover{color:var(--ink);text-decoration:underline}
+.name{font-weight:700;text-decoration:none;font-size:19px}.top nav{display:flex;gap:24px;font-size:16px}.top nav a{text-decoration:none;color:var(--mute)}.top nav a:hover{color:var(--ink);text-decoration:underline}.top nav a[aria-current="page"]{color:var(--ink);font-weight:700}
 section{scroll-margin-top:16px}
 h1{font-weight:500;font-size:clamp(36px,5.6vw,64px);line-height:1.06;letter-spacing:-.025em;margin:22px 0}
 h2{font-size:17px;font-weight:700;line-height:1.35;margin:0}
@@ -16,8 +16,8 @@ h3{font-size:17px;line-height:1.4;margin:0 0 8px}
 .intro{max-width:70ch;font-size:19px;margin-bottom:8px}
 .who{font-size:17px;margin-bottom:26px}.who a{white-space:nowrap}
 
-#demo,#sdk,#evidence{border-top:1px solid var(--rule);padding:20px 0}
-#demo h2,#pilot h3,.summary h2{font-size:26px;font-weight:500;letter-spacing:-.015em}
+#workflows,#demo,#sdk,#evidence,#checks,#watch{border-top:1px solid var(--rule);padding:20px 0}
+#demo h2,#pilot h3,.sec h3,.summary h2{font-size:26px;font-weight:500;letter-spacing:-.015em}
 #demo>.cap{max-width:none;font-size:16px;margin:4px 0 18px}
 .comparison{display:grid;grid-template-columns:35% minmax(0,1fr);gap:5%}
 .choice{display:flex}
@@ -85,8 +85,8 @@ footer{border-top:1px solid var(--rule);padding-top:32px;padding-bottom:56px;fon
   .mail{font-size:20px;overflow-wrap:anywhere}
 }
 @media (max-width:580px){
-  .top nav{width:100%;gap:6px;justify-content:space-between}
-  .top nav a[href="#evidence"]{display:none}
+  .top nav{width:100%;gap:8px 16px;justify-content:flex-start}
+  .who a,.lesson a{white-space:normal}
   h1{font-size:clamp(28px,8vw,40px);text-wrap:balance}
   #demo .ledger td,#demo .ledger th{padding-right:6px}
   #demo .ledger :is(td,th):nth-child(2){display:none}

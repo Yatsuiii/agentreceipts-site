@@ -51,7 +51,7 @@ $("#reset").addEventListener("click", () => {
   render();
   $('#ledger tr[data-seq="' + record + '"] .edit').focus();
 });
-fetch("data/demo.json?v=202612111951").then((r) => r.json()).then((d) => { D = d; render(); }).catch(() => {
+fetch("data/demo.json?v=202612231720").then((r) => r.json()).then((d) => { D = d; render(); }).catch(() => {
   $("#r-ret").textContent = "Unavailable";
   $("#verify").textContent = "Could not load the demo. See the saved SDK output below.";
   document.querySelectorAll(".choice button").forEach((button) => button.disabled = true);
@@ -69,11 +69,11 @@ async function runtime(st) {
   if (!window.loadPyodide) await loadScript(PYODIDE + "pyodide.js", window.PYODIDE_SRI);
   const p = await window.loadPyodide({ indexURL: PYODIDE });
   st.textContent = "loading the demo code";
-  const manifest = await (await fetch("py/manifest.json?v=202612111951")).json();
+  const manifest = await (await fetch("py/manifest.json?v=202612231720")).json();
   for (const f of manifest.files) {
     const path = "/demo/" + f;
     p.FS.mkdirTree(path.split("/").slice(0, -1).join("/"));
-    const response = await fetch("py/" + f + "?v=202612111951");
+    const response = await fetch("py/" + f + "?v=202612231720");
     if (!response.ok) throw new Error("could not load " + f);
     p.FS.writeFile(path, await response.text());
   }
