@@ -139,6 +139,15 @@ class PolicyPagesTests(unittest.TestCase):
         self.assertIn("neither payment processor is active yet", privacy)
         self.assertIn("no online checkout is active on this site yet", refund)
 
+        # Active email & outreach disclosures on Privacy Policy
+        self.assertIn("sendcorex", privacy)
+        self.assertIn("native webmail", privacy)
+        self.assertIn("cloudflare", privacy)
+        self.assertIn("google", privacy)
+        self.assertIn("suppression", privacy)
+        self.assertIn("unsubscribe", privacy)
+        self.assertNotIn("outbound smtp mail transport used for business correspondence", privacy)
+
         # Approved terms: 3-month cap, laws of India, cancel anytime before renewal, 14-day defect guarantee
         self.assertIn("three (3) months", terms)
         self.assertIn("laws of india", terms)
